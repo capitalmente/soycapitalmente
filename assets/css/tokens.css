@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Capitalmente — Design Tokens (Dirección C: Arquitectura Modular Humana)
+   WCAG 2.2 AA verificado · Sistema espacial base 8px · Retícula 12/8/4 cols
+   ========================================================================== */
+
+:root {
+  /* Superficies */
+  --cm-bg-light: #FFFFFF;
+  --cm-bg-subtle: #F3F4F6;
+  --cm-bg-dark: #0B1220;
+  --cm-bg-dark-elev: #111B2E;
+
+  /* Tinta / Texto */
+  --cm-ink-primary: #0B1220;
+  --cm-ink-secondary: #1F2937;
+  --cm-ink-muted: #475467;           /* 7.0:1 sobre #F3F4F6 / 7.7:1 sobre #FFFFFF */
+  --cm-ink-on-dark: #FFFFFF;         /* 18.7:1 sobre #0B1220 */
+  --cm-ink-on-dark-muted: #CBD5E1;   /* 12.6:1 sobre #0B1220 */
+
+  /* Acentos semánticos (sobre oscuro o gráficos) */
+  --cm-accent-cyan: #00E5FF;         /* 12.2:1 sobre #0B1220 — SOLO sobre oscuro/gráficos */
+  --cm-accent-green: #2DE38A;        /* 11.1:1 con texto #0B1220 */
+  --cm-accent-green-hover: #24CC7A;
+  --cm-accent-green-active: #1FB56C;
+  --cm-accent-red: #FF2E4D;          /* 5.1:1 sobre #0B1220 */
+
+  /* Variantes accesibles sobre fondos claros (WCAG AA >= 4.5:1) */
+  --cm-accent-cyan-ink: #006B7D;     /* 5.6:1 sobre #F3F4F6 / 6.2:1 sobre #FFFFFF */
+  --cm-accent-cyan-ink-hover: #005563;
+  --cm-accent-green-ink: #0F7A47;    /* 4.9:1 sobre #F3F4F6 / 5.4:1 sobre #FFFFFF */
+  --cm-accent-red-ink: #C81432;      /* 5.3:1 sobre #F3F4F6 / 5.8:1 sobre #FFFFFF */
+
+  /* Bordes y elevaciones */
+  --cm-border-light: #D0D7E2;
+  --cm-border-dark: #1E293B;
+  --cm-border-control: #64748B;
+  --cm-elev-1: 0 8px 24px rgba(11, 18, 32, 0.08);
+  --cm-elev-2: 0 12px 32px rgba(11, 18, 32, 0.24);
+
+  /* Tipografía */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --type-display: clamp(2.125rem, 1.45rem + 2.75vw, 4rem);     /* 34px -> 64px */
+  --type-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);         /* 28px -> 44px */
+  --type-h3: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem);        /* 20px -> 26px */
+  --type-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);       /* 17px -> 20px */
+  --type-body: clamp(1rem, 0.98rem + 0.15vw, 1.0625rem);       /* 16px -> 17px */
+  --type-ui: 0.9375rem;                                         /* 15px */
+  --type-meta: 0.875rem;                                        /* 14px */
+  --type-eyebrow: 0.75rem;                                      /* 12px */
+
+  /* Espaciado base 8px */
+  --sp-1: 0.25rem;   /* 4px */
+  --sp-2: 0.5rem;    /* 8px */
+  --sp-3: 1rem;      /* 16px */
+  --sp-4: 1.5rem;    /* 24px */
+  --sp-5: 2rem;      /* 32px */
+  --sp-6: 3rem;      /* 48px */
+  --sp-7: 4rem;      /* 64px */
+  --sp-8: 6rem;      /* 96px */
+  --sp-9: 8rem;      /* 128px */
+
+  /* Radios arquitectónicos */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Contenedor y retícula */
+  --container-max: 1320px;
+  --gutter: 1rem;
+  --page-margin: 1.25rem; /* 20px en 360px */
+  --header-h: 64px;
+  --section-py: 4rem;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 180ms;
+  --dur-reveal: 320ms;
+  --dur-diagram: 650ms;
+}
+
+@media (min-width: 390px) {
+  :root {
+    --page-margin: 1.5rem; /* 24px */
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 1.5rem;
+    --page-margin: 2rem;
+    --section-py: 6rem;
+    --header-h: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-margin: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 2rem;
+    --section-py: 7rem;
+  }
+}

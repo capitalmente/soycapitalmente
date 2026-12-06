@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Capitalmente — Base, Reset, Accesibilidad y Retícula 12/8/4
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  scroll-padding-bottom: 6rem; /* WCAG 2.4.11: evita que el flotante tape el foco */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: 1.65;
+  color: var(--cm-ink-primary);
+  background-color: var(--cm-bg-light);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: inherit;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--type-display);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--type-h2);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: var(--type-h3);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+  max-width: 64ch;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Foco de teclado accesible (WCAG 2.4.7) */
+:focus-visible {
+  outline: 2px solid var(--cm-ink-primary);
+  outline-offset: 3px;
+}
+
+.surface-dark :focus-visible {
+  outline-color: var(--cm-accent-cyan);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--cm-bg-dark);
+  color: var(--cm-ink-on-dark);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: top var(--dur-ui) var(--ease-editorial);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Contenedor principal */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + (var(--page-margin) * 2));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* Superficies de sección */
+.section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.surface-light {
+  background-color: var(--cm-bg-light);
+  color: var(--cm-ink-primary);
+}
+
+.surface-subtle {
+  background-color: var(--cm-bg-subtle);
+  color: var(--cm-ink-primary);
+}
+
+.surface-dark {
+  background-color: var(--cm-bg-dark);
+  color: var(--cm-ink-on-dark);
+}
+
+/* Utilidades tipográficas */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cm-ink-muted);
+  margin-bottom: var(--sp-3);
+}
+
+.surface-dark .eyebrow {
+  color: var(--cm-accent-cyan);
+}
+
+.eyebrow__num {
+  font-variant-numeric: tabular-nums;
+}
+
+.lead {
+  font-size: var(--type-lead);
+  line-height: 1.55;
+  color: var(--cm-ink-muted);
+}
+
+.surface-dark .lead {
+  color: var(--cm-ink-on-dark-muted);
+}
+
+.muted {
+  color: var(--cm-ink-muted);
+}
+
+.surface-dark .muted {
+  color: var(--cm-ink-on-dark-muted);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Revelado sutil controlado por JS (nunca oculta el Hero ni bloquea LCP) */
+.js-ready [data-reveal] {
+  opacity: 0.01;
+  transform: translateY(12px);
+  transition: opacity var(--dur-reveal) var(--ease-editorial),
+              transform var(--dur-reveal) var(--ease-editorial);
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respeto estricto a prefers-reduced-motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .js-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
