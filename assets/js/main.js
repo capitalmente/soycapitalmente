@@ -1,13 +1,12 @@
 /* ==========================================================================
-   Capitalmente — JS Nativo Ligero (Canvas ambiental + Consola Interactiva + GA4)
+   Capitalmente — JS Nativo Ligero (Canvas ambiental + Diagnóstico + GA4)
    ========================================================================== */
 
 (() => {
   'use strict';
 
   const CONFIG = {
-    waNumber: '525551396193',
-    waChannel: 'https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y'
+    waNumber: '525551396193'
   };
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +16,7 @@
     window.dataLayer.push({ event: eventName, page_path: window.location.pathname, ...params });
   }
 
-  // 1. Canvas ambiental ligero en el Hero (se pausa fuera de viewport)
+  // 1. Canvas ambiental sutil en el Hero (pausable fuera de viewport)
   function initHeroCanvas() {
     const canvas = document.getElementById('hero-stars');
     if (!canvas || reducedMotion) return;
@@ -26,7 +25,7 @@
 
     let width = 0, height = 0, raf = 0, isVisible = true;
     const points = [];
-    const count = window.innerWidth < 768 ? 24 : 46;
+    const count = window.innerWidth < 768 ? 20 : 38;
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -41,10 +40,9 @@
       points.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 1.6 + 0.8,
-        c: i % 3 === 0 ? '#2DE38A' : '#00E5FF'
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.4 + 0.6
       });
     }
 
@@ -58,20 +56,19 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.c;
-        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.globalAlpha = 0.28;
         ctx.fill();
 
         for (let j = i + 1; j < points.length; j++) {
           const q = points[j];
-          const dx = p.x - q.x, dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 130) {
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 120) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = '#00E5FF';
-            ctx.globalAlpha = (1 - dist / 130) * 0.14;
+            ctx.strokeStyle = '#9CA3AF';
+            ctx.globalAlpha = (1 - dist / 120) * 0.1;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -80,41 +77,41 @@
       raf = requestAnimationFrame(draw);
     }
 
-    const observer = new IntersectionObserver((entries) => {
+    const obs = new IntersectionObserver((entries) => {
       isVisible = entries[0].isIntersecting;
       if (isVisible) raf = requestAnimationFrame(draw);
       else cancelAnimationFrame(raf);
     }, { threshold: 0.05 });
 
-    observer.observe(canvas.parentElement);
+    obs.observe(canvas.parentElement);
     raf = requestAnimationFrame(draw);
   }
 
-  // 2. Consola Interactiva tipo ChatGPT ("¿Qué quieres destrabar hoy?")
+  // 2. Diagnóstico Interactivo
   function initPromptLab() {
     const scenarios = [
       {
-        tag: 'DIAGNÓSTICO // VENTAS',
+        tag: 'ESCENARIO 01 · VENTAS',
         title: 'Hay meses buenos y meses flojos, pero no sabes qué los mueve.',
         bullets: [
-          'Investigamos por qué te eligen tus clientes y dónde se enfría el cierre.',
-          'Ordenamos tu oferta y seguimiento comercial para dejar de depender de la suerte.'
+          'Investigamos por qué te eligen tus clientes y en qué punto se enfría la venta.',
+          'Ordenamos oferta, canales y seguimiento para dejar de depender de la suerte.'
         ],
         ctaLabel: 'Destrabar mis ventas por WhatsApp',
         waMsg: 'Hola, quiero destrabar las ventas en mi negocio para crecer con constancia.'
       },
       {
-        tag: 'DIAGNÓSTICO // OPERACIÓN',
+        tag: 'ESCENARIO 02 · OPERACIÓN',
         title: 'Todo vive en WhatsApp, Excel y la cabeza de dos personas.',
         bullets: [
-          'Mapeamos dónde se pierde tiempo y dónde ocurren los errores manuales.',
+          'Detectamos dónde se pierde tiempo y dónde ocurren los errores manuales.',
           'Construimos flujos, sistemas internos o automatizaciones que tu equipo sí usa.'
         ],
         ctaLabel: 'Ordenar mi operación por WhatsApp',
         waMsg: 'Hola, quiero dejar de depender de procesos manuales en Excel y WhatsApp en mi negocio.'
       },
       {
-        tag: 'DIAGNÓSTICO // INVERSIÓN Y DATOS',
+        tag: 'ESCENARIO 03 · INVERSIÓN Y DATOS',
         title: 'Inviertes en anuncios o herramientas sin saber qué deja utilidad real.',
         bullets: [
           'Conectamos marketing, ventas y finanzas en indicadores fáciles de leer.',
@@ -124,8 +121,8 @@
         waMsg: 'Hola, quiero claridad en mis números para saber en qué sí vale la pena invertir en mi negocio.'
       },
       {
-        tag: 'DIAGNÓSTICO // WEB Y PRODUCTO',
-        title: 'Necesitas una web, app o plataforma que realmente impulse tu negocio.',
+        tag: 'ESCENARIO 04 · WEB Y PRODUCTO',
+        title: 'Necesitas una web, app o sistema que realmente impulse tu negocio.',
         bullets: [
           'Primero alineamos propuesta de valor, experiencia de usuario y objetivo comercial.',
           'Diseñamos y desarrollamos tu plataforma rápida, moderna y lista para convertir.'
@@ -135,27 +132,26 @@
       }
     ];
 
-    const pills = Array.from(document.querySelectorAll('[data-prompt-idx]'));
+    const tabs = Array.from(document.querySelectorAll('[data-prompt-idx]'));
     const tagEl = document.getElementById('console-tag');
     const titleEl = document.getElementById('console-title');
     const bulletsEl = document.getElementById('console-bullets');
     const ctaEl = document.getElementById('console-cta');
     const ctaLabelEl = document.getElementById('console-cta-label');
-    if (!pills.length || !titleEl || !bulletsEl || !ctaEl) return;
+    if (!tabs.length || !titleEl || !bulletsEl || !ctaEl) return;
 
-    function select(idx) {
-      const s = scenarios[idx];
-      if (!s) return;
-      pills.forEach((p, i) => p.setAttribute('aria-selected', String(i === idx)));
-      if (tagEl) tagEl.textContent = s.tag;
-      titleEl.textContent = s.title;
-      bulletsEl.innerHTML = s.bullets.map((b) => `<li>${b}</li>`).join('');
-      if (ctaLabelEl) ctaLabelEl.textContent = s.ctaLabel;
-      ctaEl.setAttribute('href', `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(s.waMsg)}`);
-    }
-
-    pills.forEach((pill) => {
-      pill.addEventListener('click', () => select(Number(pill.getAttribute('data-prompt-idx'))));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-prompt-idx'));
+        const s = scenarios[idx];
+        if (!s) return;
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === idx)));
+        if (tagEl) tagEl.textContent = s.tag;
+        titleEl.textContent = s.title;
+        bulletsEl.innerHTML = s.bullets.map((b) => `<li>${b}</li>`).join('');
+        if (ctaLabelEl) ctaLabelEl.textContent = s.ctaLabel;
+        ctaEl.setAttribute('href', `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(s.waMsg)}`);
+      });
     });
   }
 
@@ -188,13 +184,12 @@
   // 4. Menú móvil accesible
   function initMobileMenu() {
     const toggle = document.getElementById('menu-toggle');
-    const label = document.getElementById('menu-toggle-label');
     const drawer = document.getElementById('mobile-drawer');
     if (!toggle || !drawer) return;
 
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', String(open));
-      if (label) label.textContent = open ? 'Cerrar' : 'Menú';
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
       drawer.hidden = !open;
       document.body.style.overflow = open ? 'hidden' : '';
       if (!open) toggle.focus();
@@ -205,30 +200,13 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) setOpen(false); });
   }
 
-  // 5. Header scroll + Botón flotante contextual + Reveals + Analítica
+  // 5. Header scroll + Reveals + Tracking
   function initScrollAndTracking() {
     const header = document.getElementById('site-header');
-    const waFloat = document.getElementById('wa-float');
-    const heroSentinel = document.getElementById('hero-cta-sentinel');
-    const closingSentinel = document.getElementById('closing-cta-sentinel');
-
     if (header) {
-      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 20);
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 16);
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
-    }
-
-    if (waFloat && heroSentinel && closingSentinel && 'IntersectionObserver' in window) {
-      let heroIn = true, closingIn = false;
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.target === heroSentinel) heroIn = e.isIntersecting;
-          if (e.target === closingSentinel) closingIn = e.isIntersecting;
-        });
-        waFloat.classList.toggle('is-shown', !heroIn && !closingIn);
-      }, { threshold: 0.1 });
-      obs.observe(heroSentinel);
-      obs.observe(closingSentinel);
     }
 
     const reveals = document.querySelectorAll('[data-reveal]');
@@ -241,13 +219,12 @@
             obs.unobserve(e.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
       reveals.forEach((el) => rObs.observe(el));
     } else {
       reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
-    // Tracking de clics
     document.querySelectorAll('[data-wa-commercial]').forEach((el) => {
       el.addEventListener('click', () => trackEvent('whatsapp_click', {
         cta_location: el.getAttribute('data-wa-location') || 'unknown'

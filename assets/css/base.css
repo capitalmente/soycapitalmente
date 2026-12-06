@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Capitalmente — Base, Reset, Retícula Punteada y Transiciones de Entrada
+   Capitalmente — Base, Reset, Tipografía y Coreografía de Entrada
    ========================================================================== */
 
 *,
@@ -12,7 +12,6 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 1.5rem);
-  scroll-padding-bottom: 6rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -21,8 +20,8 @@ body {
   font-family: var(--font-body);
   font-size: var(--type-body);
   line-height: 1.6;
-  color: var(--cm-ink-primary);
-  background: var(--cm-bg-subtle);
+  color: var(--ink-dark);
+  background: var(--bg-obsidian);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -42,32 +41,32 @@ h1, h2, h3 {
 
 h1 {
   font-size: var(--type-hero);
-  font-weight: 700;
-  line-height: 1.02;
+  font-weight: 600;
+  line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
 h2 {
   font-size: var(--type-h2);
-  font-weight: 700;
-  line-height: 1.08;
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
 h3 {
   font-size: var(--type-h3);
   font-weight: 600;
-  line-height: 1.22;
+  line-height: 1.25;
   letter-spacing: -0.015em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--cm-ink-primary);
+  outline: 2px solid var(--ink-dark);
   outline-offset: 3px;
 }
 
 .is-dark :focus-visible {
-  outline-color: var(--cm-cyan);
+  outline-color: var(--ink-light);
 }
 
 .skip-link {
@@ -76,10 +75,10 @@ h3 {
   left: 1rem;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  background: var(--cm-green);
-  color: var(--cm-bg-navy);
-  font-weight: 700;
-  border-radius: var(--radius-md);
+  background: var(--bg-white);
+  color: var(--bg-obsidian);
+  font-weight: 600;
+  border-radius: var(--r-sm);
 }
 
 .skip-link:focus { top: 1rem; }
@@ -96,50 +95,28 @@ h3 {
   position: relative;
 }
 
-/* Textura arquitectónica punteada (patrón bdemerson.com) */
-.bg-dotted-light {
-  background-color: var(--cm-bg-subtle);
-  background-image: radial-gradient(rgba(11, 18, 32, 0.1) 1px, transparent 1px);
-  background-size: 28px 28px;
+/* Bandas full-bleed limpias (cero cajas repetitivas) */
+.band-obsidian {
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
 }
 
-.bg-white {
-  background-color: var(--cm-bg-light);
+.band-dark {
+  background: var(--bg-dark);
+  color: var(--ink-light);
 }
 
-/* Bloque oscuro redondeado estilo bdemerson / startup cloud */
-.dark-shell-wrap {
-  padding-inline: var(--sp-2);
+.band-white {
+  background: var(--bg-white);
+  color: var(--ink-dark);
 }
 
-@media (min-width: 768px) {
-  .dark-shell-wrap {
-    padding-inline: var(--sp-4);
-  }
+.band-subtle {
+  background: var(--bg-subtle);
+  color: var(--ink-dark);
 }
 
-.dark-shell {
-  background-color: var(--cm-bg-navy);
-  background-image:
-    radial-gradient(60% 50% at 80% 0%, rgba(0, 229, 255, 0.11), transparent 70%),
-    radial-gradient(50% 45% at 15% 100%, rgba(45, 227, 138, 0.08), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px;
-  color: var(--cm-ink-on-dark);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--cm-border-dark);
-  overflow: hidden;
-}
-
-/* Acento degradado eléctrico (patrón futurist-iq.com) */
-.t-grad {
-  background: var(--cm-grad-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.mono-tag {
+.kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -148,93 +125,73 @@ h3 {
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.375rem 0.75rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--cm-border-light);
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--cm-ink-primary);
+  color: var(--ink-muted);
 }
 
-.is-dark .mono-tag {
-  border-color: rgba(0, 229, 255, 0.28);
-  background: rgba(16, 25, 43, 0.8);
-  color: var(--cm-cyan);
+.is-dark .kicker {
+  color: var(--ink-light-muted);
 }
 
-.mono-tag__dot {
+.kicker__dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--cm-green);
+  background: var(--accent-green);
 }
 
 .lead {
   font-size: var(--type-lead);
-  line-height: 1.5;
-  color: var(--cm-ink-muted);
+  line-height: 1.55;
+  color: var(--ink-muted);
 }
 
-.is-dark .lead { color: var(--cm-ink-on-dark-muted); }
-.muted { color: var(--cm-ink-muted); }
-.is-dark .muted { color: var(--cm-ink-on-dark-muted); }
+.is-dark .lead { color: var(--ink-light-muted); }
+.muted { color: var(--ink-muted); }
+.is-dark .muted { color: var(--ink-light-muted); }
+.ink-soft { color: #9CA3AF; }
 
-/* ==========================================================================
-   COREOGRAFÍA DE ENTRADA (Masked Split-Line Reveal sin preloader bloqueante)
-   ========================================================================== */
+/* Masked Split-Line Reveal (entrada sin preloader bloqueante) */
 .split-mask {
   display: block;
   overflow: clip;
-  padding-bottom: 0.06em;
+  padding-bottom: 0.05em;
 }
 
 .split-line {
   display: block;
-  animation: cm-line-in 620ms var(--ease-out-expo) both;
+  animation: cm-line-in 600ms var(--ease) both;
 }
 
-.split-line--2 { animation-delay: 90ms; }
-.split-line--3 { animation-delay: 180ms; }
+.split-line--2 { animation-delay: 85ms; }
+.split-line--3 { animation-delay: 170ms; }
 
 @keyframes cm-line-in {
-  from {
-    transform: translateY(110%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+  from { transform: translateY(108%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
-.hero-stagger {
-  animation: cm-fade-up 580ms var(--ease-out-expo) both;
-  animation-delay: 240ms;
+.hero-fade {
+  animation: cm-fade 540ms var(--ease) both;
+  animation-delay: 220ms;
 }
 
-.hero-stagger--2 { animation-delay: 340ms; }
+.hero-fade--2 { animation-delay: 300ms; }
 
-@keyframes cm-fade-up {
-  from {
-    transform: translateY(18px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+@keyframes cm-fade {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
-/* Reveals en scroll */
+/* Scroll reveals suaves */
 .js-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity var(--dur-reveal) var(--ease-out-expo),
-              transform var(--dur-reveal) var(--ease-out-expo);
+  transform: translateY(20px);
+  transition: opacity var(--dur-reveal) var(--ease),
+              transform var(--dur-reveal) var(--ease);
 }
 
-.js-ready [data-reveal="delay-1"] { transition-delay: 80ms; }
-.js-ready [data-reveal="delay-2"] { transition-delay: 160ms; }
-.js-ready [data-reveal="delay-3"] { transition-delay: 240ms; }
+.js-ready [data-reveal="d1"] { transition-delay: 75ms; }
+.js-ready [data-reveal="d2"] { transition-delay: 150ms; }
 
 .js-ready [data-reveal].is-visible {
   opacity: 1;

@@ -6,14 +6,14 @@
   <title>Capitalmente — Datos para decidir. Sistemas para crecer.</title>
   <meta name="description" content="Consultoría estratégica y tecnología para PyMEs en crecimiento. Conectamos marketing, ventas, finanzas, operación y datos en sistemas reales.">
   <link rel="canonical" href="https://soycapitalmente.com/">
-  <meta name="theme-color" content="#070C17">
+  <meta name="theme-color" content="#05070B">
   <meta name="facebook-domain-verification" content="3tw7wj05ieqg1iot8c7wy5cft0pyy4">
 
   <meta property="og:site_name" content="Capitalmente">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Capitalmente — Datos para decidir. Sistemas para crecer.">
-  <meta property="og:description" content="Investigamos qué frena tus ventas o tu operación y construimos los sistemas para escalar sin caos.">
+  <meta property="og:description" content="Investigamos qué frena tus ventas o tu operación y construimos las soluciones para escalar sin caos.">
   <meta property="og:url" content="https://soycapitalmente.com/">
   <meta property="og:image" content="https://soycapitalmente.com/assets/img/hero-system.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="Estrategia, ventas, finanzas y tecnología para PyMEs en crecimiento.">
   <meta name="twitter:image" content="https://soycapitalmente.com/assets/img/hero-system.jpg">
 
-  <link rel="icon" href="./wp-content/uploads/2026/03/cropped-Diseno-sin-titulo-7-32x32.png" sizes="32x32">
+  <link rel="icon" href="./assets/img/favicon.png" sizes="32x32">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,7 @@
   <header class="site-header is-dark" id="site-header">
     <div class="container site-header__inner">
       <a href="#inicio" class="brand-mark" aria-label="Capitalmente — Inicio">
-        <span class="brand-mark__glyph" aria-hidden="true"></span>
+        <span class="brand-mark__sq" aria-hidden="true"></span>
         <span>CAPITALMENTE</span>
       </a>
 
@@ -84,14 +84,20 @@
       <a href="https://wa.me/525551396193?text=Hola%2C%20vi%20el%20sitio%20de%20Capitalmente%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20mi%20negocio."
          target="_blank"
          rel="noopener noreferrer"
-         class="btn btn--electric btn--sm site-header__cta"
+         class="btn btn--white btn--sm site-header__cta"
          data-wa-commercial
          data-wa-location="header">
-        <span>WhatsApp →</span>
+        <span class="btn__dot" aria-hidden="true"></span>
+        <span>Hablemos</span>
       </a>
 
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú">
-        <span id="menu-toggle-label">Menú</span>
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M3 7h14M3 13h14" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M5 5l10 10M15 5 5 15" stroke-linecap="round"/>
+        </svg>
       </button>
     </div>
   </header>
@@ -100,18 +106,19 @@
   <div class="mobile-drawer is-dark" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú móvil" hidden>
     <nav aria-label="Navegación móvil">
       <ul>
-        <li><a href="#destrabar" class="mobile-drawer__link" data-drawer-close>Diagnóstico <span>→</span></a></li>
-        <li><a href="#soluciones" class="mobile-drawer__link" data-drawer-close>Soluciones <span>→</span></a></li>
-        <li><a href="#proyectos" class="mobile-drawer__link" data-drawer-close>Proyectos <span>→</span></a></li>
-        <li><a href="#nosotros" class="mobile-drawer__link" data-drawer-close>Nosotros <span>→</span></a></li>
-        <li><a href="#articulos" class="mobile-drawer__link" data-drawer-close>Artículos <span>→</span></a></li>
+        <li><a href="#destrabar" class="mobile-drawer__link" data-drawer-close>Diagnóstico <span aria-hidden="true">→</span></a></li>
+        <li><a href="#soluciones" class="mobile-drawer__link" data-drawer-close>Soluciones <span aria-hidden="true">→</span></a></li>
+        <li><a href="#proyectos" class="mobile-drawer__link" data-drawer-close>Proyectos <span aria-hidden="true">→</span></a></li>
+        <li><a href="#nosotros" class="mobile-drawer__link" data-drawer-close>Nosotros <span aria-hidden="true">→</span></a></li>
+        <li><a href="#articulos" class="mobile-drawer__link" data-drawer-close>Artículos <span aria-hidden="true">→</span></a></li>
       </ul>
     </nav>
     <div class="mobile-drawer__actions">
       <a href="https://wa.me/525551396193?text=Hola%2C%20vi%20el%20sitio%20de%20Capitalmente%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20mi%20negocio."
          target="_blank" rel="noopener noreferrer"
-         class="btn btn--electric btn--lg" data-wa-commercial data-wa-location="mobile_menu" data-drawer-close>
-        <span>Hablemos por WhatsApp →</span>
+         class="btn btn--white btn--lg" data-wa-commercial data-wa-location="mobile_menu" data-drawer-close>
+        <span class="btn__dot" aria-hidden="true"></span>
+        <span>Hablemos por WhatsApp</span>
       </a>
       <a href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y"
          target="_blank" rel="noopener noreferrer"
@@ -123,35 +130,36 @@
 
   <main id="contenido-principal">
 
-    <!-- 01. HERO 100svh (38 palabras + escena 3D a medida + canvas ambiental) -->
+    <!-- 01. HERO (Full-bleed #05070B, 3 líneas equilibradas + visual integrado sin caja) -->
     <section class="hero is-dark" id="inicio" aria-labelledby="hero-title">
       <canvas class="hero__canvas" id="hero-stars" aria-hidden="true"></canvas>
 
       <div class="container hero__grid">
         <div class="hero__copy">
-          <span class="mono-tag">
-            <span class="mono-tag__dot" aria-hidden="true"></span>
+          <span class="kicker">
+            <span class="kicker__dot" aria-hidden="true"></span>
             <span>Estrategia · Tecnología · Datos</span>
           </span>
 
           <h1 id="hero-title">
             <span class="split-mask"><span class="split-line">Tu negocio ya funciona.</span></span>
-            <span class="split-mask"><span class="split-line split-line--2">Ahora hagamos que</span></span>
-            <span class="split-mask"><span class="split-line split-line--3 t-grad">crezca con orden.</span></span>
+            <span class="split-mask"><span class="split-line split-line--2">Hagamos que crezca</span></span>
+            <span class="split-mask"><span class="split-line split-line--3 ink-soft">con orden y sistemas.</span></span>
           </h1>
 
-          <p class="hero__sub hero-stagger">
-            Investigamos qué frena tus ventas o tu operación y construimos los sistemas para escalar sin caos.
+          <p class="hero__sub hero-fade">
+            Investigamos qué frena tus ventas o tu operación y construimos las soluciones para escalar sin caos.
           </p>
 
-          <div class="hero__actions hero-stagger hero-stagger--2" id="hero-cta-sentinel">
+          <div class="hero__actions hero-fade hero-fade--2">
             <a href="https://wa.me/525551396193?text=Hola%2C%20conoc%C3%AD%20Capitalmente%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20mi%20negocio."
                target="_blank" rel="noopener noreferrer"
-               class="btn btn--electric btn--lg"
+               class="btn btn--white btn--lg"
                data-wa-commercial
                data-wa-location="hero">
+              <span class="btn__dot" aria-hidden="true"></span>
               <span>Hablemos por WhatsApp</span>
-              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
@@ -162,79 +170,80 @@
           </div>
         </div>
 
-        <div class="hero__visual-wrap">
-          <img class="hero__visual-img"
-               src="./assets/img/hero-system.jpg"
-               alt="Arquitectura modular de sistemas, datos y crecimiento de Capitalmente"
-               width="1280"
-               height="960"
-               fetchpriority="high"
-               decoding="async">
-          <div class="hero__visual-overlay" aria-hidden="true"></div>
-          <div class="hero__telemetry">
-            <span><strong>●</strong> DATOS PARA DECIDIR</span>
-            <span>SISTEMAS PARA CRECER · MX</span>
-          </div>
+        <div class="hero__media">
+          <img src="./assets/img/hero-system.jpg"
+               alt="Arquitectura modular de datos y sistemas de Capitalmente"
+               width="1280" height="960"
+               fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
 
-    <!-- MARQUEE CONTINUO -->
-    <div class="marquee" aria-label="Capacidades principales">
+    <!-- MARQUEE SOBRIO -->
+    <div class="marquee" aria-label="Capacidades">
       <div class="marquee__track">
-        <span class="marquee__item"><span class="marquee__sep"></span>Investigación del cliente</span>
-        <span class="marquee__item"><span class="marquee__sep"></span>Estrategia comercial</span>
-        <span class="marquee__item"><span class="marquee__sep"></span>Marketing medible</span>
-        <span class="marquee__item"><span class="marquee__sep"></span>Finanzas y rentabilidad</span>
-        <span class="marquee__item"><span class="marquee__sep"></span>Web, Apps y Sistemas</span>
-        <span class="marquee__item"><span class="marquee__sep"></span>Automatización e IA</span>
-        <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Investigación del cliente</span>
-        <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Estrategia comercial</span>
-        <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Marketing medible</span>
-        <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Finanzas y rentabilidad</span>
-        <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Web, Apps y Sistemas</span>
-        <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Automatización e IA</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Investigación del cliente</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Estrategia comercial</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Marketing medible</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Finanzas y rentabilidad</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Web, Apps y Sistemas</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Automatización e IA</span>
+        <span class="marquee__item" aria-hidden="true"><span class="marquee__dot"></span>Investigación del cliente</span>
+        <span class="marquee__item" aria-hidden="true"><span class="marquee__dot"></span>Estrategia comercial</span>
+        <span class="marquee__item" aria-hidden="true"><span class="marquee__dot"></span>Marketing medible</span>
+        <span class="marquee__item" aria-hidden="true"><span class="marquee__dot"></span>Finanzas y rentabilidad</span>
+        <span class="marquee__item" aria-hidden="true"><span class="marquee__dot"></span>Web, Apps y Sistemas</span>
+        <span class="marquee__item" aria-hidden="true"><span class="marquee__dot"></span>Automatización e IA</span>
       </div>
     </div>
 
-    <!-- 02. CONSOLA INTERACTIVA TIPO CHATGPT ("¿Qué quieres destrabar hoy?") -->
-    <section class="section bg-dotted-light" id="destrabar" aria-labelledby="destrabar-title">
+    <!-- 02. DIAGNÓSTICO INTERACTIVO (Full-bleed #FFFFFF, sin puntitos macOS) -->
+    <section class="section band-white" id="destrabar" aria-labelledby="destrabar-title">
       <div class="container prompt-lab__grid">
         <div class="prompt-lab__intro" data-reveal>
-          <span class="mono-tag"><span class="mono-tag__dot"></span><span>01 · Diagnóstico rápido</span></span>
+          <span class="kicker"><span>01 / Diagnóstico rápido</span></span>
           <h2 id="destrabar-title">¿Qué quieres destrabar hoy en tu negocio?</h2>
-          <p class="lead">Elige el punto que más se parece a tu día a día y mira cómo lo atacamos.</p>
+          <p class="lead">Selecciona el reto que más se parece a tu momento actual.</p>
 
-          <div class="prompt-pills" role="tablist" aria-label="Retos frecuentes de PyMEs">
-            <button type="button" class="prompt-pill" role="tab" aria-selected="true" data-prompt-idx="0">Vender con constancia</button>
-            <button type="button" class="prompt-pill" role="tab" aria-selected="false" data-prompt-idx="1">Salir de Excel y WhatsApp</button>
-            <button type="button" class="prompt-pill" role="tab" aria-selected="false" data-prompt-idx="2">Saber dónde invertir</button>
-            <button type="button" class="prompt-pill" role="tab" aria-selected="false" data-prompt-idx="3">Construir web o app</button>
+          <div class="prompt-tabs" role="tablist" aria-label="Retos frecuentes">
+            <button type="button" class="prompt-tab" role="tab" aria-selected="true" data-prompt-idx="0">
+              <span>Vender con constancia</span><span class="prompt-tab__arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="prompt-tab" role="tab" aria-selected="false" data-prompt-idx="1">
+              <span>Salir de Excel y WhatsApp</span><span class="prompt-tab__arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="prompt-tab" role="tab" aria-selected="false" data-prompt-idx="2">
+              <span>Saber dónde sí vale invertir</span><span class="prompt-tab__arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="prompt-tab" role="tab" aria-selected="false" data-prompt-idx="3">
+              <span>Construir una web o app real</span><span class="prompt-tab__arrow" aria-hidden="true">→</span>
+            </button>
           </div>
         </div>
 
-        <div class="prompt-console is-dark" data-reveal="delay-1" role="tabpanel" aria-live="polite">
-          <div class="prompt-console__bar">
-            <span class="prompt-console__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span id="console-tag">CAPITALMENTE // DIAGNÓSTICO</span>
+        <div class="prompt-panel is-dark" data-reveal="d1" role="tabpanel" aria-live="polite">
+          <div class="prompt-panel__meta">
+            <span id="console-tag">ESCENARIO 01 · VENTAS</span>
+            <span class="prompt-panel__status"><span class="kicker__dot" aria-hidden="true"></span><span>ENFOQUE CAPITALMENTE</span></span>
           </div>
 
           <h3 id="console-title">Hay meses buenos y meses flojos, pero no sabes qué los mueve.</h3>
 
-          <ul class="prompt-console__bullets" id="console-bullets">
-            <li>Investigamos por qué te eligen tus clientes y dónde se enfría el cierre.</li>
-            <li>Ordenamos tu oferta y seguimiento comercial para dejar de depender de la suerte.</li>
+          <ul class="prompt-panel__list" id="console-bullets">
+            <li>Investigamos por qué te eligen tus clientes y en qué punto se enfría la venta.</li>
+            <li>Ordenamos oferta, canales y seguimiento para dejar de depender de la suerte.</li>
           </ul>
 
           <div>
             <a id="console-cta"
                href="https://wa.me/525551396193?text=Hola%2C%20quiero%20destrabar%20las%20ventas%20en%20mi%20negocio%20para%20crecer%20con%20constancia."
                target="_blank" rel="noopener noreferrer"
-               class="btn btn--electric"
+               class="btn btn--white"
                data-wa-commercial
                data-wa-location="prompt_console">
-              <span id="console-cta-label">Platicar esto por WhatsApp</span>
-              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <span class="btn__dot" aria-hidden="true"></span>
+              <span id="console-cta-label">Destrabar mis ventas por WhatsApp</span>
+              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
@@ -243,245 +252,285 @@
       </div>
     </section>
 
-    <!-- 03. SOLUCIONES — BENTO 2x2 CON VISUALES ARRIBA (patrón bdemerson.com) -->
-    <section class="section bg-white" id="soluciones" aria-labelledby="soluciones-title" data-observe-service="soluciones">
+    <!-- 03. QUÉ CONSTRUIMOS — BENTO 2x2 CON MICRO-INTERFACES HTML/CSS REALES -->
+    <section class="section band-subtle" id="soluciones" aria-labelledby="soluciones-title" data-observe-service="soluciones">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="mono-tag"><span class="mono-tag__dot"></span><span>02 · Qué construimos</span></span>
+          <span class="kicker"><span>02 / Qué construimos</span></span>
           <h2 id="soluciones-title">Cuatro frentes para escalar sin perder el control.</h2>
         </div>
 
         <div class="bento-2x2">
-          <!-- Card 1 -->
+          <!-- 01 Oportunidades -->
           <article class="bento-card" data-reveal>
-            <div class="bento-card__visual">
-              <svg viewBox="0 0 380 200" fill="none" role="img" aria-label="Visual de oportunidades de mercado">
-                <rect x="24" y="24" width="332" height="152" rx="12" fill="#10192B" stroke="#1E293B"/>
-                <path d="M52 142 C110 135, 140 86, 196 92 C250 98, 282 54, 330 48" stroke="#00E5FF" stroke-width="3" stroke-linecap="round"/>
-                <path d="M52 142 C110 135, 140 86, 196 92 C250 98, 282 54, 330 48 V156 H52 Z" fill="url(#g1)" opacity="0.22"/>
-                <circle cx="196" cy="92" r="6" fill="#0B1220" stroke="#00E5FF" stroke-width="3"/>
-                <circle cx="330" cy="48" r="7" fill="#2DE38A"/>
-                <rect x="52" y="42" width="110" height="10" rx="5" fill="#1E293B"/>
-                <rect x="52" y="60" width="72" height="8" rx="4" fill="#00E5FF" opacity="0.5"/>
-                <defs>
-                  <linearGradient id="g1" x1="190" y1="48" x2="190" y2="156" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#00E5FF"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-              </svg>
+            <div class="micro-ui is-dark" aria-hidden="true">
+              <div class="micro-ui__top">
+                <span>Mapa de demanda</span>
+                <span class="micro-ui__badge">JTBD · Investigación</span>
+              </div>
+              <div class="micro-ui__rows">
+                <div class="micro-ui__row"><span class="micro-ui__key">Entrevistas con clientes</span><span class="micro-ui__val micro-ui__val--ok">Hallazgos reales</span></div>
+                <div class="micro-ui__row"><span class="micro-ui__key">Fricción de compra</span><span class="micro-ui__val micro-ui__val--alert">Detectada</span></div>
+                <div class="micro-ui__row"><span class="micro-ui__key">Nueva propuesta de valor</span><span class="micro-ui__val micro-ui__val--cyan">Priorizada</span></div>
+              </div>
             </div>
             <div class="bento-card__body">
               <span class="bento-card__num">01 / OPORTUNIDADES</span>
               <h3>Encuentra dónde está el crecimiento</h3>
-              <p>Investigamos a tus clientes reales para detectar qué comprarían hoy y dónde dejas dinero sobre la mesa.</p>
+              <p>Investigamos a tus clientes reales para detectar qué comprarían hoy y qué oportunidades estás dejando pasar.</p>
             </div>
           </article>
 
-          <!-- Card 2 -->
-          <article class="bento-card" data-reveal="delay-1">
-            <div class="bento-card__visual">
-              <svg viewBox="0 0 380 200" fill="none" role="img" aria-label="Visual de embudo comercial">
-                <rect x="24" y="24" width="332" height="152" rx="12" fill="#10192B" stroke="#1E293B"/>
-                <rect x="52" y="48" width="276" height="22" rx="6" fill="#1E293B"/>
-                <rect x="52" y="48" width="224" height="22" rx="6" fill="#00E5FF" opacity="0.85"/>
-                <rect x="52" y="88" width="276" height="22" rx="6" fill="#1E293B"/>
-                <rect x="52" y="88" width="172" height="22" rx="6" fill="#2DE38A" opacity="0.85"/>
-                <rect x="52" y="128" width="276" height="22" rx="6" fill="#1E293B"/>
-                <rect x="52" y="128" width="126" height="22" rx="6" fill="#2DE38A"/>
-              </svg>
+          <!-- 02 Ventas -->
+          <article class="bento-card" data-reveal="d1">
+            <div class="micro-ui is-dark" aria-hidden="true">
+              <div class="micro-ui__top">
+                <span>Proceso comercial</span>
+                <span class="micro-ui__badge">Recorrido activo</span>
+              </div>
+              <div class="micro-ui__rows">
+                <div class="micro-ui__row">
+                  <span class="micro-ui__key">1. Atracción y oferta</span>
+                  <div class="micro-bar-track"><div class="micro-bar-fill" style="width: 88%;"></div></div>
+                </div>
+                <div class="micro-ui__row">
+                  <span class="micro-ui__key">2. Seguimiento ordenado</span>
+                  <div class="micro-bar-track"><div class="micro-bar-fill" style="width: 68%;"></div></div>
+                </div>
+                <div class="micro-ui__row">
+                  <span class="micro-ui__key">3. Cierre y recompra</span>
+                  <div class="micro-bar-track"><div class="micro-bar-fill micro-bar-fill--green" style="width: 52%;"></div></div>
+                </div>
+              </div>
             </div>
             <div class="bento-card__body">
               <span class="bento-card__num">02 / VENTAS</span>
               <h3>Mejora tu forma de vender</h3>
-              <p>Diseñamos ofertas claras, canales y seguimiento comercial para convertir interés en clientes constantes.</p>
+              <p>Diseñamos ofertas claras, canales y seguimiento comercial para convertir interés en ingresos constantes.</p>
             </div>
           </article>
 
-          <!-- Card 3 -->
+          <!-- 03 Operación -->
           <article class="bento-card" data-reveal>
-            <div class="bento-card__visual">
-              <svg viewBox="0 0 380 200" fill="none" role="img" aria-label="Visual de automatización y sistemas">
-                <rect x="24" y="24" width="332" height="152" rx="12" fill="#10192B" stroke="#1E293B"/>
-                <path d="M116 100 H156 M224 100 H264" stroke="#00E5FF" stroke-width="2.5" stroke-dasharray="4 4"/>
-                <rect x="48" y="72" width="68" height="56" rx="10" fill="#0B1220" stroke="#334155"/>
-                <circle cx="82" cy="100" r="10" fill="#00E5FF" opacity="0.85"/>
-                <rect x="156" y="64" width="68" height="72" rx="10" fill="#0B1220" stroke="#2DE38A" stroke-width="2"/>
-                <path d="M180 100 L188 108 L204 92" stroke="#2DE38A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="264" y="72" width="68" height="56" rx="10" fill="#0B1220" stroke="#334155"/>
-                <rect x="282" y="92" width="32" height="16" rx="4" fill="#2DE38A" opacity="0.85"/>
-              </svg>
+            <div class="micro-ui is-dark" aria-hidden="true">
+              <div class="micro-ui__top">
+                <span>Flujo operativo</span>
+                <span class="micro-ui__badge">Web · App · IA</span>
+              </div>
+              <div class="micro-ui__rows">
+                <div class="micro-ui__row"><span class="micro-ui__key">Entrada de pedidos / leads</span><span class="micro-ui__val">Centralizado</span></div>
+                <div class="micro-ui__row"><span class="micro-ui__key">Sistema administrativo</span><span class="micro-ui__val micro-ui__val--cyan">Conectado</span></div>
+                <div class="micro-ui__row"><span class="micro-ui__key">Tareas repetitivas</span><span class="micro-ui__val micro-ui__val--ok">Automatizadas</span></div>
+              </div>
             </div>
             <div class="bento-card__body">
               <span class="bento-card__num">03 / OPERACIÓN Y TECH</span>
               <h3>Simplifica tu operación</h3>
-              <p>Creamos webs, apps, sistemas internos y automatizaciones prácticas para quitar trabajo manual.</p>
+              <p>Creamos webs, apps, sistemas internos y automatizaciones prácticas para quitar trabajo manual y errores.</p>
             </div>
           </article>
 
-          <!-- Card 4 -->
-          <article class="bento-card" data-reveal="delay-1">
-            <div class="bento-card__visual">
-              <svg viewBox="0 0 380 200" fill="none" role="img" aria-label="Visual de tablero de inversión y datos">
-                <rect x="24" y="24" width="332" height="152" rx="12" fill="#10192B" stroke="#1E293B"/>
-                <rect x="52" y="108" width="28" height="44" rx="5" fill="#1E293B"/>
-                <rect x="96" y="88" width="28" height="64" rx="5" fill="#1E293B"/>
-                <rect x="140" y="96" width="28" height="56" rx="5" fill="#FF2E4D" opacity="0.85"/>
-                <rect x="184" y="68" width="28" height="84" rx="5" fill="#00E5FF"/>
-                <rect x="228" y="52" width="28" height="100" rx="5" fill="#2DE38A"/>
-                <circle cx="304" cy="100" r="28" stroke="#1E293B" stroke-width="8"/>
-                <path d="M304 72 A28 28 0 1 1 280 114" stroke="#2DE38A" stroke-width="8" stroke-linecap="round"/>
-              </svg>
+          <!-- 04 Datos -->
+          <article class="bento-card" data-reveal="d1">
+            <div class="micro-ui is-dark" aria-hidden="true">
+              <div class="micro-ui__top">
+                <span>Control de inversión</span>
+                <span class="micro-ui__badge">Evidencia</span>
+              </div>
+              <div class="micro-ui__rows">
+                <div class="micro-ui__row"><span class="micro-ui__key">Marketing</span><span class="micro-ui__val micro-ui__val--cyan">Qué atrae</span></div>
+                <div class="micro-ui__row"><span class="micro-ui__key">Ventas</span><span class="micro-ui__val micro-ui__val--ok">Qué convierte</span></div>
+                <div class="micro-ui__row"><span class="micro-ui__key">Operación y caja</span><span class="micro-ui__val">Qué deja utilidad</span></div>
+              </div>
             </div>
             <div class="bento-card__body">
               <span class="bento-card__num">04 / DATOS E INVERSIÓN</span>
               <h3>Decide dónde sí vale invertir</h3>
-              <p>Conectamos marketing, ventas y operación en números claros para invertir con evidencia, no por impulso.</p>
+              <p>Conectamos marketing, ventas y operación en indicadores claros para invertir con evidencia, no por impulso.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 04. DIFERENCIACIÓN — BLOQUE OSCURO REDONDEADO (estilo bdemerson) -->
-    <div class="dark-shell-wrap bg-white">
-      <section class="section dark-shell is-dark" id="diferenciacion" aria-labelledby="diff-title">
-        <div class="container diff__grid">
-          <div data-reveal>
-            <span class="mono-tag"><span class="mono-tag__dot"></span><span>03 · Por qué somos distintos</span></span>
-            <h2 id="diff-title" style="margin-top: 1rem;">Primero entendemos. <span class="t-grad">Luego construimos.</span></h2>
-            <p class="lead" style="margin-top: 1rem;">
-              No vendemos campañas ni software sueltos. Conectamos las 6 piezas del negocio y tenemos el equipo técnico para implementarlas.
-            </p>
-          </div>
+    <!-- 04. DIFERENCIACIÓN (Full-bleed #05070B, sin bug de cuernos en border-left) -->
+    <section class="section band-obsidian is-dark" id="diferenciacion" aria-labelledby="diff-title">
+      <div class="container diff__grid">
+        <div data-reveal>
+          <span class="kicker"><span class="kicker__dot"></span><span>03 / Nuestra diferencia</span></span>
+          <h2 id="diff-title" style="margin-top: 0.75rem;">Primero entendemos. <span class="ink-soft">Luego construimos.</span></h2>
+          <p class="lead" style="margin-top: 1rem;">
+            No vendemos campañas ni software sueltos. Conectamos las 6 piezas del negocio y tenemos la capacidad técnica para implementarlas.
+          </p>
+        </div>
 
-          <div data-reveal="delay-1">
-            <div class="diff__nodes" role="tablist" aria-label="Sistema conectado Capitalmente">
-              <button type="button" class="diff__node" role="tab" aria-selected="true" data-node-idx="0">
-                <span class="diff__node-num">01</span><span class="diff__node-name">Clientes</span>
-              </button>
-              <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="1">
-                <span class="diff__node-num">02</span><span class="diff__node-name">Estrategia</span>
-              </button>
-              <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="2">
-                <span class="diff__node-num">03</span><span class="diff__node-name">Ventas</span>
-              </button>
-              <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="3">
-                <span class="diff__node-num">04</span><span class="diff__node-name">Procesos</span>
-              </button>
-              <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="4">
-                <span class="diff__node-num">05</span><span class="diff__node-name">Tecnología</span>
-              </button>
-              <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="5">
-                <span class="diff__node-num">06</span><span class="diff__node-name">Datos</span>
-              </button>
-            </div>
-            <div class="diff__detail" role="tabpanel" aria-live="polite">
-              <strong id="diff-detail-title" style="font-family: var(--font-display); color: #fff;">01 · Clientes</strong>
-              <p id="diff-detail-text" class="muted" style="margin-top: 0.35rem;">Entendemos quién compra, con qué te compara y qué dudas frenan su decisión antes de invertir.</p>
-            </div>
+        <div data-reveal="d1">
+          <div class="diff__nodes" role="tablist" aria-label="Sistema conectado Capitalmente">
+            <button type="button" class="diff__node" role="tab" aria-selected="true" data-node-idx="0">
+              <span class="diff__node-num">01</span><span class="diff__node-name">Clientes</span>
+            </button>
+            <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="1">
+              <span class="diff__node-num">02</span><span class="diff__node-name">Estrategia</span>
+            </button>
+            <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="2">
+              <span class="diff__node-num">03</span><span class="diff__node-name">Ventas</span>
+            </button>
+            <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="3">
+              <span class="diff__node-num">04</span><span class="diff__node-name">Procesos</span>
+            </button>
+            <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="4">
+              <span class="diff__node-num">05</span><span class="diff__node-name">Tecnología</span>
+            </button>
+            <button type="button" class="diff__node" role="tab" aria-selected="false" data-node-idx="5">
+              <span class="diff__node-num">06</span><span class="diff__node-name">Datos</span>
+            </button>
+          </div>
+          <div class="diff__detail" role="tabpanel" aria-live="polite">
+            <strong id="diff-detail-title" style="font-family: var(--font-display); color: #fff;">01 · Clientes</strong>
+            <p id="diff-detail-text" class="muted" style="margin-top: 0.35rem;">Entendemos quién compra, con qué te compara y qué dudas frenan su decisión antes de invertir.</p>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <!-- 05A. PROYECTO 1 — STEFFSHOPPER (Visual-first) -->
-    <section class="section bg-dotted-light" id="proyectos" aria-labelledby="proyectos-title" data-observe-case="steffshopper">
+    <!-- 05A. PROYECTO 1 — STEFFSHOPPER (Full-bleed #FFFFFF, arquitectura real sin skeleton falso) -->
+    <section class="section band-white" id="proyectos" aria-labelledby="proyectos-title" data-observe-case="steffshopper">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="mono-tag"><span class="mono-tag__dot"></span><span>04 · Proyectos reales</span></span>
+          <span class="kicker"><span>04 / Proyectos reales</span></span>
           <h2 id="proyectos-title">Evidencia real, sin números inflados.</h2>
         </div>
 
-        <article class="project-card" data-reveal>
-          <div class="project-card__media">
-            <img src="./assets/img/steffshopper-showcase.jpg"
-                 alt="Showcase visual de plataforma web y móvil SteffShopper"
-                 width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-
-          <div class="project-card__content">
-            <span class="mono-tag">Caso metodológico · Comercio internacional</span>
+        <article class="case__grid" data-reveal>
+          <div class="case__content">
+            <span class="kicker"><span>Caso metodológico · Comercio internacional</span></span>
             <h3>SteffShopper</h3>
-            <p class="muted">
-              Estructuración integral de un negocio de compras asistidas: investigación del cliente, modelo comercial, marca, web, app para shoppers, sistema administrativo y analítica.
+            <p class="lead">
+              Aplicación integral de nuestra metodología empresarial para estructurar un negocio de compras asistidas e importación desde la investigación del consumidor hasta sus herramientas digitales.
             </p>
-            <div class="status-pills">
-              <span class="status-pill"><span class="dot-green"></span>Investigado y diseñado</span>
-              <span class="status-pill"><span class="dot-cyan"></span>En implementación</span>
-              <span class="status-pill"><span class="dot-outline"></span>Validación en curso</span>
-            </div>
             <a href="https://wa.me/525551396193?text=Hola%2C%20vi%20el%20caso%20de%20SteffShopper%20y%20quiero%20saber%20c%C3%B3mo%20aplicar%C3%ADa%20en%20mi%20negocio."
                target="_blank" rel="noopener noreferrer"
-               class="btn btn--dark"
+               class="btn btn--black"
                data-wa-commercial
                data-wa-location="proyectos_steffshopper">
-              <span>Preguntar por este enfoque →</span>
+              <span class="btn__dot" aria-hidden="true"></span>
+              <span>Preguntar por este enfoque</span>
+              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </a>
+          </div>
+
+          <div class="case__board" aria-label="Arquitectura y estado real de SteffShopper">
+            <div class="case__layer">
+              <div class="case__layer-head">
+                <span class="case__layer-tag">01 · Investigación y estrategia</span>
+                <span class="case__layer-state">● Realizado</span>
+              </div>
+              <span class="case__layer-title">Consumidor, entrevistas y Jobs to Be Done</span>
+              <span class="case__layer-desc">Fricciones de confianza en compras internacionales, modelo comercial y ofertas.</span>
+            </div>
+
+            <div class="case__layer">
+              <div class="case__layer-head">
+                <span class="case__layer-tag">02 · Marca y experiencia</span>
+                <span class="case__layer-state">● Realizado</span>
+              </div>
+              <span class="case__layer-title">Arquitectura de marca, recorrido y UX/UI</span>
+              <span class="case__layer-desc">Branding, diseño de servicio y experiencia digital para clientes y shoppers.</span>
+            </div>
+
+            <div class="case__layer">
+              <div class="case__layer-head">
+                <span class="case__layer-tag">03 · Tecnología y operación</span>
+                <span class="case__layer-state case__layer-state--active">● En implementación</span>
+              </div>
+              <span class="case__layer-title">Web, app para shoppers y sistema administrativo</span>
+              <span class="case__layer-desc">Herramientas conectadas con propuestas de trazabilidad y base educativa.</span>
+            </div>
+
+            <div class="case__layer">
+              <div class="case__layer-head">
+                <span class="case__layer-tag">04 · Medición y validación</span>
+                <span class="case__layer-state case__layer-state--pending">○ En validación</span>
+              </div>
+              <span class="case__layer-title">Analítica y experimentos comerciales</span>
+              <span class="case__layer-desc">Medición continua en operación real, sin proyectar cifras adelantadas.</span>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 05B. PROYECTO 2 — VIRUMI (Bloque oscuro redondeado · Producto propio) -->
-    <div class="dark-shell-wrap bg-dotted-light">
-      <section class="section dark-shell is-dark" id="virumi" aria-labelledby="virumi-title" data-observe-case="virumi">
-        <div class="container">
-          <article class="project-card project-card--reverse" data-reveal>
-            <div class="project-card__content">
-              <span class="mono-tag"><span class="mono-tag__dot"></span><span>Producto digital propio</span></span>
-              <h2 id="virumi-title">Virumi</h2>
-              <p class="lead">
-                App móvil diseñada y desarrollada internamente por Capitalmente para organizar convivencia, tareas y gastos compartidos entre roomies.
-              </p>
-              <div class="status-pills">
-                <span class="status-pill"><span class="dot-green"></span>v1.2.0+5</span>
-                <span class="status-pill"><span class="dot-cyan"></span>Android &amp; iOS</span>
-                <span class="status-pill"><span class="dot-outline"></span>Desarrollo activo</span>
-              </div>
-              <p class="muted" style="font-size: 0.875rem;">
-                Producto propio independiente de nuestros proyectos de consultoría — prueba viva de que construimos tecnología real.
-              </p>
+    <!-- 05B. PROYECTO 2 — VIRUMI (Full-bleed #0B0F17 con gráfico oficial real + CTA) -->
+    <section class="section band-dark is-dark" id="virumi" aria-labelledby="virumi-title" data-observe-case="virumi">
+      <div class="container">
+        <article class="virumi__grid" data-reveal>
+          <div class="case__content">
+            <span class="kicker"><span class="kicker__dot"></span><span>Producto digital propio</span></span>
+            <h2 id="virumi-title">Virumi</h2>
+            <p class="lead">
+              Aplicación móvil diseñada y desarrollada internamente por Capitalmente para organizar acuerdos, tareas y gastos compartidos entre roomies.
+            </p>
+            <div class="virumi__meta-row">
+              <div class="virumi__meta-item"><span>Tipo</span><strong>Producto propio</strong></div>
+              <div class="virumi__meta-item"><span>Versión</span><strong>1.2.0+5</strong></div>
+              <div class="virumi__meta-item"><span>Plataformas</span><strong>Android &amp; iOS</strong></div>
             </div>
+            <p class="muted" style="font-size: 0.875rem;">
+              Producto propio independiente de nuestra consultoría — demuestra que diseñamos y construimos software real.
+            </p>
+            <a href="https://wa.me/525551396193?text=Hola%2C%20vi%20Virumi%20en%20Capitalmente%20y%20me%20interesa%20platicar%20sobre%20desarrollar%20una%20app%20o%20sistema%20para%20mi%20negocio."
+               target="_blank" rel="noopener noreferrer"
+               class="btn btn--white"
+               data-wa-commercial
+               data-wa-location="proyectos_virumi">
+              <span class="btn__dot" aria-hidden="true"></span>
+              <span>¿Necesitas una app o sistema? Hablemos</span>
+              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
 
-            <div class="project-card__media">
-              <img src="./assets/img/virumi-showcase.jpg"
-                   alt="Showcase dark-mode de la app móvil Virumi"
-                   width="1280" height="720" loading="lazy" decoding="async">
-            </div>
-          </article>
-        </div>
-      </section>
-    </div>
+          <div class="virumi__media">
+            <img src="./assets/img/virumi-feature.png"
+                 alt="Virumi — Tu casa compartida, en orden. Tareas y Turnos, Gastos Divididos y Acuerdos."
+                 width="1024" height="500" loading="lazy" decoding="async">
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <!-- 06. METODOLOGÍA (5 pasos limpios) -->
-    <section class="section bg-dotted-light" id="metodologia" aria-labelledby="metodologia-title">
+    <!-- 06. METODOLOGÍA (Full-bleed #F6F7F9 · Riel conectado 01->05) -->
+    <section class="section band-subtle" id="metodologia" aria-labelledby="metodologia-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="mono-tag"><span class="mono-tag__dot"></span><span>05 · Cómo trabajamos</span></span>
+          <span class="kicker"><span>05 / Metodología</span></span>
           <h2 id="metodologia-title">Cinco pasos claros. Cero burocracia.</h2>
         </div>
 
-        <ol class="steps-row" data-reveal="delay-1">
-          <li class="step-tile"><span class="step-tile__num">01</span><h3>Conocemos tu negocio</h3><p>Revisamos cómo vendes, operas y qué quieres lograr.</p></li>
-          <li class="step-tile"><span class="step-tile__num">02</span><h3>Detectamos qué frena</h3><p>Separamos síntomas de causas reales con datos.</p></li>
-          <li class="step-tile"><span class="step-tile__num">03</span><h3>Diseñamos el plan</h3><p>Prioridades claras acordes a tu etapa y presupuesto.</p></li>
-          <li class="step-tile"><span class="step-tile__num">04</span><h3>Construimos contigo</h3><p>Implementamos procesos, web, apps o automatizaciones.</p></li>
-          <li class="step-tile"><span class="step-tile__num">05</span><h3>Medimos y ajustamos</h3><p>Evaluamos resultados reales para sostener el crecimiento.</p></li>
+        <ol class="method-rail" data-reveal="d1">
+          <li class="method-step"><span class="method-step__num">01</span><div><h3>Conocemos tu negocio</h3><p>Revisamos cómo vendes, operas y qué quieres lograr.</p></div></li>
+          <li class="method-step"><span class="method-step__num">02</span><div><h3>Detectamos qué frena</h3><p>Separamos síntomas de causas reales con evidencia.</p></div></li>
+          <li class="method-step"><span class="method-step__num">03</span><div><h3>Diseñamos el plan</h3><p>Prioridades claras acordes a tu etapa y presupuesto.</p></div></li>
+          <li class="method-step"><span class="method-step__num">04</span><div><h3>Construimos contigo</h3><p>Implementamos procesos, web, apps o automatizaciones.</p></div></li>
+          <li class="method-step"><span class="method-step__num">05</span><div><h3>Medimos y ajustamos</h3><p>Evaluamos resultados reales para sostener el avance.</p></div></li>
         </ol>
       </div>
     </section>
 
-    <!-- 07. NOSOTROS -->
-    <section class="section bg-white" id="nosotros" aria-labelledby="nosotros-title">
+    <!-- 07. NOSOTROS (Full-bleed #FFFFFF) -->
+    <section class="section band-white" id="nosotros" aria-labelledby="nosotros-title">
       <div class="container about__grid">
         <figure class="about__photo" data-reveal>
-          <img src="./wp-content/uploads/2026/03/Diseno-sin-titulo.jpg"
-               alt="Capitalmente — Fundador y equipo"
+          <img src="./assets/img/founder.jpg"
+               alt="Fundador de Capitalmente"
                width="900" height="1100" loading="lazy" decoding="async">
         </figure>
 
-        <div class="about__copy" data-reveal="delay-1">
-          <span class="mono-tag"><span class="mono-tag__dot"></span><span>06 · Nosotros</span></span>
+        <div class="about__copy" data-reveal="d1">
+          <span class="kicker"><span>06 / Nosotros</span></span>
           <h2 id="nosotros-title">Personas reales construyendo negocios con cabeza fría.</h2>
           <p class="lead">
             Unimos psicología, estrategia, diseño y tecnología para resolver problemas de negocio sin rodeos ni humo corporativo.
@@ -489,97 +538,94 @@
           <p class="muted">
             Trabajamos directo con fundadores y dueños de PyMEs: hablamos claro, decimos cuando algo conviene esperar y construimos herramientas que tu equipo realmente usa.
           </p>
-          <div class="tag-cloud" aria-label="Disciplinas integradas">
-            <span class="tag-chip">Psicología</span>
-            <span class="tag-chip">Filosofía</span>
-            <span class="tag-chip">Investigación</span>
-            <span class="tag-chip">Marketing</span>
-            <span class="tag-chip">Estrategia</span>
-            <span class="tag-chip">Diseño UX/UI</span>
-            <span class="tag-chip">Tecnología</span>
+          <div class="disciplines" aria-label="Disciplinas integradas">
+            <span class="discipline-tag">Psicología</span>
+            <span class="discipline-tag">Filosofía</span>
+            <span class="discipline-tag">Investigación</span>
+            <span class="discipline-tag">Marketing</span>
+            <span class="discipline-tag">Estrategia</span>
+            <span class="discipline-tag">Diseño UX/UI</span>
+            <span class="discipline-tag">Tecnología</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 08. ARTÍCULOS REALES -->
-    <section class="section bg-dotted-light" id="articulos" aria-labelledby="articulos-title">
+    <!-- 08. ARTÍCULOS EDITORIALES CLICABLES (Full-bleed #F6F7F9, cero miniaturas YouTube) -->
+    <section class="section band-subtle" id="articulos" aria-labelledby="articulos-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="mono-tag"><span class="mono-tag__dot"></span><span>07 · Artículos</span></span>
+          <span class="kicker"><span>07 / Artículos e investigaciones</span></span>
           <h2 id="articulos-title">Ideas para pensar mejor tu negocio.</h2>
         </div>
 
-        <div class="articles-grid" data-reveal="delay-1">
-          <article class="article-card" data-article-title="Automatizar sin estrategia solo escala el desorden">
-            <img src="./wp-content/uploads/2026/07/capitalmente-1-768x480.jpg" alt="Automatizar sin estrategia solo escala el desorden" width="768" height="480" loading="lazy" decoding="async">
-            <div class="article-card__body">
-              <span class="article-card__meta">09.07.2026 · Operación</span>
+        <div class="articles-grid" data-reveal="d1">
+          <a class="article-link" href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y" target="_blank" rel="noopener noreferrer" data-wa-channel data-wa-location="article_1">
+            <div>
+              <span class="article-link__meta">09.07.2026 · Operación</span>
               <h3>Automatizar sin estrategia solo escala el desorden</h3>
-              <p>Meter herramientas sobre procesos confusos solo acelera los errores.</p>
+              <p>Meter herramientas sobre procesos confusos multiplica los errores en lugar de resolverlos.</p>
             </div>
-          </article>
+            <span class="article-link__cta">Leer en el Canal de WhatsApp →</span>
+          </a>
 
-          <article class="article-card" data-article-title="El peor competidor en ventas es la no decisión">
-            <img src="./wp-content/uploads/2026/06/capitalmente-768x480.jpg" alt="El peor competidor en ventas es la no decisión" width="768" height="480" loading="lazy" decoding="async">
-            <div class="article-card__body">
-              <span class="article-card__meta">26.06.2026 · Ventas</span>
+          <a class="article-link" href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y" target="_blank" rel="noopener noreferrer" data-wa-channel data-wa-location="article_2">
+            <div>
+              <span class="article-link__meta">26.06.2026 · Ventas</span>
               <h3>El peor competidor en ventas es la no decisión</h3>
-              <p>Vender bien es ayudar al cliente a resolver dudas y decidir sin fricción.</p>
+              <p>Vender bien no es solo ganarle a otro proveedor: es ayudar al cliente a resolver sus dudas.</p>
             </div>
-          </article>
+            <span class="article-link__cta">Leer en el Canal de WhatsApp →</span>
+          </a>
 
-          <article class="article-card" data-article-title="El crecimiento no solo trae ingresos: también exige caja">
-            <img src="./wp-content/uploads/2026/06/Diseno-sin-titulo-7-768x480.jpg" alt="El crecimiento no solo trae ingresos: también exige caja" width="768" height="480" loading="lazy" decoding="async">
-            <div class="article-card__body">
-              <span class="article-card__meta">23.06.2026 · Finanzas</span>
+          <a class="article-link" href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y" target="_blank" rel="noopener noreferrer" data-wa-channel data-wa-location="article_3">
+            <div>
+              <span class="article-link__meta">23.06.2026 · Finanzas</span>
               <h3>El crecimiento no solo trae ingresos: también exige caja</h3>
-              <p>Por qué vender más puede apretar tus finanzas si no cuidas el flujo.</p>
+              <p>Por qué vender más puede apretar tus finanzas si el flujo de efectivo no acompaña el ritmo.</p>
             </div>
-          </article>
+            <span class="article-link__cta">Leer en el Canal de WhatsApp →</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 09. FAQS EN ACORDEÓN OSCURO MODERNO (jamiewindell + bdemerson) -->
-    <div class="dark-shell-wrap bg-dotted-light">
-      <section class="section dark-shell is-dark" id="faq" aria-labelledby="faq-title">
-        <div class="container faq__grid">
-          <div data-reveal>
-            <span class="mono-tag"><span class="mono-tag__dot"></span><span>08 · Dudas directas</span></span>
-            <h2 id="faq-title" style="margin-top: 1rem;">Preguntas rápidas, respuestas claras.</h2>
-            <p class="muted" style="margin-top: 1rem;">Sin letra chiquita ni tecnicismos innecesarios.</p>
-          </div>
-
-          <div class="faq__list" data-reveal="delay-1">
-            <details class="faq__item" open>
-              <summary><span>¿Son una agencia de marketing o de software?</span><span class="faq__plus" aria-hidden="true">+</span></summary>
-              <p class="faq__answer">Ninguna por separado. Empezamos entendiendo qué frena tus ventas o tu operación, y luego construimos la mezcla exacta de estrategia, diseño, web/app o datos que tu negocio necesita.</p>
-            </details>
-            <details class="faq__item">
-              <summary><span>¿Necesito saber de tecnología o métricas para trabajar con ustedes?</span><span class="faq__plus" aria-hidden="true">+</span></summary>
-              <p class="faq__answer">No. Tú conoces tu negocio; nosotros traducimos todo a decisiones claras en español normal para que tú y tu equipo puedan usarlo desde el día uno.</p>
-            </details>
-            <details class="faq__item">
-              <summary><span>¿Cómo empezamos si todavía no sé bien qué necesito?</span><span class="faq__plus" aria-hidden="true">+</span></summary>
-              <p class="faq__answer">Escríbenos por WhatsApp, cuéntanos en 2 minutos qué está pasando en tu empresa y revisamos juntos si hace sentido trabajar o por dónde conviene empezar.</p>
-            </details>
-            <details class="faq__item">
-              <summary><span>¿Cuál es la diferencia entre su WhatsApp y el Canal de WhatsApp?</span><span class="faq__plus" aria-hidden="true">+</span></summary>
-              <p class="faq__answer">El WhatsApp comercial es chat directo 1 a 1 para hablar de tu proyecto. El Canal de WhatsApp es solo lectura para recibir ideas, investigaciones y herramientas prácticas.</p>
-            </details>
-          </div>
+    <!-- 09. FAQS (Full-bleed #05070B) -->
+    <section class="section band-obsidian is-dark" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div data-reveal>
+          <span class="kicker"><span class="kicker__dot"></span><span>08 / Preguntas directas</span></span>
+          <h2 id="faq-title" style="margin-top: 0.75rem;">Respuestas claras, sin letra chiquita.</h2>
         </div>
-      </section>
-    </div>
 
-    <!-- 10. NEWSLETTER VÍA CANAL DE WHATSAPP -->
-    <section class="section bg-dotted-light" id="newsletter" aria-labelledby="newsletter-title">
+        <div class="faq__list" data-reveal="d1">
+          <details class="faq__item" open>
+            <summary><span>¿Son una agencia de marketing o de desarrollo?</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p class="faq__answer">Ninguna por separado. Empezamos entendiendo qué frena tus ventas o tu operación, y luego construimos la mezcla exacta de estrategia, diseño, web/app o datos que tu negocio necesita.</p>
+          </details>
+          <details class="faq__item">
+            <summary><span>¿Necesito saber de tecnología o métricas para trabajar con ustedes?</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p class="faq__answer">No. Tú conoces tu negocio; nosotros traducimos todo a decisiones claras en español normal para que tú y tu equipo puedan usarlo desde el día uno.</p>
+          </details>
+          <details class="faq__item">
+            <summary><span>¿Cómo empezamos si todavía no sé bien qué necesito?</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p class="faq__answer">Escríbenos por WhatsApp, cuéntanos en dos minutos qué está pasando en tu empresa y revisamos juntos si hace sentido trabajar o por dónde conviene empezar.</p>
+          </details>
+          <details class="faq__item">
+            <summary><span>¿Cuál es la diferencia entre el WhatsApp comercial y el Canal de WhatsApp?</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p class="faq__answer">El WhatsApp comercial es chat directo 1 a 1 para hablar de tu proyecto. El Canal de WhatsApp es solo lectura para recibir investigaciones, ideas y herramientas prácticas.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. NEWSLETTER VÍA CANAL DE WHATSAPP (Full-bleed #FFFFFF, sin bug border-left) -->
+    <section class="section band-white" id="newsletter" aria-labelledby="newsletter-title">
       <div class="container">
         <div class="newsletter-box" data-reveal>
-          <div style="max-width: 56ch;">
-            <span class="mono-tag" style="border-color: rgba(0,107,125,0.3); color: var(--cm-cyan-ink);">Newsletter · Canal de WhatsApp (solo lectura)</span>
-            <h2 id="newsletter-title" style="margin-top: 0.75rem;">Aprende a pensar mejor tu negocio.</h2>
+          <div style="max-width: 54ch;">
+            <span class="kicker" style="color: var(--accent-cyan-ink);">Newsletter · Canal de WhatsApp (solo lectura)</span>
+            <h2 id="newsletter-title" style="margin-top: 0.5rem;">Aprende a pensar mejor tu negocio.</h2>
             <p class="muted" style="margin-top: 0.5rem;">Investigaciones, herramientas e ideas prácticas directo en WhatsApp. Sin spam y tu número permanece privado.</p>
           </div>
 
@@ -594,27 +640,26 @@
       </div>
     </section>
 
-    <!-- 11. CIERRE COMERCIAL EN BLOQUE OSCURO REDONDEADO -->
-    <div class="dark-shell-wrap bg-dotted-light" style="padding-bottom: 3rem;">
-      <section class="section dark-shell is-dark" id="cierre" aria-labelledby="cierre-title">
-        <div class="container closing" id="closing-cta-sentinel" data-reveal>
-          <span class="mono-tag"><span class="mono-tag__dot"></span><span>Empecemos hoy</span></span>
-          <h2 id="cierre-title">¿Qué te gustaría <span class="t-grad">mejorar en tu negocio?</span></h2>
-          <p class="lead">Cuéntanos qué está pasando en tu empresa y exploremos cómo podemos ayudarte.</p>
-          <a href="https://wa.me/525551396193?text=Hola%2C%20estoy%20viendo%20qu%C3%A9%20mejorar%20en%20mi%20negocio%20y%20me%20gustar%C3%ADa%20platicar%20con%20ustedes."
-             target="_blank" rel="noopener noreferrer"
-             class="btn btn--electric btn--lg"
-             data-wa-commercial
-             data-wa-location="closing">
-            <span>Hablemos por WhatsApp</span>
-            <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <p class="muted" style="font-size: 0.875rem;">Conversación directa y humana · Sin formularios largos</p>
-        </div>
-      </section>
-    </div>
+    <!-- 11. CIERRE COMERCIAL (Full-bleed #05070B) -->
+    <section class="section band-obsidian is-dark" id="cierre" aria-labelledby="cierre-title">
+      <div class="container closing" data-reveal>
+        <span class="kicker"><span class="kicker__dot"></span><span>Empecemos hoy</span></span>
+        <h2 id="cierre-title">¿Qué te gustaría mejorar en tu negocio?</h2>
+        <p class="lead">Cuéntanos qué está pasando en tu empresa y exploremos cómo podemos ayudarte.</p>
+        <a href="https://wa.me/525551396193?text=Hola%2C%20estoy%20viendo%20qu%C3%A9%20mejorar%20en%20mi%20negocio%20y%20me%20gustar%C3%ADa%20platicar%20con%20ustedes."
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn--white btn--lg"
+           data-wa-commercial
+           data-wa-location="closing">
+          <span class="btn__dot" aria-hidden="true"></span>
+          <span>Hablemos por WhatsApp</span>
+          <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <p class="muted" style="font-size: 0.875rem;">Conversación directa y humana · Sin formularios largos</p>
+      </div>
+    </section>
 
   </main>
 
@@ -623,12 +668,13 @@
     <div class="container">
       <div class="footer__grid">
         <div>
-          <a href="#inicio" class="brand-mark"><span class="brand-mark__glyph" aria-hidden="true"></span><span>CAPITALMENTE</span></a>
+          <a href="#inicio" class="brand-mark"><span class="brand-mark__sq" aria-hidden="true"></span><span>CAPITALMENTE</span></a>
           <p style="font-family: var(--font-display); margin-top: 0.5rem;">Datos para decidir. Sistemas para crecer.</p>
+          <p class="muted" style="font-size: 0.875rem; margin-top: 0.35rem;">Consultoría estratégica y tecnología para PyMEs.</p>
         </div>
 
         <div>
-          <p class="mono-tag" style="margin-bottom: 0.75rem;">Explorar</p>
+          <p class="footer__col-title">Explorar</p>
           <ul class="footer__links">
             <li><a href="#destrabar" class="footer__link">Diagnóstico rápido</a></li>
             <li><a href="#soluciones" class="footer__link">Soluciones</a></li>
@@ -639,13 +685,13 @@
         </div>
 
         <div>
-          <p class="mono-tag" style="margin-bottom: 0.75rem;">Canales</p>
+          <p class="footer__col-title">Canales</p>
           <ul class="footer__links">
             <li>
               <a href="https://wa.me/525551396193?text=Hola%2C%20vi%20el%20sitio%20de%20Capitalmente%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20mi%20negocio."
                  target="_blank" rel="noopener noreferrer"
                  class="footer__link" data-wa-commercial data-wa-location="footer">
-                WhatsApp comercial (proyectos)
+                WhatsApp comercial (proyectos y asesoría)
               </a>
             </li>
             <li>
@@ -661,24 +707,10 @@
 
       <div class="footer__bottom">
         <span>&copy; 2026 Capitalmente. Todos los derechos reservados.</span>
-        <span>Aviso de privacidad en actualización.</span>
+        <a href="./privacidad.html">Aviso de privacidad</a>
       </div>
     </div>
   </footer>
-
-  <!-- BOTÓN FLOTANTE CONTEXTUAL -->
-  <a href="https://wa.me/525551396193?text=Hola%2C%20vi%20el%20sitio%20de%20Capitalmente%20y%20me%20gustar%C3%ADa%20platicar%20sobre%20mi%20negocio."
-     target="_blank" rel="noopener noreferrer"
-     class="wa-float"
-     id="wa-float"
-     aria-label="Hablemos por WhatsApp"
-     data-wa-commercial
-     data-wa-location="floating">
-    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <path d="M17 9.5a7 7 0 0 1-10.2 6.2L3 17l1.3-3.6A7 7 0 1 1 17 9.5Z" stroke-linejoin="round"/>
-    </svg>
-    <span class="wa-float__label">WhatsApp</span>
-  </a>
 
   <script defer src="./assets/js/main.js"></script>
 </body>

@@ -1,55 +1,49 @@
 /* ==========================================================================
-   Capitalmente — Design Tokens (Startup Tech Editorial · SpaceX / Cloud Vibe)
-   WCAG 2.2 AA · Sistema espacial base 8px · Retícula 12/8/4
+   Capitalmente — Design Tokens (Linear / OpenAI / SpaceX Craft)
+   Sin gradientes neón · Contraste WCAG 2.2 AA · Base 8px
    ========================================================================== */
 
 :root {
   /* Superficies */
-  --cm-bg-dark: #070C17;
-  --cm-bg-navy: #0B1220;
-  --cm-bg-dark-card: #10192B;
-  --cm-bg-light: #FFFFFF;
-  --cm-bg-subtle: #F3F5F8;
+  --bg-obsidian: #05070B;
+  --bg-dark: #0B0F17;
+  --bg-dark-elev: #111827;
+  --bg-white: #FFFFFF;
+  --bg-subtle: #F6F7F9;
 
-  /* Tinta / Texto */
-  --cm-ink-primary: #0B1220;
-  --cm-ink-muted: #475467;           /* 7.0:1+ sobre claro */
-  --cm-ink-on-dark: #FFFFFF;         /* 18.7:1 sobre oscuro */
-  --cm-ink-on-dark-muted: #9FB0C8;   /* 8.3:1 sobre #0B1220 */
+  /* Tintas */
+  --ink-dark: #0B0F17;
+  --ink-muted: #4B5563;          /* 7.5:1 sobre #FFFFFF */
+  --ink-light: #FFFFFF;          /* 19.6:1 sobre #05070B */
+  --ink-light-muted: #9CA3AF;    /* 7.6:1 sobre #05070B */
 
-  /* Acentos eléctricos */
-  --cm-green: #2DE38A;
-  --cm-green-hover: #24CC7A;
-  --cm-cyan: #00E5FF;
-  --cm-red: #FF2E4D;
-  --cm-grad-brand: linear-gradient(95deg, #2DE38A 0%, #00E5FF 100%);
+  /* Acentos de precisión (uso quirúrgico, nunca saturación neón) */
+  --accent-green: #2DE38A;
+  --accent-cyan: #00E5FF;
+  --accent-red: #FF2E4D;
+  --accent-cyan-ink: #006B7D;    /* 6.2:1 sobre blanco */
+  --accent-green-ink: #0D7A47;   /* 5.4:1 sobre blanco */
+  --accent-red-ink: #C81432;     /* 5.8:1 sobre blanco */
 
-  /* Variantes accesibles sobre fondos claros (WCAG AA >= 4.5:1) */
-  --cm-cyan-ink: #006B7D;
-  --cm-green-ink: #0D7A47;
-  --cm-red-ink: #C81432;
-
-  /* Bordes y sombras */
-  --cm-border-light: #D7DFEA;
-  --cm-border-dark: rgba(255, 255, 255, 0.1);
-  --cm-border-glow: rgba(0, 229, 255, 0.45);
-  --cm-shadow-soft: 0 12px 32px rgba(11, 18, 32, 0.08);
-  --cm-shadow-glow: 0 0 28px rgba(45, 227, 138, 0.32);
+  /* Bordes Hairline 1px */
+  --line-light: #E2E6EE;
+  --line-dark: rgba(255, 255, 255, 0.1);
+  --line-dark-strong: rgba(255, 255, 255, 0.22);
 
   /* Tipografía */
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --type-hero: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);      /* 40px -> 76px */
-  --type-h2: clamp(1.875rem, 1.35rem + 2vw, 3.125rem);      /* 30px -> 50px */
-  --type-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);        /* 20px -> 24px */
-  --type-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);    /* 17px -> 20px */
+  --type-hero: clamp(2.25rem, 1.35rem + 3vw, 4.125rem);     /* 36px -> 66px */
+  --type-h2: clamp(1.75rem, 1.25rem + 1.8vw, 2.875rem);     /* 28px -> 46px */
+  --type-h3: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem); /* 19px -> 23px */
+  --type-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);  /* 17px -> 19px */
   --type-body: 1rem;
   --type-meta: 0.875rem;
   --type-mono: 0.75rem;
 
-  /* Espaciado */
+  /* Espaciado (base 8px) */
   --sp-2: 0.5rem;
   --sp-3: 1rem;
   --sp-4: 1.5rem;
@@ -58,30 +52,29 @@
   --sp-7: 4rem;
   --sp-8: 6rem;
 
-  /* Radios */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-pill: 999px;
+  /* Radios contenidos */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
 
   /* Layout */
-  --container-max: 1320px;
+  --container-max: 1280px;
   --page-margin: 1.25rem;
-  --header-h: 68px;
+  --header-h: 64px;
   --section-py: 4.5rem;
 
   /* Motion */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-ui: 200ms;
-  --dur-reveal: 560ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-ui: 180ms;
+  --dur-reveal: 520ms;
 }
 
 @media (min-width: 768px) {
   :root {
     --page-margin: 2rem;
     --section-py: 6rem;
-    --header-h: 74px;
+    --header-h: 72px;
   }
 }
 
