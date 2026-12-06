@@ -1,51 +1,61 @@
 /* ==========================================================================
-   Capitalmente — Design Tokens (Estudio Editorial monads.ch + zipcio.com)
-   Paleta liberada: Piedra cálida #F2F1ED · Carbón #111214 · Lima #D2FF3A
-   Lavanda #C9B8FF · Naranja #FF7A3D · WCAG 2.2 AA/AAA
+   Capitalmente — Sistema Visual Original (Identidad Propia)
+   Alabastro #F7F6F2 · Medianoche #0A111F · Cobalto #2563EB · Ámbar #F59E0B
+   WCAG 2.2 AA/AAA verificado · Base 8px
    ========================================================================== */
 
 :root {
   /* Superficies */
-  --bg-stone: #F2F1ED;
+  --bg-alabaster: #F7F6F2;
   --bg-white: #FFFFFF;
-  --bg-obsidian: #111214;
-  --bg-graphite: #1A1C20;
+  --bg-midnight: #0A111F;
+  --bg-midnight-2: #121C2E;
 
   /* Tintas */
-  --ink-dark: #111214;
-  --ink-muted: #55575E;          /* 6.8:1 sobre #F2F1ED */
-  --ink-light: #F2F1ED;          /* 16.9:1 sobre #111214 */
-  --ink-light-muted: #9FA3AD;    /* 7.6:1 sobre #111214 */
+  --ink-dark: #0A111F;
+  --ink-muted: #4E586B;          /* 6.8:1 sobre #F7F6F2 / 7.3:1 sobre #FFFFFF */
+  --ink-light: #F8FAFC;          /* 18.2:1 sobre #0A111F */
+  --ink-light-muted: #9AA7BE;    /* 7.5:1 sobre #0A111F */
 
-  /* Acentos editoriales (contraste AAA con #111214) */
-  --lime: #D2FF3A;               /* 16.2:1 con #111214 */
-  --lime-hover: #C2F224;
-  --lavender: #C9B8FF;           /* 10.9:1 con #111214 */
-  --orange: #FF7A3D;             /* 7.1:1 con #111214 */
-  --orange-ink: #C9460E;         /* 5.0:1 sobre #F2F1ED */
+  /* Acentos propietarios Capitalmente */
+  --cobalt: #2563EB;             /* 5.2:1 con texto blanco -> AA+ */
+  --cobalt-hover: #1D4ED8;
+  --cobalt-soft: #DBEAFE;
+  --cobalt-on-dark: #60A5FA;     /* 7.3:1 sobre #0A111F -> AAA */
 
-  /* Líneas */
-  --line-light: #D4D2CA;
-  --line-dark: rgba(255, 255, 255, 0.12);
-  --line-dark-strong: rgba(255, 255, 255, 0.24);
+  --amber: #F59E0B;              /* 8.8:1 sobre #0A111F */
+  --amber-ink: #B45309;          /* 5.0:1 sobre #FFFFFF / #F7F6F2 */
+  --amber-soft: #FEF3C7;
 
-  /* Tipografía (Druk-style condensed + Plus Jakarta Sans + IBM Plex Mono) */
-  --font-condensed: 'Anton', 'Impact', sans-serif;
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --emerald: #10B981;
+
+  /* Líneas hairline */
+  --line-light: #E2DFD7;
+  --line-dark: rgba(248, 250, 252, 0.11);
+  --line-dark-strong: rgba(248, 250, 252, 0.22);
+
+  /* Tipografía propia (Syne + DM Sans + JetBrains Mono) */
+  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --fs-hero: clamp(2.25rem, 1.35rem + 3.2vw, 4.35rem);     /* 36px -> 70px */
+  --fs-h2: clamp(1.75rem, 1.2rem + 2vw, 3rem);             /* 28px -> 48px */
+  --fs-h3: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);        /* 19px -> 24px */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
 
   /* Layout */
-  --pad-x: clamp(1rem, 2.8vw, 2.5rem);
-  --header-h: 76px;
+  --pad-x: clamp(1.25rem, 3vw, 3rem);
+  --container-max: 1320px;
+  --header-h: 74px;
   --sec-py: clamp(4.5rem, 7vw, 7.5rem);
 
-  /* Radios */
-  --r-sm: 10px;
-  --r-md: 18px;
-  --r-lg: 28px;
-  --r-pill: 999px;
+  /* Radios arquitectónicos */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
 
   /* Motion */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur: 260ms;
+  --dur: 240ms;
 }

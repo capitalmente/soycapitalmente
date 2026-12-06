@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Capitalmente — Base, Reset, Tipografía Monumental Condensada y Utilidades
+   Capitalmente — Base, Reset y Tipografía Escultórica (Syne + DM Sans)
    ========================================================================== */
 
 *,
@@ -13,17 +13,15 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-html.lenis, html.lenis body {
-  height: auto;
-}
+html.lenis, html.lenis body { height: auto; }
 
 body {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink-dark);
-  background: var(--bg-stone);
+  background: var(--bg-alabaster);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -35,40 +33,39 @@ a { color: inherit; text-decoration: none; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-.display-xl {
-  margin: 0;
-  font-family: var(--font-condensed);
-  font-weight: 400;
-  text-transform: uppercase;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
-}
-
-.display-h2 {
-  margin: 0;
-  font-family: var(--font-condensed);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 1.3rem + 4.4vw, 5.5rem);
-  text-transform: uppercase;
-  line-height: 0.94;
-  letter-spacing: -0.01em;
-}
-
-h3 {
+h1, h2, h3 {
   margin: 0;
   font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-hero);
   font-weight: 700;
-  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
-  line-height: 1.2;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.08;
   letter-spacing: -0.025em;
 }
 
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
 :focus-visible {
-  outline: 2px solid var(--ink-dark);
+  outline: 2px solid var(--cobalt);
   outline-offset: 3px;
 }
 
-.is-dark :focus-visible { outline-color: var(--lime); }
+.is-dark :focus-visible { outline-color: var(--amber); }
 
 .skip-link {
   position: fixed;
@@ -76,16 +73,16 @@ h3 {
   left: 1rem;
   z-index: 250;
   padding: 0.75rem 1.25rem;
-  background: var(--lime);
-  color: var(--ink-dark);
-  font-weight: 700;
+  background: var(--cobalt);
+  color: var(--bg-white);
+  font-weight: 600;
   border-radius: var(--r-sm);
 }
 .skip-link:focus { top: 1rem; }
 
 .wrap {
   width: 100%;
-  max-width: 1440px;
+  max-width: calc(var(--container-max) + var(--pad-x) * 2);
   margin-inline: auto;
   padding-inline: var(--pad-x);
 }
@@ -95,39 +92,43 @@ h3 {
   position: relative;
 }
 
-.band-stone { background: var(--bg-stone); color: var(--ink-dark); }
-.band-dark { background: var(--bg-obsidian); color: var(--ink-light); }
+.band-midnight { background: var(--bg-midnight); color: var(--ink-light); }
+.band-alabaster { background: var(--bg-alabaster); color: var(--ink-dark); }
+.band-white { background: var(--bg-white); color: var(--ink-dark); }
 
 .grid-safe > * { min-width: 0; }
 
-.mono {
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
+  color: var(--cobalt);
 }
 
+.is-dark .kicker { color: var(--amber); }
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.is-dark .lead { color: var(--ink-light-muted); }
 .muted { color: var(--ink-muted); }
 .is-dark .muted { color: var(--ink-light-muted); }
 
-/* Resaltador lima estilo monads.ch */
-.hl-lime {
-  background: var(--lime);
-  color: var(--ink-dark);
-  padding: 0.02em 0.16em;
-  border-radius: 6px;
-}
-
-/* Split-line reveal containers */
 .line-mask {
-  display: inline-block;
+  display: block;
   overflow: clip;
-  vertical-align: bottom;
+  padding-bottom: 0.04em;
 }
 
-.line-inner {
-  display: inline-block;
-}
+.line-inner { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

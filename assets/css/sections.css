@@ -1,661 +1,611 @@
 /* ==========================================================================
-   Capitalmente — 10 Ritmos Distintos (zipcio.com + monads.ch sin restricciones)
+   Capitalmente — Composiciones Originales (Sin copiar Monads ni Zipcio)
    ========================================================================== */
 
-/* 01. HERO ZIPCIO x MONADS (100svh sobre piedra cálida #F2F1ED) */
+/* 01. HERO ASIMÉTRICO DE ESTUDIO (#0A111F Medianoche + Cobalto + Ámbar) */
 .hero {
-  min-height: 100svh;
-  padding-top: calc(var(--header-h) + 1.75rem);
-  padding-bottom: 2rem;
-  background: var(--bg-stone);
-  color: var(--ink-dark);
+  min-height: min(100svh, 940px);
+  padding-top: calc(var(--header-h) + 2.5rem);
+  padding-bottom: 3.5rem;
+  background:
+    radial-gradient(50% 60% at 85% 25%, rgba(37, 99, 235, 0.18), transparent 70%),
+    radial-gradient(40% 50% at 15% 85%, rgba(245, 158, 11, 0.1), transparent 70%),
+    var(--bg-midnight);
+  color: var(--ink-light);
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
-.hero__headline-stage {
-  margin-block: auto;
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 1.25rem;
-  position: relative;
 }
 
-/* Corchetes gigantes en lima (zipcio.com) */
-.hero__bracket-box {
-  position: relative;
-  width: 100%;
-  padding-inline: clamp(0.5rem, 3vw, 3rem);
-  padding-block: clamp(1rem, 2.5vw, 2.25rem);
-}
-
-.hero__bracket {
-  display: none;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 24px;
-  border: 3px solid var(--ink-dark);
-}
-
-.hero__bracket--l { left: 0; border-right: 0; border-radius: 12px 0 0 12px; }
-.hero__bracket--r { right: 0; border-left: 0; border-radius: 0 12px 12px 0; }
-
-@media (min-width: 900px) { .hero__bracket { display: block; } }
-
-.hero__mega {
-  font-family: var(--font-condensed);
-  font-size: clamp(3rem, 1.5rem + 7.4vw, 8.25rem);
-  line-height: 0.9;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-}
-
-.hero__middle-row {
-  display: flex;
-  flex-direction: column;
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
   align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-top: 0.5rem;
 }
 
-@media (min-width: 1024px) {
-  .hero__middle-row {
-    flex-direction: row;
-    gap: 2rem;
-  }
-}
-
-/* Tarjeta visual incrustada en medio del titular con 2 capas rotadas (zipcio.com) */
-.hero__card-stack {
-  position: relative;
-  width: min(290px, 78vw);
-  aspect-ratio: 4 / 3;
-  flex-shrink: 0;
-  margin-block: 0.75rem;
-}
-
-.hero__card-back {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-md);
-  transition: transform 500ms var(--ease);
-}
-
-.hero__card-back--orange {
-  background: var(--orange);
-  transform: rotate(-7deg) translate(-8px, 6px);
-}
-
-.hero__card-back--lime {
-  background: var(--lime);
-  transform: rotate(6deg) translate(8px, -4px);
-}
-
-.hero__card-stack:hover .hero__card-back--orange { transform: rotate(-10deg) translate(-12px, 8px); }
-.hero__card-stack:hover .hero__card-back--lime { transform: rotate(9deg) translate(12px, -6px); }
-
-.hero__card-front {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--r-md);
-  overflow: hidden;
-  border: 2px solid var(--ink-dark);
-  background: var(--bg-obsidian);
-}
-
-.hero__card-front img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero__card-tag {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: var(--r-pill);
-  background: rgba(17, 18, 20, 0.85);
-  color: var(--lime);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.hero__footer {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line-light);
-}
-
-.hero__right-cta {
+.hero__copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.35rem;
+}
+
+.hero__accent-word {
+  color: var(--amber);
+}
+
+.hero__sub {
+  font-size: var(--fs-lead);
+  color: var(--ink-light-muted);
   max-width: 44ch;
 }
 
-.hero__scroll-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  width: 100%;
+}
+
+.hero__actions .btn { width: 100%; }
+
+.hero__visual {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-dark-strong);
+  background: var(--bg-midnight-2);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.hero__visual img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hero__strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-dark);
+  width: 100%;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--ink-light-muted);
 }
 
-.hero__scroll-sq {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: var(--lime);
-  color: var(--ink-dark);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
+@media (min-width: 600px) {
+  .hero__actions { width: auto; }
+  .hero__actions .btn { width: auto; }
 }
 
-@media (min-width: 900px) {
-  .hero__footer {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
   }
 }
 
-/* 02. PORTAL CINEMÁTICO FULL-BLEED 100vh (monads.ch #mastery — SLOT 01) */
-.cinema {
-  min-height: 94svh;
+/* 02. INTERLUDIO CINEMÁTICO CON BARRA DE PROGRESO LATERAL (Original, no 4 pills) */
+.interlude {
+  min-height: 78svh;
   position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-block: 2.5rem;
-  background: var(--bg-obsidian);
+  align-items: center;
+  padding-block: 5rem;
+  background: var(--bg-midnight);
   color: var(--ink-light);
   overflow: hidden;
+  border-top: 1px solid var(--line-dark);
 }
 
-.cinema__media {
+.interlude__bg {
   position: absolute;
   inset: -8% 0;
   width: 100%;
   height: 116%;
   object-fit: cover;
-  opacity: 0.52;
+  opacity: 0.36;
   will-change: transform;
 }
 
-.cinema__scrim {
+.interlude__scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(65% 65% at 50% 50%, rgba(17, 18, 20, 0.35), rgba(17, 18, 20, 0.82));
+  background: linear-gradient(90deg, rgba(10, 17, 31, 0.9) 0%, rgba(10, 17, 31, 0.58) 60%, rgba(10, 17, 31, 0.75) 100%);
   pointer-events: none;
 }
 
-.cinema__corners {
+.interlude__inner {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 4px 1fr;
+  gap: 1.75rem;
+  max-width: 860px;
 }
 
-.cinema__pill {
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--line-dark-strong);
-  background: rgba(17, 18, 20, 0.65);
-  backdrop-filter: blur(8px);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.interlude__rail {
+  background: var(--line-dark-strong);
+  border-radius: 99px;
+  overflow: hidden;
 }
 
-.cinema__center {
-  position: relative;
-  z-index: 2;
+.interlude__rail-fill {
   width: 100%;
-  max-width: 960px;
-  margin-inline: auto;
-  text-align: center;
-  padding-block: 3rem;
+  height: 0%;
+  background: linear-gradient(180deg, var(--cobalt) 0%, var(--amber) 100%);
 }
 
 .scrub-text {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 1rem + 2.8vw, 3.6rem);
+  font-size: clamp(1.75rem, 1rem + 2.5vw, 3.25rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .scrub-word {
-  color: rgba(242, 241, 237, 0.25);
+  color: rgba(248, 250, 252, 0.25);
   transition: color 200ms ease;
 }
 
 .scrub-word.is-lit { color: var(--ink-light); }
 
-/* 03. THREE MACRO COLOR BLOCKS (zipcio.com <building-blocks>) */
-.blocks-head {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 3rem;
-}
-
-.blocks-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.color-block {
-  border-radius: var(--r-lg);
-  padding: clamp(1.5rem, 3.5vw, 3rem);
-  color: var(--ink-dark);
+/* 03. BENTO ASIMÉTRICO DE 12 COLUMNAS (7+5 + Panorámico · Alabastro #F7F6F2) */
+.bento-arch {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
-  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2.75rem;
 }
 
-.color-block--lav { background: var(--lavender); }
-.color-block--orange { background: var(--orange); }
-.color-block--lime { background: var(--lime); }
-
-.color-block__media {
-  border-radius: var(--r-md);
+.bento-tile {
+  border-radius: var(--r-lg);
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--bg-obsidian);
+  border: 1px solid var(--line-light);
+  background: var(--bg-white);
+  display: flex;
+  flex-direction: column;
 }
 
-.color-block__media img {
+.bento-tile--dark {
+  background: var(--bg-midnight);
+  color: var(--ink-light);
+  border-color: var(--bg-midnight);
+  justify-content: space-between;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.bento-tile__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-midnight-2);
+}
+
+.bento-tile__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 600ms var(--ease);
 }
 
-.color-block:hover .color-block__media img { transform: scale(1.04); }
+.bento-tile:hover .bento-tile__media img { transform: scale(1.03); }
 
-.color-block__copy {
+.bento-tile__body {
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bento-tile--wide {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.bento-tile--wide .bento-tile__media {
+  aspect-ratio: 4 / 3;
+}
+
+.bento-tile--wide .bento-tile__body {
+  justify-content: center;
+}
+
+.bento-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+}
+
+.bento-tag--amber {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--amber);
+}
+
+@media (min-width: 1024px) {
+  .bento-arch {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+  }
+  .bento-col-7 { grid-column: span 7; }
+  .bento-col-5 { grid-column: span 5; }
+  .bento-col-12 {
+    grid-column: span 12;
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .bento-col-12 .bento-tile__media { aspect-ratio: auto; height: 100%; min-height: 290px; }
+}
+
+/* 04. ÍNDICE DE CAPACIDADES STICKY SPLIT (#FFFFFF) */
+.cap__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.cap__sticky {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.cap__list {
+  border-top: 1px solid var(--line-light);
+}
+
+.cap__item {
+  border-bottom: 1px solid var(--line-light);
+  transition: border-color var(--dur);
+}
+
+.cap__item[open] { border-bottom-color: var(--cobalt); }
+
+.cap__item summary {
+  list-style: none;
+  cursor: pointer;
+  padding-block: 1.5rem;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.cap__item summary::-webkit-details-marker { display: none; }
+
+.cap__num {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--cobalt);
+  font-weight: 500;
+}
+
+.cap__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  font-weight: 700;
+}
+
+.cap__icon {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--ink-muted);
+  transition: transform var(--dur), color var(--dur);
+}
+
+.cap__item[open] .cap__icon { transform: rotate(45deg); color: var(--cobalt); }
+
+.cap__body {
+  padding: 0 0 1.75rem 3.75rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1rem;
 }
 
-.color-block__num {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--r-pill);
-  border: 1px solid rgba(17, 18, 20, 0.28);
-}
+@media (max-width: 639px) { .cap__body { padding-left: 0; } }
 
-.color-block__title {
-  font-family: var(--font-condensed);
-  font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4.25rem);
-  line-height: 0.94;
-  text-transform: uppercase;
-}
-
-.color-block__desc {
-  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
-  max-width: 38ch;
-  color: rgba(17, 18, 20, 0.82);
-}
-
-@media (min-width: 960px) {
-  .color-block {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 3.5rem;
-  }
-  .color-block--flip {
-    grid-template-columns: 1.1fr 0.9fr;
-  }
-  .color-block--flip .color-block__media { order: 2; }
-}
-
-/* 04. SERVICIOS GIGANTES /01 A /04 (zipcio.com + acordeón limpio) */
-.srv-list {
-  margin-top: 2.5rem;
-  border-top: 1px solid var(--line-light);
-}
-
-.srv-row {
-  border-bottom: 1px solid var(--line-light);
-}
-
-.srv-row summary {
-  list-style: none;
-  cursor: pointer;
-  padding-block: clamp(1.35rem, 2.5vw, 2.25rem);
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 1rem 1.75rem;
-  align-items: center;
-}
-
-.srv-row summary::-webkit-details-marker { display: none; }
-
-.srv-row__num {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-}
-
-.srv-row__title {
-  font-family: var(--font-condensed);
-  font-size: clamp(1.85rem, 1rem + 3.5vw, 4.5rem);
-  line-height: 0.95;
-  text-transform: uppercase;
-  transition: transform var(--dur) var(--ease);
-}
-
-.srv-row summary:hover .srv-row__title { transform: translateX(8px); }
-
-.srv-row__orb {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid var(--ink-dark);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  transition: background-color var(--dur), transform var(--dur) var(--ease), border-color var(--dur);
-}
-
-.srv-row[open] .srv-row__orb,
-.srv-row summary:hover .srv-row__orb {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--ink-dark);
-}
-
-.srv-row[open] .srv-row__orb { transform: rotate(180deg); }
-
-.srv-row__body {
-  padding-bottom: 2rem;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .srv-row__body {
-    grid-template-columns: 1.2fr 0.8fr;
-    padding-left: 3.75rem;
-  }
-}
-
-.srv-tags {
+.cap__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  gap: 0.45rem;
 }
 
-.srv-tag {
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--r-pill);
-  background: var(--bg-white);
+.cap__chip {
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: var(--bg-alabaster);
   border: 1px solid var(--line-light);
   font-family: var(--font-mono);
   font-size: 0.72rem;
 }
 
-/* 05. PROYECTOS DARK STUDIO (monads.ch) */
-.work-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+@media (min-width: 1024px) {
+  .cap__grid { grid-template-columns: 5fr 7fr; gap: 4rem; }
+  .cap__sticky { position: sticky; top: calc(var(--header-h) + 2rem); }
+}
+
+/* 05. PROYECTOS STAGGERED SHOWCASE (#0A111F) */
+.projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
   margin-top: 3rem;
 }
 
-@media (min-width: 1024px) {
-  .work-grid { grid-template-columns: 1fr 1fr; }
-}
-
-.work-card {
-  background: var(--bg-graphite);
-  border: 1px solid var(--line-dark);
+.proj-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
   border-radius: var(--r-lg);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  background: var(--bg-midnight-2);
+  border: 1px solid var(--line-dark);
 }
 
-.work-card__media {
-  position: relative;
+.proj-row__media {
+  border-radius: var(--r-md);
+  overflow: hidden;
   aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #0D1014;
+  background: #080E1A;
+  border: 1px solid var(--line-dark);
 }
 
-.work-card__media img {
+.proj-row__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 600ms var(--ease);
 }
 
-.work-card__media--contain {
-  background: #013C4A;
-}
+.proj-row__media--contain { background: #013C4A; }
+.proj-row__media--contain img { object-fit: contain; }
+.proj-row:hover .proj-row__media img { transform: scale(1.03); }
 
-.work-card__media--contain img {
-  object-fit: contain;
-}
-
-.work-card:hover .work-card__media img { transform: scale(1.03); }
-
-.work-card__body {
-  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+.proj-row__info {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-  flex: 1;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
-.work-pills {
+.proj-status {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
 }
 
-.work-pill {
-  padding: 0.28rem 0.7rem;
-  border-radius: var(--r-pill);
+.proj-pill {
+  padding: 0.26rem 0.65rem;
+  border-radius: 6px;
   border: 1px solid var(--line-dark-strong);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: var(--ink-light);
 }
 
-.work-pill--lime { border-color: rgba(210, 255, 58, 0.5); color: var(--lime); }
+.proj-pill--cobalt { border-color: rgba(96, 165, 250, 0.5); color: var(--cobalt-on-dark); }
+.proj-pill--amber { border-color: rgba(245, 158, 11, 0.5); color: var(--amber); }
 
-/* 06. HOW WE WORK 01-05 (zipcio.com) */
-.how__grid {
+@media (min-width: 1024px) {
+  .proj-row { grid-template-columns: 1.15fr 0.85fr; gap: 3rem; }
+  .proj-row--flip { grid-template-columns: 0.85fr 1.15fr; }
+  .proj-row--flip .proj-row__media { order: 2; }
+}
+
+/* 06. STEPPER HORIZONTAL INTERACTIVO 01 -> 05 (Original, no lista vertical Zipcio) */
+.stepper {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.stepper__tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .stepper__tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stepper__tab {
+  padding: 0.9rem 1rem;
+  border-radius: var(--r-sm);
+  background: var(--bg-white);
+  border: 1px solid var(--line-light);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: border-color var(--dur), background-color var(--dur), color var(--dur);
+}
+
+.stepper__tab-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.stepper__tab-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.stepper__tab[aria-selected="true"] {
+  background: var(--bg-midnight);
+  border-color: var(--bg-midnight);
+  color: var(--ink-light);
+}
+
+.stepper__tab[aria-selected="true"] .stepper__tab-num { color: var(--amber); }
+
+.stepper__progress {
+  height: 3px;
+  background: var(--line-light);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.stepper__progress-bar {
+  height: 100%;
+  width: 20%;
+  background: var(--cobalt);
+  transition: width 360ms var(--ease);
+}
+
+.stepper__stage {
+  background: var(--bg-white);
+  border: 1px solid var(--line-light);
+  border-radius: var(--r-lg);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
-  margin-top: 2.5rem;
+  gap: 2rem;
   align-items: center;
 }
 
-@media (min-width: 1024px) {
-  .how__grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
-}
-
-.how__list { border-top: 1px solid var(--line-light); }
-
-.how__step {
-  width: 100%;
-  text-align: left;
-  padding-block: 1.25rem;
-  border-bottom: 1px solid var(--line-light);
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 0.75rem;
-  opacity: 0.34;
-  transition: opacity var(--dur), border-color var(--dur);
-}
-
-.how__step:hover,
-.how__step[aria-selected="true"] {
-  opacity: 1;
-  border-bottom-color: var(--orange-ink);
-}
-
-.how__num {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding-top: 0.2rem;
-}
-
-.how__step[aria-selected="true"] .how__num { color: var(--orange-ink); }
-.how__step p { font-size: 0.92rem; color: var(--ink-muted); margin-top: 0.25rem; }
-
-.how__visual {
-  position: relative;
-  border-radius: var(--r-lg);
+.stepper__media {
+  border-radius: var(--r-md);
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--bg-obsidian);
+  aspect-ratio: 16 / 10;
+  background: var(--bg-midnight);
 }
 
-.how__visual img {
+.stepper__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.72;
 }
 
-.how__visual-overlay {
-  position: absolute;
-  inset: 0;
-  padding: 2rem;
-  background: linear-gradient(180deg, rgba(17, 18, 20, 0.15) 0%, rgba(17, 18, 20, 0.88) 100%);
-  color: var(--ink-light);
+.stepper__copy {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 0.85rem;
 }
 
-.how__visual-num {
-  font-family: var(--font-condensed);
-  font-size: clamp(3.5rem, 6vw, 5.5rem);
-  line-height: 0.9;
-  color: var(--lime);
+@media (min-width: 960px) {
+  .stepper__stage { grid-template-columns: 1fr 1fr; gap: 3rem; }
 }
 
-/* 07. NOSOTROS + ARTÍCULOS (Dark #111214) */
-.about-split {
+/* 07. NOSOTROS + REVISTA EDITORIAL (3 columnas limpias sobre #FFFFFF) */
+.about__grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
   align-items: center;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid var(--line-light);
 }
 
-@media (min-width: 960px) {
-  .about-split { grid-template-columns: 1.2fr 0.8fr; gap: 4rem; }
-}
-
-.about-img {
+.about__photo {
   margin: 0;
   border-radius: var(--r-lg);
   overflow: hidden;
-  border: 1px solid var(--line-dark);
-  max-width: 360px;
+  border: 1px solid var(--line-light);
+  max-width: 380px;
 }
 
-.about-img img {
+.about__photo img {
   width: 100%;
   aspect-ratio: 4 / 4.2;
   object-fit: cover;
   object-position: center 18%;
 }
 
-@media (min-width: 960px) { .about-img { justify-self: end; } }
+@media (min-width: 960px) {
+  .about__grid { grid-template-columns: 0.85fr 1.15fr; gap: 4rem; }
+}
 
-.art-row {
+.mag-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.4rem;
-  padding-block: 1.4rem;
-  border-bottom: 1px solid var(--line-dark);
-  align-items: center;
-  transition: border-color var(--dur);
+  gap: 1.25rem;
+  margin-top: 2rem;
 }
 
-.art-row:hover { border-bottom-color: var(--lime); }
-.art-row:hover .art-row__go { color: var(--lime); transform: translateX(4px); }
-.art-row__title { font-weight: 700; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.375rem); }
-.art-row__go { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-light-muted); transition: transform var(--dur), color var(--dur); }
+@media (min-width: 820px) { .mag-grid { grid-template-columns: repeat(3, 1fr); } }
 
-@media (min-width: 960px) {
-  .art-row { grid-template-columns: 130px 1fr auto; gap: 2rem; }
+.mag-card {
+  background: var(--bg-alabaster);
+  border: 1px solid var(--line-light);
+  border-radius: var(--r-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: border-color var(--dur), transform var(--dur) var(--ease);
 }
 
-/* 08. DUAL 50/50 BIFURCATION (zipcio.com — Lime vs Lavender) */
-.dual-grid {
+.mag-card:hover { border-color: var(--cobalt); transform: translateY(-2px); }
+
+.mag-card__meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.mag-card__go {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+/* 08. CONVERSION HUB ASIMÉTRICO (7+5: Medianoche + Alabastro, CERO cajas gemelas) */
+.hub__grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
 }
 
-@media (min-width: 900px) { .dual-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .hub__grid { grid-template-columns: 7fr 5fr; } }
 
-.dual-card {
+.hub-primary {
+  background: var(--bg-midnight);
+  color: var(--ink-light);
   border-radius: var(--r-lg);
-  padding: clamp(2rem, 3.8vw, 3.25rem);
-  color: var(--ink-dark);
+  padding: clamp(2rem, 3.8vw, 3.5rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2.25rem;
-  min-height: 320px;
+  gap: 2rem;
 }
 
-.dual-card--lime { background: var(--lime); }
-.dual-card--lav { background: var(--lavender); }
-
-.dual-card__title {
-  font-family: var(--font-condensed);
-  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.5rem);
-  line-height: 0.94;
-  text-transform: uppercase;
-  margin-top: 0.65rem;
+.hub-secondary {
+  background: var(--bg-white);
+  color: var(--ink-dark);
+  border: 1px solid var(--line-light);
+  border-radius: var(--r-lg);
+  padding: clamp(2rem, 3.8vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
 }
 
-/* 09. FAQS EN PÍLDORAS (zipcio.com — abierta en Lima #D2FF3A) */
+/* 09. FAQS HAIRLINE + FOOTER ARQUITECTÓNICO SOBRIO (Sin wordmark gigante copiado) */
 .faq__grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -663,144 +613,86 @@
 }
 
 @media (min-width: 1024px) {
-  .faq__grid { grid-template-columns: 0.72fr 1.28fr; gap: 3.5rem; align-items: start; }
+  .faq__grid { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
 }
 
-.faq__list { display: flex; flex-direction: column; gap: 0.75rem; }
+.faq__list { border-top: 1px solid var(--line-light); }
 
-.faq__pill {
-  background: var(--bg-white);
-  border: 1px solid var(--line-light);
-  border-radius: var(--r-md);
-  overflow: hidden;
-  transition: background-color var(--dur), border-color var(--dur);
-}
+.faq__item { border-bottom: 1px solid var(--line-light); }
 
-.faq__pill[open] {
-  background: var(--lime);
-  border-color: var(--ink-dark);
-}
-
-.faq__pill summary {
+.faq__item summary {
   list-style: none;
   cursor: pointer;
-  padding: 1.25rem 1.5rem;
+  padding-block: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
 }
 
-.faq__pill summary::-webkit-details-marker { display: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item[open] summary { color: var(--cobalt); }
+.faq__plus { font-family: var(--font-mono); font-size: 1.25rem; transition: transform var(--dur); }
+.faq__item[open] .faq__plus { transform: rotate(45deg); }
+.faq__ans { padding-bottom: 1.25rem; color: var(--ink-muted); font-size: 0.95rem; }
 
-.faq__plus {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  transition: transform var(--dur);
-}
-
-.faq__pill[open] .faq__plus { transform: rotate(45deg); }
-
-.faq__ans {
-  padding: 0 1.5rem 1.35rem;
-  font-size: 0.95rem;
-  color: rgba(17, 18, 20, 0.85);
-}
-
-/* 10. CIERRE PANORÁMICO (monads.ch SLOT 04) + FOOTER TARJETA FLOTANTE */
-.panoramic-wrap { padding-bottom: 1.25rem; }
-
-.panoramic-card {
-  position: relative;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  min-height: 430px;
-  padding: 3rem 1.5rem;
-  background: var(--bg-obsidian);
+.site-footer {
+  background: var(--bg-midnight);
   color: var(--ink-light);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 1.75rem;
+  padding-block: 4rem 2.5rem;
+  border-top: 1px solid var(--line-dark);
 }
 
-.panoramic-card__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.38;
-}
-
-.panoramic-orb {
-  position: relative;
-  z-index: 2;
-  width: 124px;
-  height: 124px;
-  border-radius: 50%;
-  background: var(--lime);
-  color: var(--ink-dark);
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-condensed);
-  font-size: 1.35rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1;
-  transition: transform 300ms var(--ease), box-shadow 300ms;
-}
-
-.panoramic-orb:hover {
-  transform: scale(1.08);
-  box-shadow: 0 0 42px rgba(210, 255, 58, 0.5);
-}
-
-.footer-wrap { padding-bottom: 1.5rem; }
-
-.footer-card {
-  background: var(--bg-obsidian);
-  color: var(--ink-light);
-  border-radius: var(--r-lg);
-  padding: clamp(1.75rem, 3.5vw, 3rem);
-  display: flex;
-  flex-direction: column;
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 2.5rem;
 }
 
-.footer-card__top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1.5rem;
+@media (min-width: 900px) {
+  .footer__grid { grid-template-columns: 1.4fr 1fr 1.2fr; }
 }
 
-.footer-card__links {
+.footer__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.85rem;
+}
+
+.footer__links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.75rem;
-  font-size: 0.9rem;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.92rem;
   color: var(--ink-light-muted);
+  transition: color var(--dur);
 }
 
-.footer-card__links a:hover { color: var(--lime); }
+.footer__links a:hover { color: var(--ink-light); }
 
-.footer-card__wordmark { width: 100%; height: auto; }
-
-.footer-card__bottom {
+.footer__bottom {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-dark);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line-dark);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--ink-light-muted);
 }
+
+.footer__bottom a:hover { color: var(--ink-light); text-decoration: underline; }
