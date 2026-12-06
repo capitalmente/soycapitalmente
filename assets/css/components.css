@@ -47,12 +47,25 @@
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.95rem;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .brand-lockup { font-size: 1rem; gap: 0.55rem; }
+}
+
+.dock-cta {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .dock-cta { display: inline-flex; }
 }
 
 .brand-mark-geo {
