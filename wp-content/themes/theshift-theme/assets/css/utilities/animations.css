@@ -1,0 +1,38 @@
+/**
+ * assets/css/utilities/animations.css
+ *
+ * Estados globales de carga, preloader y fallbacks sin JS.
+ *
+ * @package Capitalmente
+ */
+
+html.js.is-loading body {
+    opacity: 0;
+    pointer-events: none;
+}
+
+html.js.is-loaded body {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-out);
+    pointer-events: auto;
+}
+
+html.no-js body {
+    opacity: 1;
+}
+
+html.is-splash-before .hero__title,
+html.is-splash-before .hero__subtitle,
+html.is-splash-before .hero__cta {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.no-js .fadein,
+.no-js .hero__title,
+.no-js .hero__subtitle,
+.no-js .hero__cta,
+.no-js .hero__dot {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}

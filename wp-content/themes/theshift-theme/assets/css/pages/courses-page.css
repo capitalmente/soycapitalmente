@@ -1,0 +1,118 @@
+/**
+ * assets/css/pages/courses-page.css
+ *
+ * Estilos para la página de cursos / Escalera de Valor.
+ * Clase raíz: .courses-page
+ *
+ * @package TheShift
+ */
+
+/* ── Layout principal ── */
+.courses-page {
+    padding: calc(var(--gw) * 2) 0 calc(var(--gw) * 5);
+}
+
+/* ── Hero de la página ── */
+.courses-page__hero {
+    padding: calc(var(--gw) * 3) var(--gw) calc(var(--gw) * 2);
+    max-width: calc(var(--gw) * 20);
+    margin: 0 auto;
+}
+
+.courses-page__label {
+    display: block;
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    margin-bottom: calc(var(--gw) * 0.4);
+}
+
+.courses-page__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    color: var(--c-text);
+    line-height: 1.1;
+    margin: 0 0 calc(var(--gw) * 0.6) 0;
+}
+
+.courses-page__subtitle {
+    font-size: var(--fs-body);
+    color: var(--c-text-muted);
+    max-width: 52ch;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ── Grid de productos / cards ── */
+.courses-page__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: calc(var(--gw) * 1);
+    padding: 0 var(--gw);
+    max-width: calc(var(--gw) * 20);
+    margin: 0 auto;
+}
+
+/* ── Card de curso / producto ── */
+.course-card {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gw) * 0.5);
+    padding: calc(var(--gw) * 1.25);
+    border: 1px solid color-mix(in srgb, var(--c-text) 10%, transparent);
+    border-radius: 4px;
+    background: var(--c-bg);
+    transition: border-color var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+}
+
+.course-card:hover {
+    border-color: var(--c-marketing);
+    transform: translateY(-2px);
+}
+
+.course-card--featured {
+    border-color: var(--c-marketing);
+    background: color-mix(in srgb, var(--c-marketing) 4%, var(--c-bg));
+}
+
+.course-card__price {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-marketing);
+}
+
+.course-card__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    color: var(--c-text);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.course-card__desc {
+    font-size: var(--fs-body);
+    color: var(--c-text-muted);
+    line-height: 1.7;
+    margin: 0;
+    flex: 1;
+}
+
+.course-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--gw) * 0.25);
+}
+
+.course-card__cta {
+    margin-top: auto;
+    padding-top: calc(var(--gw) * 0.5);
+}

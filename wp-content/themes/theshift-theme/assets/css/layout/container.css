@@ -1,0 +1,29 @@
+/**
+ * assets/css/layout/container.css
+ *
+ * Wrappers estructurales y contenedores globales.
+ *
+ * @package Capitalmente
+ */
+
+#smooth-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+#smooth-content {
+    width: 100%;
+    position: relative;
+}
+
+.container {
+    width: 100%;
+    max-width: calc(var(--gw) * 22);
+    margin: 0 auto;
+    padding: 0 calc(var(--gw) * 1);
+}
+
+.site-main {
+    padding: calc(var(--gw) * 4) calc(var(--gw) * 1);
+    min-height: 60vh;
+}

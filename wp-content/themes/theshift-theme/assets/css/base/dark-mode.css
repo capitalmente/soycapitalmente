@@ -1,0 +1,20 @@
+/**
+ * assets/css/base/dark-mode.css
+ *
+ * Overrides de variables para modo oscuro.
+ *
+ * @package Capitalmente
+ */
+
+[data-theme="dark"] {
+    --c-bg: #0B1220;
+    --c-bg-alt: #111827;
+    --c-text: #F3F4F6;
+    --c-text-muted: #A1A1AA;
+    --c-dark: #FFFFFF;
+    --c-ventas: #00C969;
+    --c-finanzas: #FF4D6D;
+    --c-marketing: #00B8D9;
+    --c-analytics: #FF9933;
+    --c-ia: #C084FC;
+}

@@ -1,0 +1,55 @@
+/**
+ * assets/css/blog/meta-row.css
+ *
+ * Badges, categorías y metadatos reutilizables del blog.
+ *
+ * @package Capitalmente
+ */
+
+.blog-mag-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1;
+    border: 1px solid transparent;
+    background: rgba(17, 24, 39, 0.06);
+    color: var(--c-text);
+}
+
+.blog-mag-badge--marketing {
+    background: rgba(0, 229, 255, 0.14);
+    color: #007d8c;
+}
+
+.blog-mag-badge--ventas {
+    background: rgba(45, 227, 138, 0.15);
+    color: #0d8f53;
+}
+
+.blog-mag-badge--finanzas {
+    background: rgba(255, 46, 77, 0.12);
+    color: #c21634;
+}
+
+.blog-mag-badge--analytics {
+    background: rgba(255, 138, 0, 0.14);
+    color: #c76b00;
+}
+
+.blog-mag-badge--ia {
+    background: rgba(168, 85, 247, 0.14);
+    color: #7a28ca;
+}
+
+.blog-mag-badge--general {
+    background: rgba(17, 24, 39, 0.08);
+    color: var(--c-text);
+}

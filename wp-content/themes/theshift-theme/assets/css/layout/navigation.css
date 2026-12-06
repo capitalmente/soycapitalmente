@@ -1,0 +1,98 @@
+/**
+ * assets/css/layout/navigation.css
+ *
+ * Navegación principal fija del sitio.
+ *
+ * @package Capitalmente
+ */
+
+.site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: calc(var(--gw) * 0.6) calc(var(--gw) * 1);
+    transition: background-color var(--dur-fast);
+}
+
+.site-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-nav__logo {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.site-nav__logo-text {
+    display: inline-block;
+}
+
+.site-nav__cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.site-nav__cta-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-finanzas);
+    display: inline-block;
+}
+
+.site-nav__menu-btn {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border: 1px solid var(--c-text);
+    border-radius: 20px;
+    transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .site-nav__menu-btn:hover {
+        background: var(--c-text);
+        color: var(--c-bg);
+    }
+}
+
+body.menu-open .site-nav__logo,
+body.menu-open .site-nav__cta,
+body.menu-open .site-nav__menu-btn {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #FFFFFF;
+}
+
+body.menu-open .site-nav__cta-dot {
+    background: #FFFFFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body.menu-open .site-nav__menu-btn:hover {
+        background: #FFFFFF;
+        color: var(--c-dark);
+        border-color: #FFFFFF;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-nav__cta {
+        display: none;
+    }
+}

@@ -1,0 +1,121 @@
+/**
+ * assets/css/pages/error-404.css
+ *
+ * Estilos de la página 404.
+ * Usados por 404.php
+ *
+ * @package TheShift
+ */
+
+/* ── Wrapper principal ── */
+.error-404 {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-404__hero {
+    width: 100%;
+}
+
+.error-404__inner {
+    max-width: calc(var(--gw) * 14);
+    margin: 0 auto;
+    padding: calc(var(--gw) * 3) var(--gw);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--gw) * 0.75);
+}
+
+/* ── Número grande decorativo ── */
+.error-404__code {
+    font-family: var(--font-grotesk);
+    font-size: clamp(6rem, 18vw, 18rem);
+    font-weight: 700;
+    line-height: 0.85;
+    color: color-mix(in srgb, var(--c-text) 6%, transparent);
+    letter-spacing: -0.04em;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* ── Textos ── */
+.error-404__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    color: var(--c-text);
+    line-height: 1.1;
+    margin: 0;
+}
+
+.error-404__desc {
+    font-size: var(--fs-body);
+    color: var(--c-text-muted);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 48ch;
+}
+
+/* ── Buscador integrado ── */
+.error-404__search {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid color-mix(in srgb, var(--c-text) 15%, transparent);
+    border-radius: 3px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 38rem;
+    transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.error-404__search:focus-within {
+    border-color: var(--c-marketing);
+}
+
+.error-404__search-input {
+    flex: 1;
+    padding: 0.75em 1em;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: var(--fs-body);
+    color: var(--c-text);
+    font-family: var(--font-body);
+}
+
+.error-404__search-input::placeholder {
+    color: var(--c-text-muted);
+}
+
+.error-404__search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75em 1em;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--c-text-muted);
+    transition: color var(--dur-fast);
+}
+
+.error-404__search-btn svg {
+    width: 1.1em;
+    height: 1.1em;
+}
+
+.error-404__search-btn:hover {
+    color: var(--c-marketing);
+}
+
+/* ── Links rápidos ── */
+.error-404__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--gw) * 0.5);
+    margin-top: calc(var(--gw) * 0.25);
+}

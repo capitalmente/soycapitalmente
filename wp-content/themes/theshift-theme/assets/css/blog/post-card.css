@@ -1,0 +1,130 @@
+/**
+ * assets/css/blog/post-card.css
+ *
+ * Cards editoriales del listado del blog.
+ *
+ * @package Capitalmente
+ */
+
+.blog-mag-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--c-bg);
+    border: 1px solid rgba(0, 0, 0, 0.05); /* Borde sutil */
+    border-radius: 4px; /* Menos redondeado, más estilo noticia */
+    overflow: hidden;
+    min-width: 0;
+    transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-fast);
+}
+
+.blog-mag-card__thumb {
+    display: block;
+    background: var(--c-bg-alt);
+    overflow: hidden;
+}
+
+.blog-mag-card__thumb img,
+.blog-mag-card__placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.blog-mag-card__placeholder {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.06));
+}
+
+.blog-mag-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 20px 24px; /* Padding reducido para que no sea gigante */
+    flex: 1;
+    min-width: 0;
+}
+
+.blog-mag-card__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.blog-mag-badge {
+    font-family: var(--font-grotesk);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-text);
+}
+
+.blog-mag-card__date {
+    display: none; /* De acuerdo a la imagen de referencia, abajo va el autor, no la fecha arriba */
+}
+
+.blog-mag-card__title {
+    margin: 0;
+    font-family: var(--font-grotesk);
+    font-size: clamp(1.2rem, 1.4vw, 1.45rem); /* Título más pequeño que el gigante anterior */
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.blog-mag-card__title a {
+    text-decoration: none;
+    color: var(--c-text);
+    transition: opacity var(--dur-fast);
+}
+
+.blog-mag-card__excerpt {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.95rem; /* Texto más pequeño */
+    line-height: 1.6;
+    color: var(--c-text-muted);
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.blog-mag-card__link {
+    margin-top: auto;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-text-muted); /* Autor en gris sutil o similar */
+    text-decoration: none;
+    transition: opacity var(--dur-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .blog-mag-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .blog-mag-card__title a:hover,
+    .blog-mag-card__link:hover {
+        opacity: 0.7;
+    }
+
+    .blog-mag-card__thumb img {
+        transition: transform var(--dur-med) var(--ease-out);
+    }
+
+    .blog-mag-card:hover .blog-mag-card__thumb img {
+        transform: scale(1.03);
+    }
+}
+
+@media (max-width: 768px) {
+    .blog-mag-card__body {
+        padding: 18px 18px 22px;
+    }
+}

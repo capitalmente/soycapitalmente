@@ -1,0 +1,88 @@
+/**
+ * assets/css/components/cursor.css
+ *
+ * Cursor personalizado y sus estados interactivos.
+ *
+ * @package Capitalmente
+ */
+
+.ui-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    mix-blend-mode: difference;
+}
+
+.ui-cursor__dot {
+    width: 8px;
+    height: 8px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.ui-cursor__ring {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    transition:
+        transform var(--dur-med) var(--ease-out),
+        width var(--dur-med) var(--ease-out),
+        height var(--dur-med) var(--ease-out),
+        border-color var(--dur-fast);
+}
+
+.ui-cursor__label {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity var(--dur-fast);
+}
+
+[data-cursor="click"] .ui-cursor__ring {
+    width: 64px;
+    height: 64px;
+    top: -32px;
+    left: -32px;
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+[data-cursor="click"] .ui-cursor__dot {
+    transform: scale(0.5);
+}
+
+[data-cursor="drag"] .ui-cursor__ring {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    left: -40px;
+    border-color: var(--c-ventas);
+}
+
+[data-cursor="drag"] .ui-cursor__label {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .ui-cursor {
+        display: none;
+    }
+}

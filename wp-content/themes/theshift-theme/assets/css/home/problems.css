@@ -1,0 +1,111 @@
+/**
+ * assets/css/home/problems.css
+ *
+ * Sección de problemas / diagnóstico de la portada.
+ *
+ * @package Capitalmente
+ */
+
+.problems {
+    padding: calc(var(--gw) * 4) calc(var(--gw) * 1);
+}
+
+.problems__header {
+    margin-bottom: calc(var(--gw) * 2);
+}
+
+.problems__label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    margin-bottom: calc(var(--gw) * 0.5);
+}
+
+.problems__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.problems__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(var(--gw) * 1);
+}
+
+.problem-card {
+    padding: calc(var(--gw) * 1) calc(var(--gw) * 0.8);
+    border-top: 1px solid var(--c-text-muted);
+    position: relative;
+}
+
+.problem-card__index {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    color: var(--c-text-muted);
+    letter-spacing: 0.05em;
+}
+
+.problem-card__accent-line {
+    width: 40px;
+    height: 3px;
+    margin: calc(var(--gw) * 0.5) 0;
+    border-radius: 2px;
+}
+
+.problem-card[data-accent="ventas"] .problem-card__accent-line {
+    background: var(--c-ventas);
+}
+
+.problem-card[data-accent="finanzas"] .problem-card__accent-line {
+    background: var(--c-finanzas);
+}
+
+.problem-card[data-accent="marketing"] .problem-card__accent-line {
+    background: var(--c-marketing);
+}
+
+.problem-card[data-accent="analytics"] .problem-card__accent-line {
+    background: var(--c-analytics);
+}
+
+.problem-card__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: calc(var(--gw) * 0.4);
+}
+
+.problem-card__desc {
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    color: var(--c-text-muted);
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .problems__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .problems {
+        padding-left: 5vw !important;
+        padding-right: 5vw !important;
+        padding-top: 15vw;
+        padding-bottom: 15vw;
+    }
+
+    .problems__grid {
+        grid-template-columns: 1fr;
+    }
+}

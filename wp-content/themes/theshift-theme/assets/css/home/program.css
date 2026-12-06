@@ -1,0 +1,152 @@
+/**
+ * assets/css/home/program.css
+ *
+ * Sección programa de la portada.
+ *
+ * @package Capitalmente
+ */
+
+.program {
+    padding: calc(var(--gw) * 4) calc(var(--gw) * 1);
+}
+
+.program__header {
+    margin-bottom: calc(var(--gw) * 3);
+}
+
+.program__label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    margin-bottom: calc(var(--gw) * 0.5);
+}
+
+.program__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.program__timeline {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(var(--gw) * 1.5);
+}
+
+.program__quarter {
+    background: var(--c-bg-alt);
+    padding: calc(var(--gw) * 1.5);
+    border-radius: 12px;
+}
+
+.program__quarter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: calc(var(--gw) * 1);
+    padding-bottom: calc(var(--gw) * 0.5);
+    border-bottom: 1px solid var(--c-text-muted);
+}
+
+.program__quarter-badge {
+    font-family: var(--font-grotesk);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--c-dark);
+}
+
+.program__quarter-badge--marketing {
+    color: var(--c-marketing);
+}
+
+.program__quarter-badge--ventas {
+    color: var(--c-ventas);
+}
+
+.program__quarter-badge--finanzas {
+    color: var(--c-finanzas);
+}
+
+.program__quarter-months {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    color: var(--c-text-muted);
+    letter-spacing: 0.05em;
+}
+
+.program__quarter-title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.program__quarter-desc {
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    color: var(--c-text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.program__quarter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 768px) {
+    .program {
+        padding-left: 5vw !important;
+        padding-right: 5vw !important;
+        padding-top: 15vw;
+        padding-bottom: 15vw;
+    }
+
+    .program__timeline {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .program__quarter {
+        width: 100%;
+        min-width: 0;
+        padding: 24px 20px;
+    }
+
+    .program__quarter-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .program__quarter-title,
+    .program__quarter-desc,
+    .program__quarter-months {
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    .program__quarter-tags {
+        gap: 6px;
+    }
+
+    .program__quarter-tags .tag {
+        white-space: normal;
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .program__timeline,
+    .program__quarter {
+        min-width: 0;
+    }
+}

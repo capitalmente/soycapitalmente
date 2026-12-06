@@ -1,0 +1,195 @@
+/**
+ * assets/css/home/methodology.css
+ *
+ * Sección metodología y pilares de la portada.
+ *
+ * @package Capitalmente
+ */
+
+.methodology {
+    padding: calc(var(--gw) * 4) calc(var(--gw) * 1);
+}
+
+.methodology__header {
+    margin-bottom: calc(var(--gw) * 3);
+}
+
+.methodology__label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    margin-bottom: calc(var(--gw) * 0.5);
+}
+
+.methodology__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.pillar {
+    display: grid;
+    grid-template-columns: calc(var(--gw) * 2) 1fr calc(var(--gw) * 4);
+    gap: calc(var(--gw) * 1);
+    padding: calc(var(--gw) * 2) 0;
+    border-top: 1px solid var(--c-text-muted);
+    align-items: start;
+    transition: background-color var(--dur-med), padding var(--dur-med), color var(--dur-med);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .pillar:hover .pillar__desc,
+    .pillar:hover .pillar__number {
+        color: inherit;
+        opacity: 0.8;
+    }
+
+    .pillar:hover .pillar__tags {
+        opacity: 0;
+    }
+
+    .pillar[data-accent="marketing"]:hover {
+        background-color: var(--c-marketing);
+        color: var(--c-dark);
+    }
+
+    .pillar[data-accent="ventas"]:hover {
+        background-color: var(--c-ventas);
+        color: var(--c-dark);
+    }
+
+    .pillar[data-accent="finanzas"]:hover {
+        background-color: var(--c-finanzas);
+        color: #fff;
+    }
+
+    .pillar[data-accent="ia"]:hover {
+        background-color: var(--c-ia);
+        color: #fff;
+    }
+
+    .pillar[data-accent="marketing"] .tag:hover {
+        background: var(--c-marketing);
+        border-color: var(--c-marketing);
+        color: var(--c-dark);
+    }
+
+    .pillar[data-accent="ventas"] .tag:hover {
+        background: var(--c-ventas);
+        border-color: var(--c-ventas);
+        color: var(--c-dark);
+    }
+
+    .pillar[data-accent="finanzas"] .tag:hover {
+        background: var(--c-finanzas);
+        border-color: var(--c-finanzas);
+        color: #FFFFFF;
+    }
+
+    .pillar[data-accent="ia"] .tag:hover {
+        background: var(--c-ia);
+        border-color: var(--c-ia);
+        color: #FFFFFF;
+    }
+}
+
+.pillar__number {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    color: var(--c-text-muted);
+    letter-spacing: 0.05em;
+    padding-top: 0.3em;
+}
+
+.pillar__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: calc(var(--gw) * 0.6);
+}
+
+.pillar__desc {
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    color: var(--c-text-muted);
+    line-height: 1.7;
+    margin-bottom: calc(var(--gw) * 0.5);
+}
+
+.pillar__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pillar__visual {
+    position: relative;
+    height: 100%;
+    min-height: calc(var(--gw) * 4);
+}
+
+.pillar__line {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+}
+
+.pillar[data-accent="marketing"] .pillar__line {
+    background: var(--c-marketing);
+}
+
+.pillar[data-accent="ventas"] .pillar__line {
+    background: var(--c-ventas);
+}
+
+.pillar[data-accent="finanzas"] .pillar__line {
+    background: var(--c-finanzas);
+}
+
+.pillar[data-accent="ia"] .pillar__line {
+    background: var(--c-ia);
+}
+
+@media (max-width: 1024px) {
+    .pillar {
+        grid-template-columns: calc(var(--gw) * 1) 1fr;
+    }
+
+    .pillar__visual {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .methodology {
+        padding-left: 5vw !important;
+        padding-right: 5vw !important;
+        padding-top: 15vw;
+        padding-bottom: 15vw;
+    }
+
+    .pillar {
+        grid-template-columns: 1fr;
+        gap: calc(var(--gw) * 0.5);
+    }
+
+    .pillar__number {
+        margin-bottom: 0;
+    }
+
+    .pillar__content {
+        min-width: 0;
+    }
+}

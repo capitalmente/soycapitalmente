@@ -1,0 +1,84 @@
+/**
+ * assets/css/blog/sidebar-trending.css
+ *
+ * Sidebar editorial del artículo: trending, enlaces destacados
+ * y bloques laterales reutilizables.
+ *
+ * @package Capitalmente
+ */
+
+.single-sidebar {
+    width: 100%;
+    min-width: 0;
+}
+
+.single-sidebar__section+.single-sidebar__section {
+    margin-top: 32px;
+}
+
+.single-sidebar__heading {
+    margin: 0 0 16px;
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-text);
+}
+
+.single-sidebar__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.single-sidebar__item {
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+.single-sidebar__item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.single-sidebar__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.single-sidebar__date {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: var(--c-text-muted);
+    letter-spacing: 0.04em;
+}
+
+.single-sidebar__title {
+    margin: 0;
+    font-family: var(--font-grotesk);
+    font-size: clamp(1rem, 1.15vw, 1.12rem);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+.single-sidebar__title a {
+    transition: opacity var(--dur-fast);
+}
+
+.single-sidebar__excerpt {
+    margin: 8px 0 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--c-text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .single-sidebar__title a:hover {
+        opacity: 0.65;
+    }
+}

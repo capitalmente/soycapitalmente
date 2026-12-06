@@ -1,0 +1,32 @@
+/**
+ * assets/css/utilities/gsap-hooks.css
+ *
+ * Hooks visuales para animaciones con GSAP y SplitType.
+ *
+ * @package Capitalmente
+ */
+
+.js-split-l {
+    display: block;
+}
+
+.line-wrapper {
+    overflow: hidden;
+    display: block;
+    padding-bottom: 0.12em;
+}
+
+.flip-y {
+    transform: translateY(100%);
+}
+
+.fadein {
+    opacity: 0;
+    transform: translateY(24px);
+    will-change: transform, opacity;
+}
+
+.line-child {
+    display: block;
+    will-change: transform;
+}

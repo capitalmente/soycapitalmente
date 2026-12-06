@@ -1,0 +1,105 @@
+/**
+ * assets/css/blog/more-from-author.css
+ *
+ * Bloque con más artículos del mismo autor editorial.
+ *
+ * @package Capitalmente
+ */
+
+.single-author-more {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+.single-author-more__eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+}
+
+.single-author-more__title {
+    margin: 0 0 20px;
+    font-family: var(--font-grotesk);
+    font-size: clamp(1.7rem, 2.4vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--c-text);
+}
+
+.single-author-more__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.single-author-more__item {
+    min-width: 0;
+    padding: 16px 0;
+    border-top: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+.single-author-more__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-bottom: 8px;
+}
+
+.single-author-more__date {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--c-text-muted);
+}
+
+.single-author-more__item-title {
+    margin: 0 0 8px;
+    font-family: var(--font-grotesk);
+    font-size: clamp(1rem, 1.35vw, 1.18rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.single-author-more__item-title a {
+    transition: opacity var(--dur-fast);
+}
+
+.single-author-more__excerpt {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--c-text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .single-author-more__item-title a:hover {
+        opacity: 0.65;
+    }
+}
+
+@media (max-width: 1024px) {
+    .single-author-more__list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .single-author-more {
+        margin-top: 48px;
+        padding-top: 22px;
+    }
+
+    .single-author-more__list {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

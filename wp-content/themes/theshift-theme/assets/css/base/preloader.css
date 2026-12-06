@@ -1,0 +1,62 @@
+/**
+ * assets/css/base/preloader.css
+ *
+ * Estados de carga del sitio (GSAP/Alpine driven).
+ * Usa las clases que JS agrega a <html>:
+ *   - .is-loading  → cuerpo invisible mientras carga
+ *   - .is-loaded   → transición suave de opacidad
+ *   - .no-js       → fallback sin JavaScript (siempre visible)
+ *   - .is-splash-before → hero oculto antes de la animación
+ *
+ * ⚠️  Solo aplica el hide si JS está activo (.js).
+ * Si el script no carga, el sitio se muestra sí o sí.
+ *
+ * @package TheShift
+ */
+
+
+/* ── Estado inicial: cuerpo oculto SOLO si JS está activo ── */
+
+html.js.is-loading body {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ── Estado cargado: transición suave ── */
+
+html.js.is-loaded body {
+    opacity: 1;
+    transition: opacity var(--dur-slow) var(--ease-out);
+    pointer-events: auto;
+}
+
+
+/* ── Fallback: sin JS el sitio es siempre visible ── */
+
+html.no-js body {
+    opacity: 1;
+}
+
+
+/* ── Splash: elementos del hero ocultos antes de la animación ── */
+
+html.is-splash-before .hero__title,
+html.is-splash-before .hero__subtitle,
+html.is-splash-before .hero__cta,
+html.is-splash-before .hero__scroll-hint {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+
+/* ── Fallback no-js: forzar visibilidad de todos los animados ── */
+
+.no-js .fadein,
+.no-js .hero__title,
+.no-js .hero__subtitle,
+.no-js .hero__cta,
+.no-js .hero__scroll-hint {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}

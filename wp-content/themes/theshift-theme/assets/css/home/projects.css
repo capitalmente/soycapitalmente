@@ -1,0 +1,144 @@
+/**
+ * assets/css/home/projects.css
+ *
+ * Sección Proyectos — renderizados dinámicamente por JS.
+ * Clases: .projects, .project-item, .project-item__badge--*
+ *
+ * Extraído de main.css §10
+ *
+ * @package TheShift
+ */
+
+
+/* ── Sección ── */
+
+.projects {
+    padding: calc(var(--gw) * 4) calc(var(--gw) * 1);
+}
+
+.projects__header {
+    margin-bottom: calc(var(--gw) * 2);
+}
+
+.projects__label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    margin-bottom: calc(var(--gw) * 0.5);
+}
+
+.projects__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.projects__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+
+/* ── Project Item (renderizado por JS) ── */
+
+.project-item {
+    display: grid;
+    grid-template-columns: calc(var(--gw) * 2) 1fr calc(var(--gw) * 8);
+    gap: calc(var(--gw) * 1);
+    padding: calc(var(--gw) * 1.5) 0;
+    border-top: 1px solid var(--c-text-muted);
+    align-items: center;
+    transition: opacity var(--dur-fast);
+    position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project-item:hover {
+        opacity: 0.65;
+    }
+}
+
+.project-item__index {
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    color: var(--c-text-muted);
+}
+
+.project-item__title {
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.project-item__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.project-item__subtitle {
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    color: var(--c-text-muted);
+    text-align: right;
+}
+
+
+/* ── Badges de categoría ── */
+
+.project-item__badge {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 14px;
+    color: var(--c-dark);
+}
+
+.project-item__badge--ventas {
+    background: var(--c-ventas);
+    color: #09090b;
+}
+
+.project-item__badge--finanzas {
+    background: var(--c-finanzas);
+    color: #fff;
+}
+
+.project-item__badge--marketing {
+    background: var(--c-marketing);
+    color: #09090b;
+}
+
+.project-item__badge--analytics {
+    background: var(--c-analytics);
+    color: #09090b;
+}
+
+.project-item__badge--ia {
+    background: var(--c-ia);
+    color: #fff;
+}
+
+
+/* ── Texto noscript ── */
+
+.projects__noscript {
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    color: var(--c-text-muted);
+    padding: calc(var(--gw) * 2) 0;
+    text-align: center;
+}

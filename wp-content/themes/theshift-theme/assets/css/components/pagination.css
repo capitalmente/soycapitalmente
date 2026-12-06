@@ -1,0 +1,38 @@
+/**
+ * assets/css/components/pagination.css
+ *
+ * Paginación reutilizable del sitio.
+ *
+ * @package Capitalmente
+ */
+
+.pagination {
+    margin-top: calc(var(--gw) * 2);
+    text-align: center;
+}
+
+.pagination .nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.pagination a,
+.pagination span {
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    padding: 8px 14px;
+    border: 1px solid var(--c-text-muted);
+    border-radius: 20px;
+    transition: background var(--dur-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .pagination a:hover,
+    .pagination .current {
+        background: var(--c-text);
+        color: var(--c-bg);
+        border-color: var(--c-text);
+    }
+}

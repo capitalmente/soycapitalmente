@@ -1,0 +1,78 @@
+/**
+ * assets/css/components/badges.css
+ *
+ * Badges de categoría del blog magazine.
+ * Usados en: card-post.php, featured.php, meta-row.php, sidebar-trending.php
+ *
+ * Clases:
+ *   .blog-mag-badge              — base
+ *   .blog-mag-badge--marketing   — acento cyan
+ *   .blog-mag-badge--ventas      — acento verde
+ *   .blog-mag-badge--finanzas    — acento rojo
+ *   .blog-mag-badge--analytics   — acento naranja
+ *   .blog-mag-badge--ia          — acento violeta
+ *   .blog-mag-badge--general     — neutro gris
+ *
+ * @package TheShift
+ */
+
+.blog-mag-badge {
+    display: inline-block;
+    padding: 0.25em 0.65em;
+    border-radius: 2px;
+    font-family: var(--font-grotesk);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    background: var(--c-bg-alt);
+    color: var(--c-text);
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+/* ── Variantes por pilar / tema ── */
+
+.blog-mag-badge--marketing {
+    background: color-mix(in srgb, var(--c-marketing) 12%, transparent);
+    color: var(--c-marketing);
+    border-color: color-mix(in srgb, var(--c-marketing) 30%, transparent);
+}
+
+.blog-mag-badge--ventas {
+    background: color-mix(in srgb, var(--c-ventas) 12%, transparent);
+    color: var(--c-ventas);
+    border-color: color-mix(in srgb, var(--c-ventas) 30%, transparent);
+}
+
+.blog-mag-badge--finanzas {
+    background: color-mix(in srgb, var(--c-finanzas) 12%, transparent);
+    color: var(--c-finanzas);
+    border-color: color-mix(in srgb, var(--c-finanzas) 30%, transparent);
+}
+
+.blog-mag-badge--analytics {
+    background: color-mix(in srgb, var(--c-analytics) 12%, transparent);
+    color: var(--c-analytics);
+    border-color: color-mix(in srgb, var(--c-analytics) 30%, transparent);
+}
+
+.blog-mag-badge--ia {
+    background: color-mix(in srgb, var(--c-ia) 12%, transparent);
+    color: var(--c-ia);
+    border-color: color-mix(in srgb, var(--c-ia) 30%, transparent);
+}
+
+.blog-mag-badge--general {
+    background: var(--c-bg-alt);
+    color: var(--c-text-muted);
+    border-color: color-mix(in srgb, var(--c-text-muted) 25%, transparent);
+}
+
+/* ── Tamaño pequeño (sidebar, meta-row) ── */
+.blog-mag-badge.tag--sm,
+.tag.tag--sm {
+    font-size: calc(var(--fs-label) * 0.9);
+    padding: 0.2em 0.5em;
+}
