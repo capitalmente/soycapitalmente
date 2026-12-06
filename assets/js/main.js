@@ -115,12 +115,14 @@
       });
     }
 
+    const header = document.getElementById('site-header');
     const toggle = document.getElementById('menu-toggle');
     const drawer = document.getElementById('mobile-drawer');
     if (toggle && drawer) {
       function setOpen(open) {
         toggle.setAttribute('aria-expanded', String(open));
         drawer.hidden = !open;
+        if (header) header.classList.toggle('is-menu-open', open);
         document.body.style.overflow = open ? 'hidden' : '';
       }
       toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));

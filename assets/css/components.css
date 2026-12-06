@@ -23,6 +23,12 @@
   border-bottom-color: var(--line-light);
 }
 
+.site-header.is-menu-open {
+  background: var(--bg-carbon);
+  color: var(--ink-light);
+  border-bottom-color: var(--line-dark);
+}
+
 .site-header__inner {
   height: 100%;
   display: flex;

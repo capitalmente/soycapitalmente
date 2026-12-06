@@ -197,7 +197,8 @@
 .cinema__center {
   position: relative;
   z-index: 2;
-  max-width: 24ch;
+  width: 100%;
+  max-width: 920px;
   margin-inline: auto;
   text-align: center;
   padding-block: 3rem;
@@ -370,14 +371,22 @@
   object-fit: cover;
 }
 
+.macro-project__media--contain {
+  aspect-ratio: 1024 / 500;
+}
+
+.macro-project__media--contain img {
+  object-fit: contain;
+}
+
 /* Blueprint visual limpio para SLOT 02 (SteffShopper) mientras se sube video/captura */
 .slot-blueprint {
   width: 100%;
   height: 100%;
-  padding: 1.5rem;
+  padding: 3.5rem 1.5rem 1.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 0.75rem;
   background:
     radial-gradient(60% 70% at 80% 20%, rgba(0, 229, 255, 0.12), transparent 65%),
