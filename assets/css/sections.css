@@ -206,10 +206,22 @@
   gap: var(--sp-4);
 }
 
+.prompt-lab__grid > *,
+.diff__grid > *,
+.case__grid > *,
+.virumi__grid > *,
+.about__grid > *,
+.faq__grid > *,
+.hero__grid > * {
+  min-width: 0;
+}
+
 .prompt-panel__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   padding-bottom: var(--sp-3);
   border-bottom: 1px solid var(--line-dark);
   font-family: var(--font-mono);
@@ -446,25 +458,13 @@
   font-size: 0.95rem;
 }
 
-/* Barra lateral recta con ::before dentro de overflow:hidden (CERO cuernos) */
+/* Detalle limpio con borde uniforme 1px (cero cuernos en esquinas) */
 .diff__detail {
   margin-top: var(--sp-3);
-  position: relative;
-  overflow: hidden;
-  padding: var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 6px);
+  padding: var(--sp-4);
   border-radius: var(--r-md);
   background: var(--bg-dark);
-  border: 1px solid var(--line-dark);
-}
-
-.diff__detail::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--accent-green);
+  border: 1px solid var(--line-dark-strong);
 }
 
 @media (min-width: 640px) {
@@ -816,27 +816,15 @@
   }
 }
 
-/* 10. NEWSLETTER CANAL WHATSAPP (Sin bug border-left + border-radius) */
+/* 10. NEWSLETTER CANAL WHATSAPP (Borde uniforme limpio 1px, cero cuernos) */
 .newsletter-box {
-  position: relative;
-  overflow: hidden;
   background: var(--bg-subtle);
   border: 1px solid var(--line-light);
   border-radius: var(--r-lg);
-  padding: var(--sp-5) var(--sp-5) var(--sp-5) calc(var(--sp-5) + 6px);
+  padding: var(--sp-5);
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
-}
-
-.newsletter-box::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: var(--accent-cyan-ink);
 }
 
 @media (min-width: 1024px) {
@@ -844,7 +832,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: var(--sp-6) var(--sp-6) var(--sp-6) calc(var(--sp-6) + 8px);
+    padding: var(--sp-6);
   }
 }
 
