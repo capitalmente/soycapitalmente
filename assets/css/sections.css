@@ -1,174 +1,209 @@
 /* ==========================================================================
-   Capitalmente — Secciones Híbridas (monads.ch + zipcio.com)
-   Cero aspecto de artículo · Escala monumental · Slots multimedia claros
+   Capitalmente — 10 Ritmos Distintos (zipcio.com + monads.ch sin restricciones)
    ========================================================================== */
 
-/* 01. HERO MONUMENTAL 100svh (Wordmark gigante + aire + tarjeta central + barra inferior) */
+/* 01. HERO ZIPCIO x MONADS (100svh sobre piedra cálida #F2F1ED) */
 .hero {
   min-height: 100svh;
-  padding-top: calc(var(--header-h) + 1.25rem);
-  padding-bottom: 1.75rem;
-  background: var(--bg-carbon);
-  color: var(--ink-light);
+  padding-top: calc(var(--header-h) + 1.75rem);
+  padding-bottom: 2rem;
+  background: var(--bg-stone);
+  color: var(--ink-dark);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.hero__wordmark {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.hero__stage {
-  display: grid;
-  grid-template-columns: 1fr;
   gap: 2rem;
-  align-items: center;
-  margin-block: auto;
-  padding-block: 1rem;
 }
 
-/* Marco visual del Hero con corchetes minimalistas (guiño zipcio) */
-.hero__frame-wrap {
+.hero__headline-stage {
+  margin-block: auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1rem;
+  text-align: center;
+  gap: 1.25rem;
+  position: relative;
+}
+
+/* Corchetes gigantes en lima (zipcio.com) */
+.hero__bracket-box {
+  position: relative;
+  width: 100%;
+  padding-inline: clamp(0.5rem, 3vw, 3rem);
+  padding-block: clamp(1rem, 2.5vw, 2.25rem);
 }
 
 .hero__bracket {
   display: none;
-  width: 16px;
-  height: 150px;
-  border: 2px solid var(--accent);
-  flex-shrink: 0;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  border: 3px solid var(--ink-dark);
 }
 
-.hero__bracket--l { border-right: 0; border-radius: 6px 0 0 6px; }
-.hero__bracket--r { border-left: 0; border-radius: 0 6px 6px 0; }
+.hero__bracket--l { left: 0; border-right: 0; border-radius: 12px 0 0 12px; }
+.hero__bracket--r { right: 0; border-left: 0; border-radius: 0 12px 12px 0; }
 
-.hero__media {
-  position: relative;
-  width: 100%;
-  max-width: 560px;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  border: 1px solid var(--line-dark-strong);
-  background: var(--bg-graphite);
-}
+@media (min-width: 900px) { .hero__bracket { display: block; } }
 
-.hero__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 600ms var(--ease);
-}
-
-.hero__media:hover img { transform: scale(1.03); }
-
-/* Pie del Hero (3 zonas exactas como monads.ch) */
-.hero__bottom {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: end;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line-dark);
-}
-
-.hero__h1 {
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.1875rem);
-  font-weight: 400;
-  line-height: 1.45;
-  color: var(--ink-light-muted);
-  max-width: 38ch;
+.hero__mega {
+  font-family: var(--font-condensed);
+  font-size: clamp(3rem, 1.5rem + 7.4vw, 8.25rem);
+  line-height: 0.9;
+  text-transform: uppercase;
   letter-spacing: -0.01em;
 }
 
-.hero__h1 strong {
-  color: var(--ink-light);
-  font-weight: 600;
-}
-
-.hero__scroll-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-sm);
-  background: var(--accent);
-  color: var(--bg-carbon);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  font-weight: 700;
-  transition: transform var(--dur) var(--ease);
-}
-
-.hero__scroll-btn:hover { transform: translateY(3px); }
-
-.hero__index {
+.hero__middle-row {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-light-muted);
-}
-
-.hero__index a {
-  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  transition: color var(--dur);
-}
-
-.hero__index a:hover { color: var(--accent); }
-.hero__index span { color: var(--accent); }
-
-@media (min-width: 768px) {
-  .hero__bracket { display: block; }
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
 }
 
 @media (min-width: 1024px) {
-  .hero__bottom {
-    grid-template-columns: 1.2fr auto 1fr;
-    align-items: end;
+  .hero__middle-row {
+    flex-direction: row;
+    gap: 2rem;
   }
-  .hero__index { align-items: flex-end; text-align: right; }
 }
 
-/* 02. ANCLA CINEMÁTICA 100vh (SLOT 01 — Video/GIF full-bleed + texto que se ilumina) */
+/* Tarjeta visual incrustada en medio del titular con 2 capas rotadas (zipcio.com) */
+.hero__card-stack {
+  position: relative;
+  width: min(290px, 78vw);
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  margin-block: 0.75rem;
+}
+
+.hero__card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-md);
+  transition: transform 500ms var(--ease);
+}
+
+.hero__card-back--orange {
+  background: var(--orange);
+  transform: rotate(-7deg) translate(-8px, 6px);
+}
+
+.hero__card-back--lime {
+  background: var(--lime);
+  transform: rotate(6deg) translate(8px, -4px);
+}
+
+.hero__card-stack:hover .hero__card-back--orange { transform: rotate(-10deg) translate(-12px, 8px); }
+.hero__card-stack:hover .hero__card-back--lime { transform: rotate(9deg) translate(12px, -6px); }
+
+.hero__card-front {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 2px solid var(--ink-dark);
+  background: var(--bg-obsidian);
+}
+
+.hero__card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__card-tag {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--r-pill);
+  background: rgba(17, 18, 20, 0.85);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.hero__right-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 44ch;
+}
+
+.hero__scroll-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero__scroll-sq {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--lime);
+  color: var(--ink-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .hero__footer {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* 02. PORTAL CINEMÁTICO FULL-BLEED 100vh (monads.ch #mastery — SLOT 01) */
 .cinema {
-  min-height: 92svh;
+  min-height: 94svh;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding-block: 2.5rem;
-  background:
-    radial-gradient(60% 60% at 50% 50%, rgba(45, 227, 138, 0.09), transparent 72%),
-    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    #080A0F;
-  background-size: 100% 100%, 32px 32px, 100% 100%;
+  background: var(--bg-obsidian);
   color: var(--ink-light);
   overflow: hidden;
-  border-top: 1px solid var(--line-dark);
 }
 
-.cinema__bg-video {
+.cinema__media {
+  position: absolute;
+  inset: -8% 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  opacity: 0.52;
+  will-change: transform;
+}
+
+.cinema__scrim {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.42;
+  background: radial-gradient(65% 65% at 50% 50%, rgba(17, 18, 20, 0.35), rgba(17, 18, 20, 0.82));
   pointer-events: none;
 }
 
@@ -181,24 +216,23 @@
   gap: 0.75rem;
 }
 
-.corner-pill {
-  padding: 0.4rem 0.85rem;
+.cinema__pill {
+  padding: 0.45rem 0.9rem;
   border-radius: var(--r-pill);
   border: 1px solid var(--line-dark-strong);
-  background: rgba(11, 13, 18, 0.65);
+  background: rgba(17, 18, 20, 0.65);
   backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-light);
+  letter-spacing: 0.08em;
 }
 
 .cinema__center {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 920px;
+  max-width: 960px;
   margin-inline: auto;
   text-align: center;
   padding-block: 3rem;
@@ -206,79 +240,146 @@
 
 .scrub-text {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 1rem + 3vw, 3.75rem);
-  font-weight: 600;
-  line-height: 1.1;
+  font-size: clamp(1.85rem, 1rem + 2.8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.12;
   letter-spacing: -0.03em;
 }
 
 .scrub-word {
-  color: rgba(245, 244, 240, 0.24);
-  transition: color 220ms ease;
+  color: rgba(242, 241, 237, 0.25);
+  transition: color 200ms ease;
 }
 
-.scrub-word.is-lit {
-  color: var(--ink-light);
-}
+.scrub-word.is-lit { color: var(--ink-light); }
 
-/* 03. SERVICIOS EN FILAS TIPOGRÁFICAS GIGANTES (zipcio.com + acordeón monads.ch) */
-.services-head {
+/* 03. THREE MACRO COLOR BLOCKS (zipcio.com <building-blocks>) */
+.blocks-head {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
   margin-bottom: 3rem;
 }
 
-@media (min-width: 1024px) {
-  .services-head {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
+.blocks-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.service-list {
+.color-block {
+  border-radius: var(--r-lg);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  color: var(--ink-dark);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.color-block--lav { background: var(--lavender); }
+.color-block--orange { background: var(--orange); }
+.color-block--lime { background: var(--lime); }
+
+.color-block__media {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-obsidian);
+}
+
+.color-block__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+.color-block:hover .color-block__media img { transform: scale(1.04); }
+
+.color-block__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.color-block__num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(17, 18, 20, 0.28);
+}
+
+.color-block__title {
+  font-family: var(--font-condensed);
+  font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4.25rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.color-block__desc {
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+  max-width: 38ch;
+  color: rgba(17, 18, 20, 0.82);
+}
+
+@media (min-width: 960px) {
+  .color-block {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3.5rem;
+  }
+  .color-block--flip {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .color-block--flip .color-block__media { order: 2; }
+}
+
+/* 04. SERVICIOS GIGANTES /01 A /04 (zipcio.com + acordeón limpio) */
+.srv-list {
+  margin-top: 2.5rem;
   border-top: 1px solid var(--line-light);
 }
 
-.service-row {
+.srv-row {
   border-bottom: 1px solid var(--line-light);
 }
 
-.service-row summary {
+.srv-row summary {
   list-style: none;
   cursor: pointer;
-  padding-block: clamp(1.5rem, 2.8vw, 2.5rem);
+  padding-block: clamp(1.35rem, 2.5vw, 2.25rem);
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 1rem 1.5rem;
+  gap: 1rem 1.75rem;
   align-items: center;
-  transition: padding-inline var(--dur) var(--ease);
 }
 
-.service-row summary::-webkit-details-marker { display: none; }
+.srv-row summary::-webkit-details-marker { display: none; }
 
-.service-row__num {
+.srv-row__num {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--ink-muted);
 }
 
-.service-row__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 1rem + 2.8vw, 3.75rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
+.srv-row__title {
+  font-family: var(--font-condensed);
+  font-size: clamp(1.85rem, 1rem + 3.5vw, 4.5rem);
+  line-height: 0.95;
   text-transform: uppercase;
-  transition: color var(--dur);
+  transition: transform var(--dur) var(--ease);
 }
 
-.service-row__arrow {
-  width: 44px;
-  height: 44px;
+.srv-row summary:hover .srv-row__title { transform: translateX(8px); }
+
+.srv-row__orb {
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  border: 1px solid var(--line-light);
+  border: 1px solid var(--ink-dark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -286,18 +387,16 @@
   transition: background-color var(--dur), transform var(--dur) var(--ease), border-color var(--dur);
 }
 
-.service-row[open] .service-row__arrow,
-.service-row summary:hover .service-row__arrow {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg-carbon);
+.srv-row[open] .srv-row__orb,
+.srv-row summary:hover .srv-row__orb {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink-dark);
 }
 
-.service-row[open] .service-row__arrow {
-  transform: rotate(180deg);
-}
+.srv-row[open] .srv-row__orb { transform: rotate(180deg); }
 
-.service-row__panel {
+.srv-row__body {
   padding-bottom: 2rem;
   display: grid;
   grid-template-columns: 1fr;
@@ -305,21 +404,21 @@
   align-items: center;
 }
 
-@media (min-width: 1024px) {
-  .service-row__panel {
+@media (min-width: 960px) {
+  .srv-row__body {
     grid-template-columns: 1.2fr 0.8fr;
-    padding-left: 3.5rem;
+    padding-left: 3.75rem;
   }
 }
 
-.service-row__tags {
+.srv-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1rem;
 }
 
-.service-row__tag {
+.srv-tag {
   padding: 0.3rem 0.75rem;
   border-radius: var(--r-pill);
   background: var(--bg-white);
@@ -328,131 +427,91 @@
   font-size: 0.72rem;
 }
 
-/* 04. PROYECTOS EN MACRO-TARJETAS VISUALES (Oscuro #0B0D12) */
-.projects-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.macro-project {
-  background: var(--bg-graphite);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--r-lg);
-  padding: clamp(1.25rem, 3vw, 2.5rem);
+/* 05. PROYECTOS DARK STUDIO (monads.ch) */
+.work-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  align-items: center;
+  margin-top: 3rem;
 }
 
 @media (min-width: 1024px) {
-  .macro-project {
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 3rem;
-  }
+  .work-grid { grid-template-columns: 1fr 1fr; }
 }
 
-.macro-project__media {
-  position: relative;
-  border-radius: var(--r-md);
+.work-card {
+  background: var(--bg-graphite);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--r-lg);
   overflow: hidden;
-  border: 1px solid var(--line-dark-strong);
-  background: #080B10;
-  aspect-ratio: 16 / 10;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
 }
 
-.macro-project__media img {
+.work-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0D1014;
+}
+
+.work-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 600ms var(--ease);
 }
 
-.macro-project__media--contain {
-  aspect-ratio: 1024 / 500;
+.work-card__media--contain {
+  background: #013C4A;
 }
 
-.macro-project__media--contain img {
+.work-card__media--contain img {
   object-fit: contain;
 }
 
-/* Blueprint visual limpio para SLOT 02 (SteffShopper) mientras se sube video/captura */
-.slot-blueprint {
-  width: 100%;
-  height: 100%;
-  padding: 3.5rem 1.5rem 1.5rem;
+.work-card:hover .work-card__media img { transform: scale(1.03); }
+
+.work-card__body {
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 0.75rem;
-  background:
-    radial-gradient(60% 70% at 80% 20%, rgba(0, 229, 255, 0.12), transparent 65%),
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    #090C12;
-  background-size: 100% 100%, 24px 24px, 100% 100%;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex: 1;
 }
 
-.slot-blueprint__bars {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
-}
-
-.slot-blueprint__bar {
-  padding: 0.65rem 0.75rem;
-  border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line-dark);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink-light);
-}
-
-.slot-blueprint__bar span {
-  display: block;
-  color: var(--accent);
-  font-size: 0.65rem;
-  margin-bottom: 0.2rem;
-}
-
-.macro-project__info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.status-strip {
+.work-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
-.status-chip {
-  padding: 0.3rem 0.7rem;
+.work-pill {
+  padding: 0.28rem 0.7rem;
   border-radius: var(--r-pill);
   border: 1px solid var(--line-dark-strong);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--ink-light);
 }
 
-.status-chip--green { border-color: rgba(45, 227, 138, 0.45); color: var(--accent); }
+.work-pill--lime { border-color: rgba(210, 255, 58, 0.5); color: var(--lime); }
 
-/* 05. METODOLOGÍA INTERACTIVA 01-05 (estilo zipcio How we work: lista izq + marco visual der) */
+/* 06. HOW WE WORK 01-05 (zipcio.com) */
 .how__grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
-  align-items: start;
+  margin-top: 2.5rem;
+  align-items: center;
 }
 
-.how__list {
-  border-top: 1px solid var(--line-light);
+@media (min-width: 1024px) {
+  .how__grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
 }
+
+.how__list { border-top: 1px solid var(--line-light); }
 
 .how__step {
   width: 100%;
@@ -462,14 +521,14 @@
   display: grid;
   grid-template-columns: 44px 1fr;
   gap: 0.75rem;
-  opacity: 0.42;
+  opacity: 0.34;
   transition: opacity var(--dur), border-color var(--dur);
 }
 
 .how__step:hover,
 .how__step[aria-selected="true"] {
   opacity: 1;
-  border-bottom-color: var(--ink-dark);
+  border-bottom-color: var(--orange-ink);
 }
 
 .how__num {
@@ -479,147 +538,124 @@
   padding-top: 0.2rem;
 }
 
-.how__step[aria-selected="true"] .how__num { color: var(--accent-cyan-ink); }
-.how__step h3 { font-size: 1.25rem; margin-bottom: 0.25rem; }
-.how__step p { font-size: 0.9rem; color: var(--ink-muted); }
+.how__step[aria-selected="true"] .how__num { color: var(--orange-ink); }
+.how__step p { font-size: 0.92rem; color: var(--ink-muted); margin-top: 0.25rem; }
 
-/* SLOT 03: Marco visual reactivo 4:3 */
-.how__stage {
+.how__visual {
   position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
-  background: var(--bg-carbon);
-  color: var(--ink-light);
   aspect-ratio: 4 / 3;
+  background: var(--bg-obsidian);
+}
+
+.how__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+
+.how__visual-overlay {
+  position: absolute;
+  inset: 0;
   padding: 2rem;
+  background: linear-gradient(180deg, rgba(17, 18, 20, 0.15) 0%, rgba(17, 18, 20, 0.88) 100%);
+  color: var(--ink-light);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-image:
-    radial-gradient(60% 60% at 85% 20%, rgba(45, 227, 138, 0.14), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 26px 26px;
 }
 
-.how__stage-num {
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 6vw, 6rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--accent);
+.how__visual-num {
+  font-family: var(--font-condensed);
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  line-height: 0.9;
+  color: var(--lime);
 }
 
-@media (min-width: 1024px) {
-  .how__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 3.5rem;
-    align-items: center;
-  }
-}
-
-/* 06. NOSOTROS + ARTÍCULOS (Oscuro #0B0D12 compacto) */
-.about-top {
+/* 07. NOSOTROS + ARTÍCULOS (Dark #111214) */
+.about-split {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 2.5rem;
   align-items: center;
   padding-bottom: 3rem;
   border-bottom: 1px solid var(--line-dark);
 }
 
-.about-portrait {
+@media (min-width: 960px) {
+  .about-split { grid-template-columns: 1.2fr 0.8fr; gap: 4rem; }
+}
+
+.about-img {
   margin: 0;
   border-radius: var(--r-lg);
   overflow: hidden;
   border: 1px solid var(--line-dark);
-  max-width: 340px;
+  max-width: 360px;
 }
 
-.about-portrait img {
+.about-img img {
   width: 100%;
   aspect-ratio: 4 / 4.2;
   object-fit: cover;
   object-position: center 18%;
 }
 
-@media (min-width: 1024px) {
-  .about-top {
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 4rem;
-  }
-  .about-portrait { justify-self: end; }
-}
+@media (min-width: 960px) { .about-img { justify-self: end; } }
 
-.articles-rows {
-  margin-top: 2rem;
-}
-
-.article-row {
+.art-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.5rem;
-  padding-block: 1.5rem;
+  gap: 0.4rem;
+  padding-block: 1.4rem;
   border-bottom: 1px solid var(--line-dark);
   align-items: center;
   transition: border-color var(--dur);
 }
 
-.article-row:hover { border-bottom-color: var(--accent); }
-.article-row:hover .article-row__arrow { color: var(--accent); transform: translateX(4px); }
+.art-row:hover { border-bottom-color: var(--lime); }
+.art-row:hover .art-row__go { color: var(--lime); transform: translateX(4px); }
+.art-row__title { font-weight: 700; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.375rem); }
+.art-row__go { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-light-muted); transition: transform var(--dur), color var(--dur); }
 
-.article-row__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
-  font-weight: 600;
+@media (min-width: 960px) {
+  .art-row { grid-template-columns: 130px 1fr auto; gap: 2rem; }
 }
 
-.article-row__arrow {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--ink-light-muted);
-  transition: color var(--dur), transform var(--dur) var(--ease);
-}
-
-@media (min-width: 1024px) {
-  .article-row {
-    grid-template-columns: 140px 1fr auto;
-    gap: 2rem;
-  }
-}
-
-/* 07. BIFURCACIÓN 50/50 (zipcio double-cta — WhatsApp Comercial vs Canal WhatsApp) */
-.split-cta {
+/* 08. DUAL 50/50 BIFURCATION (zipcio.com — Lime vs Lavender) */
+.dual-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
 }
 
-@media (min-width: 900px) {
-  .split-cta { grid-template-columns: 1fr 1fr; }
-}
+@media (min-width: 900px) { .dual-grid { grid-template-columns: 1fr 1fr; } }
 
-.split-card {
+.dual-card {
   border-radius: var(--r-lg);
-  padding: clamp(1.75rem, 3.5vw, 3rem);
+  padding: clamp(2rem, 3.8vw, 3.25rem);
+  color: var(--ink-dark);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2rem;
-  min-height: 300px;
+  gap: 2.25rem;
+  min-height: 320px;
 }
 
-.split-card--dark {
-  background: var(--bg-carbon);
-  color: var(--ink-light);
+.dual-card--lime { background: var(--lime); }
+.dual-card--lav { background: var(--lavender); }
+
+.dual-card__title {
+  font-family: var(--font-condensed);
+  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.5rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+  margin-top: 0.65rem;
 }
 
-.split-card--light {
-  background: var(--bg-white);
-  color: var(--ink-dark);
-  border: 1px solid var(--line-light);
-}
-
-/* 08. FAQS ASIMÉTRICAS EN PÍLDORAS (estilo zipcio.com) */
+/* 09. FAQS EN PÍLDORAS (zipcio.com — abierta en Lima #D2FF3A) */
 .faq__grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -630,24 +666,19 @@
   .faq__grid { grid-template-columns: 0.72fr 1.28fr; gap: 3.5rem; align-items: start; }
 }
 
-.faq__pills {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
+.faq__list { display: flex; flex-direction: column; gap: 0.75rem; }
 
 .faq__pill {
   background: var(--bg-white);
   border: 1px solid var(--line-light);
   border-radius: var(--r-md);
   overflow: hidden;
-  transition: background-color var(--dur), color var(--dur), border-color var(--dur);
+  transition: background-color var(--dur), border-color var(--dur);
 }
 
 .faq__pill[open] {
-  background: var(--bg-carbon);
-  border-color: var(--bg-carbon);
-  color: var(--ink-light);
+  background: var(--lime);
+  border-color: var(--ink-dark);
 }
 
 .faq__pill summary {
@@ -658,8 +689,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.0625rem;
 }
 
@@ -671,32 +701,24 @@
   transition: transform var(--dur);
 }
 
-.faq__pill[open] .faq__plus {
-  transform: rotate(45deg);
-  color: var(--accent);
-}
+.faq__pill[open] .faq__plus { transform: rotate(45deg); }
 
 .faq__ans {
   padding: 0 1.5rem 1.35rem;
   font-size: 0.95rem;
-  color: var(--ink-light-muted);
+  color: rgba(17, 18, 20, 0.85);
 }
 
-/* 09. CIERRE PANORÁMICO (SLOT 04) + FOOTER TARJETA FLOTANTE (monads.ch) */
-.closing-wrap {
-  padding-top: 1rem;
-  padding-bottom: 1.25rem;
-}
+/* 10. CIERRE PANORÁMICO (monads.ch SLOT 04) + FOOTER TARJETA FLOTANTE */
+.panoramic-wrap { padding-bottom: 1.25rem; }
 
-.closing-card {
+.panoramic-card {
   position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
-  min-height: 400px;
+  min-height: 430px;
   padding: 3rem 1.5rem;
-  background:
-    radial-gradient(45% 65% at 50% 50%, rgba(45, 227, 138, 0.16), transparent 72%),
-    var(--bg-carbon);
+  background: var(--bg-obsidian);
   color: var(--ink-light);
   display: flex;
   flex-direction: column;
@@ -706,34 +728,44 @@
   gap: 1.75rem;
 }
 
-.closing-orb {
-  width: 112px;
-  height: 112px;
+.panoramic-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+}
+
+.panoramic-orb {
+  position: relative;
+  z-index: 2;
+  width: 124px;
+  height: 124px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--bg-carbon);
+  background: var(--lime);
+  color: var(--ink-dark);
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.9rem;
-  line-height: 1.15;
-  transition: transform 280ms var(--ease), box-shadow 280ms;
+  font-family: var(--font-condensed);
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: transform 300ms var(--ease), box-shadow 300ms;
 }
 
-.closing-orb:hover {
-  transform: scale(1.07);
-  box-shadow: 0 0 36px rgba(45, 227, 138, 0.45);
+.panoramic-orb:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 42px rgba(210, 255, 58, 0.5);
 }
 
-.footer-wrap {
-  padding-bottom: 1.5rem;
-}
+.footer-wrap { padding-bottom: 1.5rem; }
 
 .footer-card {
-  background: var(--bg-carbon);
+  background: var(--bg-obsidian);
   color: var(--ink-light);
   border-radius: var(--r-lg);
   padding: clamp(1.75rem, 3.5vw, 3rem);
@@ -746,7 +778,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .footer-card__links {
@@ -757,13 +789,9 @@
   color: var(--ink-light-muted);
 }
 
-.footer-card__links a:hover { color: var(--ink-light); }
+.footer-card__links a:hover { color: var(--lime); }
 
-.footer-card__wordmark {
-  width: 100%;
-  height: auto;
-  opacity: 0.95;
-}
+.footer-card__wordmark { width: 100%; height: auto; }
 
 .footer-card__bottom {
   display: flex;

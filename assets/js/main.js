@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Capitalmente — JS Híbrido (Header camaleónico + Scroll Word Reveal + Modal + Método)
+   Capitalmente — Motion & Interacciones (GSAP + ScrollTrigger + Lenis)
+   Respeto estricto a prefers-reduced-motion · Fallback sin errores si CDN falla
    ========================================================================== */
 
 (() => {
@@ -12,32 +13,105 @@
     window.dataLayer.push({ event: eventName, page_path: window.location.pathname, ...params });
   }
 
-  // 1. Header camaleónico (muta tagline -> logo y adapta contraste claro/oscuro)
+  // 1. Lenis Smooth Scroll + GSAP ScrollTrigger
+  function initMotion() {
+    const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+    if (hasGSAP) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+    }
+
+    if (!reducedMotion && typeof window.Lenis !== 'undefined') {
+      const lenis = new window.Lenis({
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+      if (hasGSAP) {
+        lenis.on('scroll', window.ScrollTrigger.update);
+        window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+        window.gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+      window.__cmLenis = lenis;
+    }
+
+    if (!hasGSAP || reducedMotion) return;
+
+    const gsap = window.gsap;
+
+    // Entrada escalonada del Hero (sin preloader bloqueante)
+    gsap.from('.js-hero-line', {
+      yPercent: 105,
+      opacity: 0,
+      duration: 0.75,
+      stagger: 0.1,
+      ease: 'power4.out',
+      clearProps: 'transform,opacity'
+    });
+
+    gsap.from('.js-hero-card', {
+      scale: 0.9,
+      opacity: 0,
+      duration: 0.85,
+      delay: 0.15,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+
+    // Parallax cinemático en #manifiesto
+    gsap.to('.js-parallax', {
+      yPercent: 14,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#manifiesto',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+
+    // Reveals limpios en scroll
+    gsap.utils.toArray('.js-fade-up').forEach((el) => {
+      gsap.from(el, {
+        y: 34,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 86%',
+          once: true
+        }
+      });
+    });
+  }
+
+  // 2. Header adaptativo claro/oscuro según banda visible
   function initHeader() {
     const header = document.getElementById('site-header');
     if (!header) return;
-    const bands = Array.from(document.querySelectorAll('[data-theme-band]'));
+    const bands = Array.from(document.querySelectorAll('[data-band]'));
 
     function update() {
-      const y = window.scrollY;
-      header.classList.toggle('is-scrolled', y > 80);
-
-      let light = false;
+      let dark = false;
       for (const band of bands) {
         const rect = band.getBoundingClientRect();
         if (rect.top <= 48 && rect.bottom > 48) {
-          light = band.getAttribute('data-theme-band') === 'light';
+          dark = band.getAttribute('data-band') === 'dark';
           break;
         }
       }
-      header.classList.toggle('is-light-mode', light);
+      header.classList.toggle('is-on-dark', dark);
     }
 
     window.addEventListener('scroll', update, { passive: true });
     update();
   }
 
-  // 2. Scroll word-by-word illumination (Sección Manifiesto — estilo monads.ch)
+  // 3. Iluminación palabra por palabra en #manifiesto sincronizada al scroll
   function initScrubText() {
     const el = document.getElementById('scrub-text');
     const sec = document.getElementById('manifiesto');
@@ -55,7 +129,7 @@
     function onScroll() {
       const rect = sec.getBoundingClientRect();
       const vh = window.innerHeight;
-      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.95)));
+      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.92)));
       const litCount = Math.round(progress * spans.length);
       spans.forEach((s, i) => s.classList.toggle('is-lit', i < litCount));
     }
@@ -64,21 +138,22 @@
     onScroll();
   }
 
-  // 3. Metodología interactiva 01-05 (estilo zipcio How we work)
+  // 4. How We Work 01-05 con intercambio visual (estilo zipcio)
   function initHowWeWork() {
     const stages = [
-      { tag: 'FASE 01 · DIAGNÓSTICO', num: '01', title: 'Conocemos tu negocio', desc: 'Escuchamos tu operación real, revisamos clientes, ventas y cuellos de botella antes de proponer nada.' },
-      { tag: 'FASE 02 · HALLAZGOS', num: '02', title: 'Identificamos qué mejorar', desc: 'Separamos síntomas de causas raíz para que no gastes en parches ni herramientas desconectadas.' },
-      { tag: 'FASE 03 · ESTRATEGIA', num: '03', title: 'Diseñamos un plan', desc: 'Definimos prioridades, tiempos y alcances realistas según el momento actual de tu empresa.' },
-      { tag: 'FASE 04 · EJECUCIÓN', num: '04', title: 'Construimos e implementamos', desc: 'Bajamos el plan a tierra: oferta comercial, procesos, web, apps o automatizaciones junto a tu equipo.' },
-      { tag: 'FASE 05 · DATOS', num: '05', title: 'Medimos y mejoramos', desc: 'Revisamos resultados reales con indicadores simples para ajustar y sostener el crecimiento.' }
+      { tag: 'PASO 01 · DIAGNÓSTICO', num: '01', title: 'Conocemos tu negocio', desc: 'Escuchamos tu operación real, clientes y cuellos de botella antes de proponer soluciones.', img: './assets/img/method-prisms.jpg' },
+      { tag: 'PASO 02 · HALLAZGOS', num: '02', title: 'Identificamos qué mejorar', desc: 'Separamos síntomas de causas raíz para no gastar en parches ni herramientas desconectadas.', img: './assets/img/hero-card.jpg' },
+      { tag: 'PASO 03 · ESTRATEGIA', num: '03', title: 'Diseñamos un plan', desc: 'Definimos prioridades, tiempos y alcances realistas acordes al tamaño de tu empresa.', img: './assets/img/steffshopper-editorial.jpg' },
+      { tag: 'PASO 04 · EJECUCIÓN', num: '04', title: 'Construimos e implementamos', desc: 'Bajamos el plan a oferta comercial, procesos, web, apps o automatizaciones junto a tu equipo.', img: './assets/img/cinema-bg.jpg' },
+      { tag: 'PASO 05 · DATOS', num: '05', title: 'Medimos y mejoramos', desc: 'Evaluamos resultados con indicadores simples para ajustar y sostener el crecimiento.', img: './assets/img/method-prisms.jpg' }
     ];
 
     const steps = Array.from(document.querySelectorAll('[data-how-idx]'));
-    const tagEl = document.getElementById('how-stage-tag');
-    const numEl = document.getElementById('how-stage-num');
-    const titleEl = document.getElementById('how-stage-title');
-    const descEl = document.getElementById('how-stage-desc');
+    const imgEl = document.getElementById('how-img');
+    const tagEl = document.getElementById('how-tag');
+    const numEl = document.getElementById('how-num');
+    const titleEl = document.getElementById('how-title');
+    const descEl = document.getElementById('how-desc');
     if (!steps.length || !titleEl) return;
 
     function activate(idx) {
@@ -89,33 +164,38 @@
       if (numEl) numEl.textContent = s.num;
       titleEl.textContent = s.title;
       if (descEl) descEl.textContent = s.desc;
+      if (imgEl && imgEl.getAttribute('src') !== s.img) imgEl.setAttribute('src', s.img);
     }
 
     steps.forEach((btn) => {
       const idx = Number(btn.getAttribute('data-how-idx'));
       btn.addEventListener('click', () => activate(idx));
-      btn.addEventListener('mouseenter', () => {
-        if (window.innerWidth >= 1024) activate(idx);
-      });
+      btn.addEventListener('mouseenter', () => { if (window.innerWidth >= 1024) activate(idx); });
     });
   }
 
-  // 4. Modal Bento <dialog> + Drawer Móvil
-  function initOverlays() {
+  // 5. Modal <dialog> + Drawer Móvil + Analítica
+  function initOverlaysAndTracking() {
+    const header = document.getElementById('site-header');
     const modal = document.getElementById('contact-modal');
     const closeBtn = document.getElementById('close-contact');
 
     if (modal) {
       document.querySelectorAll('[data-open-contact]').forEach((btn) => {
-        btn.addEventListener('click', () => modal.showModal());
+        btn.addEventListener('click', () => {
+          modal.showModal();
+          if (window.__cmLenis) window.__cmLenis.stop();
+        });
       });
-      if (closeBtn) closeBtn.addEventListener('click', () => modal.close());
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.close();
-      });
+      const closeModal = () => {
+        modal.close();
+        if (window.__cmLenis) window.__cmLenis.start();
+      };
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      modal.addEventListener('cancel', () => { if (window.__cmLenis) window.__cmLenis.start(); });
     }
 
-    const header = document.getElementById('site-header');
     const toggle = document.getElementById('menu-toggle');
     const drawer = document.getElementById('mobile-drawer');
     if (toggle && drawer) {
@@ -124,29 +204,11 @@
         drawer.hidden = !open;
         if (header) header.classList.toggle('is-menu-open', open);
         document.body.style.overflow = open ? 'hidden' : '';
+        if (window.__cmLenis) open ? window.__cmLenis.stop() : window.__cmLenis.start();
       }
       toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
       drawer.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) setOpen(false); });
-    }
-  }
-
-  // 5. Reveals + Analítica GA4/GTM
-  function initRevealsAndTracking() {
-    const reveals = document.querySelectorAll('[data-reveal]');
-    if (!reducedMotion && 'IntersectionObserver' in window) {
-      document.documentElement.classList.add('js-ready');
-      const obs = new IntersectionObserver((entries, o) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible');
-            o.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
-      reveals.forEach((el) => obs.observe(el));
-    } else {
-      reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
     document.querySelectorAll('[data-wa-commercial]').forEach((el) => {
@@ -158,10 +220,10 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    initMotion();
     initHeader();
     initScrubText();
     initHowWeWork();
-    initOverlays();
-    initRevealsAndTracking();
+    initOverlaysAndTracking();
   });
 })();

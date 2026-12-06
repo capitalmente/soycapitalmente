@@ -9,27 +9,30 @@
   <link rel="icon" href="./assets/img/favicon.png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/tokens.css">
   <link rel="stylesheet" href="./assets/css/base.css">
   <link rel="stylesheet" href="./assets/css/components.css">
   <style>
     .legal-wrap { max-width: 72ch; padding-top: calc(var(--header-h) + 3.5rem); padding-bottom: 5rem; }
-    .legal-wrap h1 { font-size: clamp(1.85rem, 3vw, 2.75rem); margin-bottom: 1rem; }
-    .legal-wrap h2 { font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.5rem; }
+    .legal-wrap h1 { font-family: var(--font-condensed); font-size: clamp(2.25rem, 4vw, 3.5rem); text-transform: uppercase; line-height: 0.95; margin: 0.5rem 0 1rem; }
+    .legal-wrap h2 { font-size: 1.2rem; margin-top: 2rem; margin-bottom: 0.5rem; }
     .legal-wrap p { color: var(--ink-muted); margin-bottom: 0.875rem; }
   </style>
 </head>
-<body class="band-white">
-  <header class="site-header is-dark">
-    <div class="container site-header__inner">
-      <a href="./" class="brand-mark"><span class="brand-mark__sq" aria-hidden="true"></span><span>CAPITALMENTE</span></a>
-      <a href="./" class="btn btn--ghost-dark btn--sm">← Volver al inicio</a>
+<body class="band-stone">
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a href="./" class="brand-word">CAPITALMENTE</a>
+      <a href="./" class="z-cta z-cta--dark z-cta--sm">
+        <span class="z-cta__pill">Volver al inicio</span>
+        <span class="z-cta__orb" aria-hidden="true">←</span>
+      </a>
     </div>
   </header>
 
-  <main class="container legal-wrap">
-    <span class="kicker"><span>Legal · soycapitalmente.com</span></span>
+  <main class="wrap legal-wrap">
+    <span class="mono muted">Legal · soycapitalmente.com</span>
     <h1>Aviso de Privacidad</h1>
     <p><strong>Última actualización:</strong> diciembre de 2026.</p>
 
