@@ -12,7 +12,7 @@
    * sin espacios ni signos (ej. '5215512345678') antes de publicar en producción.
    */
   const CAPITALMENTE_CONFIG = {
-    whatsappCommercialNumber: '',
+    whatsappCommercialNumber: '525551396193',
     whatsappChannelUrl: 'https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y'
   };
 
