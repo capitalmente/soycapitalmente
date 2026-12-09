@@ -5,65 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Página no encontrada (404) — Capitalmente</title>
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#0B1220">
+  <meta name="theme-color" content="#FEFCF6">
 
   <link rel="icon" href="/assets/img/favicon.png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261208a">
-  <link rel="stylesheet" href="/assets/css/base.css?v=20261208a">
-  <link rel="stylesheet" href="/assets/css/components.css?v=20261208a">
-  <link rel="stylesheet" href="/assets/css/case-study.css?v=20261208a">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261208b">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261208b">
+  <link rel="stylesheet" href="/assets/css/components.css?v=20261208b">
+  <link rel="stylesheet" href="/assets/css/inner.css?v=20261208b">
 </head>
-<body class="band-canvas" data-page-type="error_404">
-  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
-
-  <header class="site-header site-header--static">
-    <div class="header-bar">
-      <a href="/" class="brand-lockup" aria-label="Capitalmente — Volver al inicio">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Capitalmente</span>
+<body data-page-type="error_404">
+  <header class="site-nav is-scrolled">
+    <div class="wrap nav-inner">
+      <a href="/" class="brand" aria-label="Capitalmente — Inicio">
+        <span class="brand__sq" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 11 3M5 3h6v6"/></svg>
+        </span>
+        <span>capitalmente<span class="brand__reg">®</span></span>
       </a>
-      <a href="/" class="btn btn--secondary btn--sm">Ir al inicio</a>
+      <a href="/" class="btn-dot">
+        <span class="btn-dot__label">Ir al inicio</span>
+        <span class="btn-dot__circle" aria-hidden="true"></span>
+      </a>
     </div>
   </header>
 
-  <main id="contenido" class="wrap error-page">
-    <div class="error-page__inner">
-      <span class="eyebrow">Error 404</span>
-      <h1>No encontramos la página que buscas.</h1>
-      <p class="lead">
-        Es posible que el enlace haya cambiado de dirección o ya no esté publicado. Puedes volver a nuestras secciones principales o escribirnos directamente si buscabas información específica.
-      </p>
-
-      <div class="error-page__links">
-        <a href="/" class="btn btn--primary">Volver al inicio</a>
-        <a href="/#proyectos" class="btn btn--secondary">Ver proyectos</a>
-        <a href="/#soluciones" class="btn btn--secondary">Ver soluciones</a>
-        <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
-           target="_blank" rel="noopener noreferrer"
-           class="btn btn--tertiary"
-           data-wa-commercial
-           data-section-id="error_404"
-           data-cta-id="error_404_whatsapp"
-           data-cta-position="error_404">
-          Hablemos de tu negocio por WhatsApp →
+  <main class="inner-hero" style="min-height: 75svh; display: flex; align-items: center;">
+    <div class="wrap">
+      <span class="pill-tag">Error · 404</span>
+      <h1>No encontramos esta página.</h1>
+      <p class="inner-hero__lead">Es posible que el enlace haya cambiado de dirección. Puedes regresar al inicio, explorar nuestros proyectos o escribirnos directamente.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem;">
+        <a href="/" class="btn-dot btn-dot--accent btn-dot--lg">
+          <span class="btn-dot__label">Volver al inicio</span>
+          <span class="btn-dot__circle" aria-hidden="true"></span>
         </a>
+        <a href="/#proyectos" class="btn-outline">Ver proyectos</a>
+        <a href="/#soluciones" class="btn-outline">Ver soluciones</a>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer is-dark">
+  <footer class="site-footer" style="padding-top: 2rem;">
     <div class="wrap">
-      <div class="footer__bottom" style="margin-top: 0; padding-top: 0; border-top: 0;">
+      <div class="footer-bar" style="margin-top: 0; border-top: 0;">
         <span>&copy; 2026 Capitalmente — Datos para decidir. Sistemas para crecer.</span>
         <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
       </div>
     </div>
   </footer>
-
-  <script defer src="/assets/js/main.js?v=20261208a"></script>
 </body>
 </html>

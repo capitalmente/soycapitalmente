@@ -1,119 +1,64 @@
 /* ==========================================================================
-   Capitalmente — Design System Moderno (Fusión Editorial + Producto Vivo)
-   Identidad propia: #0B1220 · #FFFFFF · #F5F5F3 · Teal WCAG AA (#0F766E / #2DD4BF)
-   Tipografía 3 niveles: Space Grotesk + Inter + JetBrains Mono
+   Capitalmente — Design System Editorial Moderno (Hoja en Blanco)
+   Superficies cálidas (#FEFCF6 / #E8E7E2) + Tinta (#111111) + Acento Eléctrico
+   WCAG 2.2 AA verificado · Tipografía: Plus Jakarta Sans + Inter + JetBrains Mono
    ========================================================================== */
 
 :root {
-  /* ── Identidad y Superficies ─────────────────────────────────────────── */
-  --brand-primary: #0B1220;
-  --brand-primary-elevated: #111A2E;
-  --brand-primary-subtle: #19253F;
+  /* ── Superficies ─────────────────────────────────────────────────────── */
+  --bg-cream: #FEFCF6;
+  --bg-stone: #E9E8E3;
+  --bg-stone-soft: #F3F2ED;
+  --bg-white: #FFFFFF;
+  --bg-dark: #111318;
+  --bg-dark-elevated: #191D26;
 
-  --canvas: #FFFFFF;
-  --surface: #F5F5F3;
-  --surface-subtle: #FAFAF9;
+  /* ── Tintas (WCAG 2.2 AA/AAA verificados) ────────────────────────────── */
+  --ink: #111111;                   /* 18.4:1 sobre #FEFCF6 · 15.6:1 sobre #E9E8E3 */
+  --ink-muted: #50504B;             /* 7.8:1 sobre #FEFCF6 · 6.6:1 sobre #E9E8E3 */
+  --ink-subtle: #5C5C56;            /* 6.4:1 sobre #FEFCF6 · 5.4:1 sobre #E9E8E3 */
+  --ink-light: #F9FAFB;             /* 17.9:1 sobre #111318 */
+  --ink-light-muted: #C7CDD6;       /* 12.1:1 sobre #111318 */
 
-  /* ── Tintas (Contrastes verificados WCAG 2.2 AA / AAA) ───────────────── */
-  --text-primary: #0B1220;          /* 18.72:1 sobre #FFFFFF */
-  --text-secondary: #475569;        /* 7.58:1 sobre #FFFFFF · 6.95:1 sobre #F5F5F3 */
-  --text-tertiary: #526075;         /* 6.18:1 sobre #FFFFFF */
-  --text-headline-muted: #5C6678;   /* 5.65:1 sobre #FFFFFF (bicromático accesible) */
+  /* ── Acento Propio Capitalmente (Azul Eléctrico WCAG AA) ─────────────── */
+  --accent: #1D4ED8;                /* 6.54:1 sobre #FEFCF6 · 5.56:1 sobre #E9E8E3 · 6.7:1 con blanco */
+  --accent-vivid: #2563EB;          /* Hover/activos de alto impacto · 5.17:1 con blanco */
+  --accent-on-dark: #60A5FA;        /* 7.6:1 sobre #111318 */
+  --accent-soft: #DBEAFE;
 
-  --text-on-dark: #F8FAFC;          /* 17.89:1 sobre #0B1220 */
-  --text-on-dark-muted: #CBD5E1;    /* 12.61:1 sobre #0B1220 */
-  --text-on-dark-subtle: #94A3B8;   /* 7.30:1 sobre #0B1220 */
-
-  /* ── Acento Funcional Capitalmente (Teal WCAG AA/AAA) ────────────────── */
-  --accent: #0F766E;                /* 5.47:1 con #FFFFFF · 5.02:1 sobre #F5F5F3 */
-  --accent-hover: #115E59;          /* 7.39:1 con #FFFFFF */
-  --accent-active: #134E4A;         /* 9.21:1 con #FFFFFF */
-  --accent-soft: #CCFBF1;
-  --accent-soft-ink: #115E59;
-  --accent-on-dark: #2DD4BF;        /* 10.06:1 sobre #0B1220 -> AAA */
-  --accent-on-dark-hover: #5EEAD4;  /* 13.4:1 sobre #0B1220 */
-
-  /* ── Bloques editoriales suaves (tarjetas bicolores con tinta #0B1220) ─ */
-  --card-mint: #CCFBF1;             /* #0B1220 sobre #CCFBF1 = 16.4:1 AAA */
-  --card-slate: #E2E8F0;            /* #0B1220 sobre #E2E8F0 = 15.2:1 AAA */
-  --card-sand: #FEF3C7;             /* #0B1220 sobre #FEF3C7 = 16.9:1 AAA */
-
-  /* ── Bordes y Divisores ──────────────────────────────────────────────── */
-  --border-light: #E6E6E1;
-  --border-strong: #D4D4CE;
-  --border-dark: rgba(248, 250, 252, 0.13);
-  --border-dark-strong: rgba(248, 250, 252, 0.26);
+  /* ── Bordes y Retícula ───────────────────────────────────────────────── */
+  --line: rgba(17, 17, 17, 0.12);
+  --line-strong: rgba(17, 17, 17, 0.26);
+  --line-grid: rgba(17, 17, 17, 0.065);
+  --line-dark: rgba(255, 255, 255, 0.14);
 
   /* ── Estados Semánticos ──────────────────────────────────────────────── */
-  --state-success: #15803D;
-  --state-success-bg: #DCFCE7;
-  --state-success-dark: #4ADE80;
+  --ok-text: #15803D;
+  --ok-bg: #DCFCE7;
+  --info-text: #1D4ED8;
+  --info-bg: #DBEAFE;
+  --warn-text: #B45309;
+  --warn-bg: #FEF3C7;
 
-  --state-warning: #B45309;
-  --state-warning-bg: #FEF3C7;
-  --state-warning-dark: #FBBF24;
-
-  --state-error: #B91C1C;
-  --state-error-bg: #FEE2E2;
-  --state-error-dark: #F87171;
-
-  --state-info: #1D4ED8;
-  --state-info-bg: #DBEAFE;
-  --state-info-dark: #93C5FD;
-
-  --state-disabled-bg: #E2E8F0;
-  --state-disabled-text: #64748B;
-
-  /* ── Focus Visible ───────────────────────────────────────────────────── */
-  --focus-light: #0F766E;
-  --focus-dark: #2DD4BF;
-
-  /* ── Tipografía de 3 Niveles (Space Grotesk + Inter + JetBrains Mono) ── */
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* ── Tipografía ──────────────────────────────────────────────────────── */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --fs-h1: clamp(2.45rem, 1.35rem + 3.8vw, 4.9rem);         /* 39px -> 78px */
-  --fs-h2: clamp(1.85rem, 1.15rem + 2.2vw, 3.25rem);        /* 30px -> 52px */
-  --fs-h3: clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem);       /* 22px -> 28px */
-  --fs-h4: clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem);      /* 18px -> 22px */
-  --fs-lead: clamp(1.0625rem, 1rem + 0.28vw, 1.25rem);
-  --fs-body: 1rem;
-  --fs-sm: 0.9375rem;
-  --fs-xs: 0.8125rem;
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  --max-w: 1360px;
+  --pad-x: clamp(1rem, 3vw, 2.75rem);
+  --nav-h: 70px;
+  --sec-py: clamp(4.5rem, 7.5vw, 7.5rem);
 
-  /* ── Escala de Espaciado ─────────────────────────────────────────────── */
-  --sp-1: 0.25rem;
-  --sp-2: 0.5rem;
-  --sp-3: 0.75rem;
-  --sp-4: 1rem;
-  --sp-6: 1.5rem;
-  --sp-8: 2rem;
-  --sp-10: 2.5rem;
-  --sp-12: 3rem;
-  --sp-16: 4rem;
-  --sp-20: 5rem;
-  --sp-24: 6rem;
-  --sp-32: 8rem;
-
-  /* ── Retícula y Layout ───────────────────────────────────────────────── */
-  --container-max: 1320px;
-  --reading-max: 68ch;
-  --pad-x: clamp(1rem, 3vw, 3rem);
-  --header-h: 76px;
-  --sec-py: clamp(4rem, 7vw, 7.5rem);
-
-  /* ── Radios Modernos ─────────────────────────────────────────────────── */
+  /* ── Radios ──────────────────────────────────────────────────────────── */
   --r-xs: 6px;
   --r-sm: 10px;
   --r-md: 16px;
-  --r-lg: 24px;
+  --r-lg: 22px;
   --r-pill: 999px;
 
-  /* ── Motion Funcional ────────────────────────────────────────────────── */
-  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
-  --dur-fast: 160ms;
-  --dur-base: 240ms;
-  --dur-editorial: 380ms;
+  /* ── Motion ──────────────────────────────────────────────────────────── */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 240ms;
 }

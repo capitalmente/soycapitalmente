@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Capitalmente — Interacciones Modernas, Constelación Sutil y Analítica GA4
-   Cero dependencias externas · Cero scroll hijacking · Cero PII en dataLayer
+   Capitalmente — Interacciones Editoriales (Hoja en Blanco)
+   Cero CDN externos · Cero scroll hijacking · Cero PII en dataLayer
    ========================================================================== */
 
 (() => {
@@ -27,256 +27,162 @@
     window.dataLayer.push(payload);
   }
 
-  /* ── 1. Barra de progreso superior (2px, pasiva, sin scroll hijacking) ─ */
-  function initScrollProgress() {
-    const bar = document.getElementById('scroll-progress');
-    if (!bar) return;
+  /* ── 1. Navbar borde sutil al hacer scroll ──────────────────────────── */
+  function initNavScroll() {
+    const nav = document.getElementById('site-nav');
+    if (!nav) return;
 
     function update() {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-      bar.style.width = `${pct.toFixed(1)}%`;
+      nav.classList.toggle('is-scrolled', window.scrollY > 12);
     }
 
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
     update();
   }
 
-  /* ── 2. Red nodal geométrica sutil en Hero (inspirada en designwithblack) */
-  function initHeroConstellation() {
-    const canvas = document.getElementById('hero-constellation');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  /* ── 2. Ciclo suave de imágenes inline en el Hero ───────────────────── */
+  function initHeroCycle() {
+    const box = document.getElementById('hero-cycle');
+    if (!box || reducedMotion) return;
+    const imgs = Array.from(box.querySelectorAll('img'));
+    if (imgs.length < 2) return;
 
-    let width = 0;
-    let height = 0;
-    let nodes = [];
-    let rafId = null;
-
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = width < 768 ? 16 : 30;
-      nodes = Array.from({ length: count }, (_, i) => ({
-        x: ((i * 197.3) % width),
-        y: ((i * 113.7) % height),
-        vx: (((i % 5) - 2) * 0.14) || 0.12,
-        vy: (((i % 3) - 1) * 0.12) || -0.1
-      }));
-    }
-
-    function drawFrame() {
-      ctx.clearRect(0, 0, width, height);
-      const maxDist = width < 768 ? 130 : 185;
-
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        if (!reducedMotion) {
-          a.x += a.vx;
-          a.y += a.vy;
-          if (a.x < 0 || a.x > width) a.vx *= -1;
-          if (a.y < 0 || a.y > height) a.vy *= -1;
-        }
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.28;
-            ctx.strokeStyle = `rgba(45, 212, 191, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-
-        ctx.fillStyle = 'rgba(248, 250, 252, 0.5)';
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, 1.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (!reducedMotion) {
-        rafId = window.requestAnimationFrame(drawFrame);
-      }
-    }
-
-    resize();
-    drawFrame();
-
-    window.addEventListener('resize', () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      resize();
-      drawFrame();
-    }, { passive: true });
+    let current = 0;
+    window.setInterval(() => {
+      imgs[current].classList.remove('is-active');
+      current = (current + 1) % imgs.length;
+      imgs[current].classList.add('is-active');
+    }, 2400);
   }
 
-  /* ── 3. Selector interactivo de situaciones (getspot.live + deckerj.com) ─ */
-  function initSituationsSplit() {
-    const buttons = Array.from(document.querySelectorAll('[data-situation]'));
-    const tagEl = document.getElementById('situation-tag');
-    const diagEl = document.getElementById('situation-diagram');
-    const capEl = document.getElementById('situation-caption');
-    if (!buttons.length || !tagEl || !diagEl || !capEl) return;
+  /* ── 3. Acordeón monumental de Soluciones (estilo shortscut) ────────── */
+  function initServiceAccordion() {
+    const rows = Array.from(document.querySelectorAll('.svc-row'));
+    if (!rows.length) return;
 
-    const states = [
-      {
-        tag: '01 · Estabilidad comercial',
-        caption: 'Detectar en qué punto del recorrido comercial se frenan las oportunidades evita gastar más en tráfico antes de corregir la fuga.',
-        html: `<div class="diag-bars" aria-hidden="true">
-          <div class="diag-bar" style="height: 92%;"></div>
-          <div class="diag-bar" style="height: 82%;"></div>
-          <div class="diag-bar diag-bar--alert" style="height: 44%;"></div>
-          <div class="diag-bar" style="height: 36%;"></div>
-          <div class="diag-bar" style="height: 28%;"></div>
-        </div>`
-      },
-      {
-        tag: '02 · Operación y delegación',
-        caption: 'Pasar de decisiones concentradas en una sola persona a procesos claros permite delegar sin perder calidad de atención.',
-        html: `<div class="diag-nodes" aria-hidden="true">
-          <span class="diag-pill diag-pill--accent">Criterios documentados</span>
-          <span class="diag-pill">Flujo comercial</span>
-          <span class="diag-pill diag-pill--teal">Equipo autónomo</span>
-          <span class="diag-pill">Seguimiento claro</span>
-        </div>`
-      },
-      {
-        tag: '03 · Control de información',
-        caption: 'Conectar clientes, pedidos y seguimiento en un sistema central elimina capturas repetidas y pérdida de contexto entre áreas.',
-        html: `<div class="diag-nodes" aria-hidden="true">
-          <span class="diag-pill">Hojas sueltas</span>
-          <span class="diag-pill">Chats</span>
-          <span style="font-family: var(--font-mono); color: var(--accent);">→</span>
-          <span class="diag-pill diag-pill--teal">Sistema centralizado</span>
-        </div>`
-      },
-      {
-        tag: '04 · Inversión y datos',
-        caption: 'Instrumentar eventos reales distingue clics curiosos de conversaciones e intenciones comerciales que sí justifican inversión.',
-        html: `<div class="diag-bars" aria-hidden="true">
-          <div class="diag-bar" style="height: 32%;"></div>
-          <div class="diag-bar diag-bar--alert" style="height: 88%;"></div>
-          <div class="diag-bar" style="height: 52%;"></div>
-          <div class="diag-bar diag-bar--alert" style="height: 76%;"></div>
-        </div>`
-      },
-      {
-        tag: '05 · Digitalización práctica',
-        caption: 'Implementar por fases verificables asegura adopción real del equipo sin frenar la operación diaria ni sobredimensionar software.',
-        html: `<div class="diag-nodes" aria-hidden="true">
-          <span class="diag-pill diag-pill--accent">Fase 1 · Ordenar</span>
-          <span class="diag-pill diag-pill--teal">Fase 2 · Sistematizar</span>
-          <span class="diag-pill">Fase 3 · Automatizar</span>
-        </div>`
-      },
-      {
-        tag: '06 · Validación de oferta',
-        caption: 'Contrastar hipótesis con clientes reales y prototipos ligeros reduce el riesgo antes de comprometer desarrollo o inventario.',
-        html: `<div class="diag-nodes" aria-hidden="true">
-          <span class="diag-pill">Suposición inicial</span>
-          <span style="font-family: var(--font-mono); color: var(--accent);">vs</span>
-          <span class="diag-pill diag-pill--teal">Hipótesis validada</span>
-        </div>`
-      }
-    ];
-
-    function activate(idx) {
-      const state = states[idx];
-      if (!state) return;
-      buttons.forEach((btn, i) => {
-        btn.setAttribute('aria-selected', String(i === idx));
+    rows.forEach((row) => {
+      const btn = row.querySelector('[data-svc-toggle]');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        rows.forEach((r) => {
+          const isTarget = r === row;
+          r.classList.toggle('is-active', isTarget);
+          const t = r.querySelector('[data-svc-toggle]');
+          if (t) t.setAttribute('aria-expanded', String(isTarget));
+        });
       });
-      tagEl.textContent = state.tag;
-      diagEl.innerHTML = state.html;
-      capEl.textContent = state.caption;
-    }
-
-    buttons.forEach((btn) => {
-      const idx = Number(btn.getAttribute('data-situation'));
-      btn.addEventListener('click', () => activate(idx));
     });
   }
 
-  /* ── 4. Reloj local CDMX en vivo (toque deckerj.com / designwithblack) ── */
+  /* ── 4. Selector interactivo de Tracks de Metodología ───────────────── */
+  function initMethodologyTracks() {
+    const clips = Array.from(document.querySelectorAll('[data-clip]'));
+    const readout = document.getElementById('clip-readout');
+    if (!clips.length || !readout) return;
+
+    const descriptions = [
+      '<strong>01 · Investigar:</strong> Comprendemos el contexto, las personas, los procesos y las necesidades reales. Entregables posibles: investigación inicial, mapa de contexto e identificación de necesidades.',
+      '<strong>02 · Diagnosticar:</strong> Diferenciamos síntomas de causas raíz, identificamos riesgos y priorizamos oportunidades viables. Entregables posibles: diagnóstico, hipótesis y priorización.',
+      '<strong>03 · Diseñar:</strong> Definimos la solución, su alcance, experiencia y criterios de evaluación. Entregables posibles: estrategia, blueprint, arquitectura, prototipo y roadmap.',
+      '<strong>04 · Construir:</strong> Desarrollamos e implementamos las soluciones acordadas con foco en adopción. Entregables posibles: sistemas, interfaces, herramientas, procesos y documentación.',
+      '<strong>05 · Optimizar:</strong> Medimos comportamiento real, aprendemos y refinamos con evidencia. Entregables posibles: indicadores, hallazgos, experimentos y plan de mejora.',
+      '<strong>Iteración continua:</strong> Los hallazgos de la etapa 05 retroalimentan nuevas decisiones en las etapas 01 y 02 — el proceso nunca es una cascada irreversible.'
+    ];
+
+    clips.forEach((clip) => {
+      clip.addEventListener('click', () => {
+        const idx = Number(clip.getAttribute('data-clip'));
+        clips.forEach((c, i) => c.setAttribute('aria-pressed', String(i === idx)));
+        if (descriptions[idx]) readout.innerHTML = descriptions[idx];
+      });
+    });
+  }
+
+  /* ── 5. Reloj analógico + digital en vivo (Ciudad de México) ────────── */
   function initClock() {
-    const el = document.getElementById('cdmx-clock');
-    if (!el) return;
+    const hHand = document.getElementById('clock-hour');
+    const mHand = document.getElementById('clock-min');
+    const sHand = document.getElementById('clock-sec');
+    const textEl = document.getElementById('cdmx-time');
+    if (!textEl) return;
 
     function tick() {
       try {
         const now = new Date();
-        const formatted = new Intl.DateTimeFormat('es-MX', {
+        const parts = new Intl.DateTimeFormat('en-US', {
           timeZone: 'America/Mexico_City',
           hour: '2-digit',
           minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+
+        const h = Number(parts.find((p) => p.type === 'hour')?.value || 0);
+        const m = Number(parts.find((p) => p.type === 'minute')?.value || 0);
+        const s = Number(parts.find((p) => p.type === 'second')?.value || 0);
+
+        if (hHand) hHand.setAttribute('transform', `rotate(${((h % 12) + m / 60) * 30} 32 32)`);
+        if (mHand) mHand.setAttribute('transform', `rotate(${(m + s / 60) * 6} 32 32)`);
+        if (sHand) sHand.setAttribute('transform', `rotate(${s * 6} 32 32)`);
+
+        const label = new Intl.DateTimeFormat('es-MX', {
+          timeZone: 'America/Mexico_City',
+          hour: '2-digit',
+          minute: '2-digit',
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
           hour12: false
         }).format(now);
-        el.textContent = formatted;
+        textEl.textContent = `${label} (GMT-6)`;
       } catch (_) {
-        el.textContent = '09:00–18:00';
+        textEl.textContent = 'GMT-6';
       }
     }
 
     tick();
-    window.setInterval(tick, 30000);
+    window.setInterval(tick, reducedMotion ? 30000 : 1000);
   }
 
-  /* ── 5. Menú Móvil Accesible (Focus + Escape + Scroll Lock) ─────────── */
-  function initMobileMenu() {
+  /* ── 6. Menú Móvil Accesible ────────────────────────────────────────── */
+  function initMobileDrawer() {
     const toggle = document.getElementById('menu-toggle');
-    const menu = document.getElementById('mobile-menu');
-    if (!toggle || !menu) return;
+    const drawer = document.getElementById('mobile-drawer');
+    if (!toggle || !drawer) return;
 
-    function setOpen(isOpen, restoreFocus = false) {
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
-      menu.hidden = !isOpen;
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+    function setOpen(open, restoreFocus = false) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Cerrar' : 'Menú';
+      drawer.hidden = !open;
+      document.body.style.overflow = open ? 'hidden' : '';
 
-      if (isOpen) {
-        const firstLink = menu.querySelector('a, button');
-        if (firstLink) firstLink.focus();
+      if (open) {
+        const first = drawer.querySelector('a, button');
+        if (first) first.focus();
       } else if (restoreFocus) {
         toggle.focus();
       }
     }
 
     toggle.addEventListener('click', () => {
-      const nextState = toggle.getAttribute('aria-expanded') !== 'true';
-      setOpen(nextState, !nextState);
+      const next = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(next, !next);
     });
 
-    menu.querySelectorAll('[data-menu-close]').forEach((el) => {
+    drawer.querySelectorAll('[data-menu-close]').forEach((el) => {
       el.addEventListener('click', () => setOpen(false, false));
     });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !menu.hidden) {
-        setOpen(false, true);
-      }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.hidden) setOpen(false, true);
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth >= 1024 && !menu.hidden) {
-        setOpen(false, false);
-      }
+      if (window.innerWidth >= 960 && !drawer.hidden) setOpen(false, false);
     }, { passive: true });
   }
 
-  /* ── 6. Plan de Eventos Canónicos sin Duplicación ni PII ────────────── */
+  /* ── 7. Plan de Analítica Canónico GA4/GTM (Cero PII, sin duplicados) ─ */
   function initAnalytics() {
     if (pageType === 'case_study') {
       const projectId = body.getAttribute('data-project-id');
@@ -288,24 +194,24 @@
       }
     }
 
-    const solutionBlocks = document.querySelectorAll('[data-solution-id]:not(a)');
-    if (solutionBlocks.length && 'IntersectionObserver' in window) {
-      const seenSolutions = new Set();
+    const solutions = document.querySelectorAll('[data-solution-id]:not(a)');
+    if (solutions.length && 'IntersectionObserver' in window) {
+      const seen = new Set();
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const solutionId = entry.target.getAttribute('data-solution-id');
-          if (!solutionId || seenSolutions.has(solutionId)) return;
-          seenSolutions.add(solutionId);
+          const id = entry.target.getAttribute('data-solution-id');
+          if (!id || seen.has(id)) return;
+          seen.add(id);
           pushEvent('view_solution', {
             section_id: 'soluciones',
-            solution_id: solutionId
+            solution_id: id
           });
           observer.unobserve(entry.target);
         });
       }, { threshold: 0.45 });
 
-      solutionBlocks.forEach((block) => observer.observe(block));
+      solutions.forEach((el) => observer.observe(el));
     }
 
     document.querySelectorAll('[data-wa-commercial]').forEach((el) => {
@@ -336,11 +242,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initScrollProgress();
-    initHeroConstellation();
-    initSituationsSplit();
+    initNavScroll();
+    initHeroCycle();
+    initServiceAccordion();
+    initMethodologyTracks();
     initClock();
-    initMobileMenu();
+    initMobileDrawer();
     initAnalytics();
   });
 })();
