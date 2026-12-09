@@ -8,9 +8,7 @@
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #f5f2eb;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -40,29 +38,42 @@
 }
 
 .brand-mark {
-  width: 22px;
-  height: 22px;
-  border-radius: var(--r-xs);
-  background: var(--brand-primary);
-  position: relative;
-  flex-shrink: 0;
-  display: inline-block;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  background: url("../img/soycapitalmente-mark.svg") center / contain no-repeat;
 }
-
-.brand-mark::after {
+.brand-lockup {
+  gap: .3rem;
+  font-size: clamp(1.02rem, 1.65vw, 1.5rem);
+  letter-spacing: -.065em;
+  text-transform: lowercase;
+}
+.brand-lockup > span:last-child::after {
   content: "";
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: var(--accent-on-dark);
+  display: inline-block;
+  width: .17em;
+  height: .17em;
+  margin-left: .08em;
+  background: #ff573d;
 }
-
-.is-dark .brand-mark {
-  background: var(--brand-primary-subtle);
-  border: 1px solid var(--border-dark-strong);
+.site-header {color:#161414;border-bottom-color:#cbc4ba}
+.site-header .brand-lockup,.main-nav a {color:#161414}
+.site-header .header-cta,.mobile-menu .btn--primary-on-dark {
+  background:#ff573d;color:#161414;border-color:#ff573d;border-radius:3px;
+}
+.site-header .header-cta:hover,.mobile-menu .btn--primary-on-dark:hover {
+  background:#161414;color:#f5f2eb;border-color:#ff573d;
+}
+.mobile-menu.is-dark {background:#161414;color:#f5f2eb}
+.mobile-menu .mobile-menu__link{color:#f5f2eb;font-size:clamp(1.55rem,5vw,2.4rem);letter-spacing:-.045em;border-color:#57504a}
+.mobile-menu .mobile-menu__link span:last-child{color:#ff7659}
+.mobile-menu .mobile-menu__link:hover,.mobile-menu .btn--tertiary{color:#ff997e}
+.site-header .menu-toggle{color:#161414;border-color:#ada59b;border-radius:3px}
+@media(max-width:380px){
+  .site-header .header-bar{gap:.35rem}
+  .site-header .brand-mark{width:1.65rem;height:1.65rem}
+  .site-header .header-cta{padding-inline:.55rem}
 }
 
 .main-nav {
