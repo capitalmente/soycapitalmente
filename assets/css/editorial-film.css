@@ -31,12 +31,15 @@
 .film-chapter-label{color:#92371f}
 .film-home .film-chapter h3{font-size:clamp(2.5rem,4.8vw,5.5rem);max-width:15ch;line-height:1;text-wrap:balance;margin:.52em 0 .35em}
 .film-chapter-copy p{max-width:39ch;font-size:clamp(1rem,1.4vw,1.3rem);line-height:1.5}
-.discipline-object{background:#211e1c;overflow:hidden}
+.discipline-object{background:radial-gradient(ellipse at 45% 40%,#302b28,#161414 75%);overflow:hidden}
 .discipline-object svg{display:block;width:100%;height:auto}
 @supports (animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
   .discipline-object{view-timeline-name:--object}
   .discipline-object svg{animation:object-enter linear both;animation-timeline:--object;animation-range:entry 5% cover 48%}
+  .discipline-object .intervention{animation:fit-point linear both;animation-timeline:--object;animation-range:entry 8% cover 52%}
+  .film-chapter-2{--enter-x:-32px;--enter-y:-16px}.film-chapter-3{--enter-x:-52px;--enter-y:-25px}.film-chapter-4{--enter-y:-52px}.film-chapter-5{--enter-y:-28px}
+  @keyframes fit-point{from{transform:translate(var(--enter-x,0px),var(--enter-y,-36px))}to{transform:none}}
   @keyframes object-enter{from{transform:scale(1.14) translateY(3%)}to{transform:none}}
  }
 }
