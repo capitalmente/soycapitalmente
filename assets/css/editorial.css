@@ -69,3 +69,19 @@
 .ed-library details{scroll-margin-top:100px}
 .editorial-page .main-nav{gap:clamp(16px,3vw,48px)}
 @media(max-width:720px){.ed-split,.ed-manifesto .wrap,.ed-project-grid{grid-template-columns:minmax(0,1fr)}.editorial-home h1{max-width:none;font-size:clamp(2.65rem,9.8vw,5rem)}.ed-library details details{margin-inline-start:8px}}
+
+/* Third iteration: distinctive editorial typography and restrained visual detail. */
+.ed-hero h1{max-width:15ch;font-size:clamp(3rem,8.3vw,8rem);font-weight:600;letter-spacing:-.065em}
+.ed-hero h1 em{font-style:normal;color:#0f766e}
+.ed-hero-bottom{margin-top:clamp(24px,4vw,48px);margin-bottom:clamp(24px,4vw,48px)}
+.ed-hero-image{position:relative;aspect-ratio:2.8}
+.ed-hero-image figcaption{position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:#0b1220;color:#fff;font-size:clamp(.8rem,1.4vw,1rem);letter-spacing:.01em}
+.ed-steff{position:relative;isolation:isolate}
+.ed-steff svg{width:70%;height:auto;align-self:center;color:#f3c6e5;max-height:55%}
+.ed-project-art img{transition:transform .35s ease}
+@media(hover:hover){.ed-project-art:hover img{transform:scale(1.025)}}
+.ed-project-grid h3 a:hover{text-decoration:underline;text-underline-offset:.2em}
+.ed-contact .ed-link{background:#f8f7f3;color:#0b1220;padding:12px 24px;border:1px solid #f8f7f3}
+.ed-contact .ed-link:hover{background:#ccfbf1;color:#0b1220}
+.ed-library{padding-block:clamp(40px,5vw,72px)!important}
+@media(max-width:720px){.ed-hero h1{font-size:clamp(2.7rem,10vw,5rem);max-width:16ch}.ed-hero-image{aspect-ratio:1.35}.ed-hero-image figcaption{padding:10px 12px}.ed-steff svg{max-height:48%}}
