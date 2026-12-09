@@ -23,5 +23,5 @@ if ('IntersectionObserver' in window) {
       }
     }
   }, {threshold:.15});
-  document.querySelectorAll('.questions article, .case-line').forEach(el => observer.observe(el));
+  document.querySelectorAll('.receipt-scene, .field-notes li').forEach(el => observer.observe(el));
 }
