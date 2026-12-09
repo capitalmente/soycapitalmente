@@ -44,6 +44,16 @@ const fs = require('node:fs');
         await page.locator('#metodologia summary').click();
         if (await page.locator('#metodologia').getAttribute('open') === null) errors.push('Methodology accordion did not open');
       }
+      if(await page.locator('.motion-chapter-nav').count()){
+        const jump=page.locator('.motion-chapter-nav a').nth(2);
+        await jump.click();
+        await page.waitForFunction(()=>location.hash==='#capacidad-3');
+        await page.waitForFunction(()=>document.querySelector('.motion-chapter-nav a[href="#capacidad-3"]').getAttribute('aria-current')==='location');
+        if(await page.locator('.motion-enter').count()) errors.push('Motion must not animate with reduced-motion enabled');
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.locator('#capacidad-4').scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>document.querySelector('#capacidad-4 .xp-art').classList.contains('motion-enter'));
+      }
       reports.push({width,checks,errors,violations});
       failed ||= checks.scrollWidth > width || checks.h1 !== 1 || checks.brokenImages.length > 0 || checks.missingAnchors.length > 0 || errors.length > 0 || violations.some(v=>['critical','serious'].includes(v.impact));
       console.log(JSON.stringify(reports[reports.length-1]));
