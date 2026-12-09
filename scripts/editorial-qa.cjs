@@ -35,8 +35,15 @@ const fs = require('node:fs');
         await page.keyboard.press('Escape');
         if (await menu.getAttribute('aria-expanded') !== 'false') errors.push('Mobile menu did not close');
       }
-      await page.locator('.ed-capability-list summary').first().click();
-      if (!(await page.locator('.ed-capability-list details').first().getAttribute('open') !== null)) errors.push('Capability accordion did not open');
+      const capability = page.locator('.ed-capability-list summary').first();
+      if (await capability.count()) {
+        await capability.click();
+        if (await page.locator('.ed-capability-list details').first().getAttribute('open') === null) errors.push('Capability accordion did not open');
+      } else {
+        if (await page.locator('.xp-service').count() !== 5) errors.push('Expected five capability chapters');
+        await page.locator('#metodologia summary').click();
+        if (await page.locator('#metodologia').getAttribute('open') === null) errors.push('Methodology accordion did not open');
+      }
       reports.push({width,checks,errors,violations});
       failed ||= checks.scrollWidth > width || checks.h1 !== 1 || checks.brokenImages.length > 0 || checks.missingAnchors.length > 0 || errors.length > 0 || violations.some(v=>['critical','serious'].includes(v.impact));
       console.log(JSON.stringify(reports[reports.length-1]));
