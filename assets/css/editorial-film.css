@@ -124,35 +124,23 @@
 .film-hero .film-signature{border-color:#57514c}
 .breakpoint-art{position:absolute;inset:8% 0 8% auto;width:50%;display:grid;place-items:center;perspective:1100px;pointer-events:none}
 .breakpoint-stack{
- --rail:clamp(5px,.85vw,13px);--depth:clamp(5px,1.1vw,16px);--pitch:clamp(8px,1.45vw,21px);
+ --rail:clamp(2px,.31vw,4.6px);--depth:clamp(2px,.34vw,5px);--pitch:clamp(10px,1.85vw,28px);
  width:min(27vw,40vh,25rem);aspect-ratio:1;position:relative;transform-style:preserve-3d;
  transform:rotateX(22deg) rotateY(-32deg) rotateZ(-9deg)
 }
 .breakpoint-stack i{
  position:absolute;inset:0;transform-style:preserve-3d;transform-origin:7% 93%;
- transform:translateZ(calc((var(--layer) - 4) * var(--pitch))) rotateZ(calc(var(--layer) * 2.6deg))
+ transform:translateZ(calc((var(--layer) - 4) * var(--pitch))) rotateZ(calc(var(--layer) * .85deg))
 }
-.breakpoint-stack i::before,.breakpoint-stack i::after{
- content:"";position:absolute;inset:0;border:var(--rail) solid #a7361e
+.breakpoint-stack i::before,.breakpoint-stack i::after,.breakpoint-stack .rim{
+ content:"";position:absolute;inset:0;border:var(--rail) solid;border-radius:6%;
+ border-color:#bd4329 #a23520 #93321e #d44c2d
 }
+.breakpoint-stack .rim{transform:translateZ(calc(var(--depth) * var(--slice) / 5))}
 .breakpoint-stack i::after{
- border-color:#ff8058 #f35430 #eb4926 #ff6c44;
- box-shadow:inset 0 1px #ffad84,0 -1px #ffa276;transform:translateZ(var(--depth))
+ border-color:#ff875e #f45e39 #e9522f #ff754b;
+ transform:translateZ(var(--depth))
 }
-/* Each perimeter edge has an outer wall and a parallel inner return. */
-.rim,.rim::after{position:absolute;display:block}
-.rim::after{content:"";inset:0;transform:translateZ(var(--rail))}
-.rim{transform-style:preserve-3d}
-.rim-top,.rim-bottom{left:0;width:100%;height:var(--depth);transform-origin:top;transform:rotateX(90deg)}
-.rim-top{top:0;background:linear-gradient(#c54226,#ff8057)}
-.rim-bottom{top:100%;background:linear-gradient(#692216,#97311c)}
-.rim-top::after{transform:translateZ(calc(-1 * var(--rail)));background:#942e1a}
-.rim-bottom::after{background:linear-gradient(#c84524,#f76a3d)}
-.rim-left,.rim-right{top:0;height:100%;width:var(--depth);transform-origin:left;transform:rotateY(-90deg)}
-.rim-left{left:0;background:linear-gradient(90deg,#a93620,#de5030)}
-.rim-right{left:100%;background:linear-gradient(90deg,#752417,#b83c20)}
-.rim-right::after{background:linear-gradient(90deg,#bc4328,#ef6540)}
-.rim-left::after{transform:translateZ(calc(-1 * var(--rail)));background:#852819}
 .breakpoint-stack b{position:absolute;bottom:13%;right:16%;width:15%;aspect-ratio:1;background:linear-gradient(135deg,#ff835a,#ff573d 70%);transform:translateZ(calc(3 * var(--pitch)));transform-style:preserve-3d}
 .breakpoint-stack b::before,.breakpoint-stack b::after{content:"";position:absolute}
 .breakpoint-stack b::before{top:0;left:100%;width:72%;height:100%;background:#a83720;transform-origin:left;transform:rotateY(90deg)}
