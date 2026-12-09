@@ -10,7 +10,7 @@
 .xp-hero-art{grid-column:2;grid-row:1/3;position:relative;min-width:0;aspect-ratio:1.1;background:radial-gradient(ellipse at center,#23352f 0%,#0b1220 70%);display:grid;align-items:center;overflow:hidden}
 .xp-hero-art svg{width:100%;height:auto}
 .xp-hero-art span{position:absolute;bottom:5%;left:5%;font-size:.7rem;letter-spacing:.12em;color:var(--lime)}
-.xp-orbit{transform-origin:320px 210px;animation:xp-spin 26s linear infinite}
+.xp-orbit{transform-origin:320px 210px;animation:xp-spin 4s ease-out 1}
 @keyframes xp-spin{to{transform:rotate(360deg)}}
 .expressive-home p.xp-signature{grid-column:1/-1;border-top:1px solid #53625a;padding-top:16px;max-width:none;color:#e1e8df;font-size:.92rem}
 .expressive-home .xp-manifesto{background:var(--lime);color:var(--ink);border:0}
