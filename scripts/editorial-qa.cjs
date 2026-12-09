@@ -8,7 +8,8 @@ const fs = require('node:fs');
   let failed = false;
   try {
     for (const width of [320, 390, 768, 1440]) {
-      const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+      const context = await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+      const page = await context.newPage();
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await page.route('**/*', route => {
@@ -38,7 +39,8 @@ const fs = require('node:fs');
       if (!(await page.locator('.ed-capability-list details').first().getAttribute('open') !== null)) errors.push('Capability accordion did not open');
       reports.push({width,checks,errors,violations});
       failed ||= checks.scrollWidth > width || checks.h1 !== 1 || checks.brokenImages.length > 0 || checks.missingAnchors.length > 0 || errors.length > 0 || violations.some(v=>['critical','serious'].includes(v.impact));
-      await page.close();
+      console.log(JSON.stringify(reports[reports.length-1]));
+      await context.close();
     }
   } finally {
     fs.writeFileSync('qa-output/report.json',JSON.stringify(reports,null,2));
