@@ -39,6 +39,9 @@ const fs = require('node:fs');
       if (await capability.count()) {
         await capability.click();
         if (await page.locator('.ed-capability-list details').first().getAttribute('open') === null) errors.push('Capability accordion did not open');
+      } else if (await page.locator('main.studio').count()) {
+        if (await page.locator('#proyectos article a').count() !== 2) errors.push('Missing case links');
+        if (await page.locator('#soluciones ol li').count() !== 4) errors.push('Missing method steps');
       } else {
         if (await page.locator('.xp-service').count() !== 5) errors.push('Expected five capability chapters');
         await page.locator('#metodologia summary').click();

@@ -1,10 +1,10 @@
 {
   "meta": {
-    "brand": "Capitalmente",
+    "brand": "SoyCapitalmente",
     "domain": "https://soycapitalmente.com/",
     "slogan": "Datos para decidir. Sistemas para crecer.",
-    "positioning": "Capitalmente diseña e implementa soluciones empresariales integrando estrategia, investigación, diseño, tecnología y datos.",
-    "centralIdea": "Capitalmente no empieza vendiendo herramientas. Empieza entendiendo qué necesita resolver tu negocio y construye la solución adecuada.",
+    "positioning": "SoyCapitalmente diseña e implementa soluciones empresariales integrando estrategia, investigación, diseño, tecnología y datos.",
+    "centralIdea": "SoyCapitalmente no empieza vendiendo herramientas. Empieza entendiendo qué necesita resolver tu negocio y construye la solución adecuada.",
     "gtmId": "GTM-K8K9L62M",
     "facebookDomainVerification": "3tw7wj05ieqg1iot8c7wy5cft0pyy4",
     "lastUpdated": "2026-12-08"
@@ -13,8 +13,8 @@
     "whatsappCommercial": {
       "status": "confirmado",
       "phoneDisplay": "+52 55 5139 6193",
-      "defaultMessage": "Hola, me interesa conocer cómo Capitalmente podría ayudarme a resolver una necesidad de mi negocio.",
-      "url": "https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
+      "defaultMessage": "Hola, me interesa conocer cómo SoyCapitalmente podría ayudarme a resolver una necesidad de mi negocio.",
+      "url": "https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20SoyCapitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
     },
     "whatsappInformativeChannel": {
       "status": "confirmado",
