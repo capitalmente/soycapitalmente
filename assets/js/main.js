@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Capitalmente — Interacciones Editoriales (Hoja en Blanco)
+   Capitalmente — Motor Interactivo HUD + Lente SPOT + Partículas + GA4
    Cero CDN externos · Cero scroll hijacking · Cero PII en dataLayer
    ========================================================================== */
 
@@ -27,121 +27,143 @@
     window.dataLayer.push(payload);
   }
 
-  /* ── 1. Navbar borde sutil al hacer scroll ──────────────────────────── */
-  function initNavScroll() {
-    const nav = document.getElementById('site-nav');
-    if (!nav) return;
+  /* ── 1. Lente óptico interactivo en Hero (inspirado en SPOT) ────────── */
+  function initHeroLens() {
+    const lens = document.getElementById('hero-lens');
+    const pupil = document.getElementById('hero-pupil');
+    if (!lens || !pupil || reducedMotion) return;
+
+    window.addEventListener('pointermove', (e) => {
+      const rect = lens.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+      const maxOffset = rect.width * 0.16;
+      const dx = Math.cos(angle) * maxOffset;
+      const dy = Math.sin(angle) * maxOffset;
+      pupil.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    }, { passive: true });
+  }
+
+  /* ── 2. Selector de pilares del Hero con corchetes [ ] (diegogomes.nl) ─ */
+  function initPillarTabs() {
+    const tabs = Array.from(document.querySelectorAll('[data-pillar]'));
+    const copyEl = document.getElementById('hero-pillar-copy');
+    if (!tabs.length || !copyEl) return;
+
+    const copies = [
+      'Investigamos cómo deciden tus clientes, definimos tu propuesta de valor y priorizamos oportunidades comerciales antes de invertir presupuesto.',
+      'Identificamos qué limita el crecimiento de tu empresa y diseñamos los sistemas, estrategias y soluciones digitales que necesita para avanzar.',
+      'Instrumentamos analítica real, centralizamos información operativa y aplicamos automatización o IA solo cuando la evidencia lo justifica.'
+    ];
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-pillar'));
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === idx)));
+        if (copies[idx]) copyEl.textContent = copies[idx];
+      });
+    });
+  }
+
+  /* ── 3. Barra de progreso HUD inferior + capítulo activo ────────────── */
+  function initHudProgress() {
+    const bar = document.getElementById('hud-progress');
+    const label = document.getElementById('hud-chapter');
+    const chapters = Array.from(document.querySelectorAll('[data-chapter]'));
+    if (!bar) return;
 
     function update() {
-      nav.classList.toggle('is-scrolled', window.scrollY > 12);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+
+      if (label && chapters.length) {
+        const mid = window.innerHeight * 0.35;
+        let current = chapters[0].getAttribute('data-chapter');
+        for (const ch of chapters) {
+          if (ch.getBoundingClientRect().top <= mid) {
+            current = ch.getAttribute('data-chapter');
+          }
+        }
+        if (current) label.textContent = current;
+      }
     }
 
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
     update();
   }
 
-  /* ── 2. Ciclo suave de imágenes inline en el Hero ───────────────────── */
-  function initHeroCycle() {
-    const box = document.getElementById('hero-cycle');
-    if (!box || reducedMotion) return;
-    const imgs = Array.from(box.querySelectorAll('img'));
-    if (imgs.length < 2) return;
+  /* ── 4. Wordmark de partículas estilo diegogomes.nl en el Footer ────── */
+  function initParticleWordmark() {
+    const canvas = document.getElementById('particle-wordmark');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    let current = 0;
-    window.setInterval(() => {
-      imgs[current].classList.remove('is-active');
-      current = (current + 1) % imgs.length;
-      imgs[current].classList.add('is-active');
-    }, 2400);
+    function render() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      octx.fillStyle = '#FFFFFF';
+      octx.font = '700 94px "Space Grotesk", Arial, sans-serif';
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      octx.fillText('CAPITALMENTE', w / 2 - 14, h / 2 + 4);
+
+      const data = octx.getImageData(0, 0, w, h).data;
+      const step = 4;
+      for (let y = 0; y < h; y += step) {
+        for (let x = 0; x < w; x += step) {
+          const idx = (y * w + x) * 4;
+          if (data[idx + 3] > 110) {
+            const jitterX = (((x * 17 + y * 31) % 5) - 2) * 0.45;
+            const jitterY = (((x * 13 + y * 29) % 5) - 2) * 0.45;
+            const alpha = 0.45 + (((x + y) % 10) / 18);
+            ctx.fillStyle = `rgba(237, 236, 241, ${alpha.toFixed(2)})`;
+            ctx.fillRect(x + jitterX, y + jitterY, 2, 2);
+          }
+        }
+      }
+
+      // Punto cuadrado acento al final del wordmark (diegogomes.nl)
+      ctx.fillStyle = '#2DD4BF';
+      ctx.fillRect(w - 110, h - 38, 16, 16);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(render);
+    } else {
+      render();
+    }
   }
 
-  /* ── 3. Acordeón monumental de Soluciones (estilo shortscut) ────────── */
-  function initServiceAccordion() {
-    const rows = Array.from(document.querySelectorAll('.svc-row'));
-    if (!rows.length) return;
-
-    rows.forEach((row) => {
-      const btn = row.querySelector('[data-svc-toggle]');
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        rows.forEach((r) => {
-          const isTarget = r === row;
-          r.classList.toggle('is-active', isTarget);
-          const t = r.querySelector('[data-svc-toggle]');
-          if (t) t.setAttribute('aria-expanded', String(isTarget));
-        });
-      });
-    });
-  }
-
-  /* ── 4. Selector interactivo de Tracks de Metodología ───────────────── */
-  function initMethodologyTracks() {
-    const clips = Array.from(document.querySelectorAll('[data-clip]'));
-    const readout = document.getElementById('clip-readout');
-    if (!clips.length || !readout) return;
-
-    const descriptions = [
-      '<strong>01 · Investigar:</strong> Comprendemos el contexto, las personas, los procesos y las necesidades reales. Entregables posibles: investigación inicial, mapa de contexto e identificación de necesidades.',
-      '<strong>02 · Diagnosticar:</strong> Diferenciamos síntomas de causas raíz, identificamos riesgos y priorizamos oportunidades viables. Entregables posibles: diagnóstico, hipótesis y priorización.',
-      '<strong>03 · Diseñar:</strong> Definimos la solución, su alcance, experiencia y criterios de evaluación. Entregables posibles: estrategia, blueprint, arquitectura, prototipo y roadmap.',
-      '<strong>04 · Construir:</strong> Desarrollamos e implementamos las soluciones acordadas con foco en adopción. Entregables posibles: sistemas, interfaces, herramientas, procesos y documentación.',
-      '<strong>05 · Optimizar:</strong> Medimos comportamiento real, aprendemos y refinamos con evidencia. Entregables posibles: indicadores, hallazgos, experimentos y plan de mejora.',
-      '<strong>Iteración continua:</strong> Los hallazgos de la etapa 05 retroalimentan nuevas decisiones en las etapas 01 y 02 — el proceso nunca es una cascada irreversible.'
-    ];
-
-    clips.forEach((clip) => {
-      clip.addEventListener('click', () => {
-        const idx = Number(clip.getAttribute('data-clip'));
-        clips.forEach((c, i) => c.setAttribute('aria-pressed', String(i === idx)));
-        if (descriptions[idx]) readout.innerHTML = descriptions[idx];
-      });
-    });
-  }
-
-  /* ── 5. Reloj analógico + digital en vivo (Ciudad de México) ────────── */
+  /* ── 5. Reloj en vivo CDMX ──────────────────────────────────────────── */
   function initClock() {
-    const hHand = document.getElementById('clock-hour');
-    const mHand = document.getElementById('clock-min');
-    const sHand = document.getElementById('clock-sec');
-    const textEl = document.getElementById('cdmx-time');
-    if (!textEl) return;
+    const el = document.getElementById('cdmx-clock');
+    if (!el) return;
 
     function tick() {
       try {
-        const now = new Date();
-        const parts = new Intl.DateTimeFormat('en-US', {
+        el.textContent = new Intl.DateTimeFormat('es-MX', {
           timeZone: 'America/Mexico_City',
           hour: '2-digit',
           minute: '2-digit',
-          second: '2-digit',
           hour12: false
-        }).formatToParts(now);
-
-        const h = Number(parts.find((p) => p.type === 'hour')?.value || 0);
-        const m = Number(parts.find((p) => p.type === 'minute')?.value || 0);
-        const s = Number(parts.find((p) => p.type === 'second')?.value || 0);
-
-        if (hHand) hHand.setAttribute('transform', `rotate(${((h % 12) + m / 60) * 30} 32 32)`);
-        if (mHand) mHand.setAttribute('transform', `rotate(${(m + s / 60) * 6} 32 32)`);
-        if (sHand) sHand.setAttribute('transform', `rotate(${s * 6} 32 32)`);
-
-        const label = new Intl.DateTimeFormat('es-MX', {
-          timeZone: 'America/Mexico_City',
-          hour: '2-digit',
-          minute: '2-digit',
-          weekday: 'short',
-          day: 'numeric',
-          month: 'short',
-          hour12: false
-        }).format(now);
-        textEl.textContent = `${label} (GMT-6)`;
+        }).format(new Date());
       } catch (_) {
-        textEl.textContent = 'GMT-6';
+        el.textContent = 'GMT-6';
       }
     }
 
     tick();
-    window.setInterval(tick, reducedMotion ? 30000 : 1000);
+    window.setInterval(tick, 30000);
   }
 
   /* ── 6. Menú Móvil Accesible ────────────────────────────────────────── */
@@ -152,7 +174,7 @@
 
     function setOpen(open, restoreFocus = false) {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? 'Cerrar' : 'Menú';
+      toggle.textContent = open ? 'Cerrar ×' : 'Menú =';
       drawer.hidden = !open;
       document.body.style.overflow = open ? 'hidden' : '';
 
@@ -182,7 +204,7 @@
     }, { passive: true });
   }
 
-  /* ── 7. Plan de Analítica Canónico GA4/GTM (Cero PII, sin duplicados) ─ */
+  /* ── 7. Plan de Eventos Canónicos GA4/GTM (Cero PII, sin duplicados) ── */
   function initAnalytics() {
     if (pageType === 'case_study') {
       const projectId = body.getAttribute('data-project-id');
@@ -242,10 +264,10 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initNavScroll();
-    initHeroCycle();
-    initServiceAccordion();
-    initMethodologyTracks();
+    initHeroLens();
+    initPillarTabs();
+    initHudProgress();
+    initParticleWordmark();
     initClock();
     initMobileDrawer();
     initAnalytics();

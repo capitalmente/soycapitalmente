@@ -1,823 +1,877 @@
 /* ==========================================================================
-   Capitalmente — Secciones Principales (Arquitectura Inspirada en Shortscut)
+   Capitalmente — Secciones (diegogomes.nl + SPOT Hero + Replit Split + Retrato B&N)
    ========================================================================== */
 
-/* ── 01. HERO EDITORIAL CON MEDIA INLINE + MARQUEE INFERIOR ────────────── */
+/* ── 01. HERO MONUMENTAL (diegogomes.nl HUD + SPOT Wordmark + Tarjetas 3D) */
 .hero {
+  position: relative;
   min-height: 100svh;
-  padding-top: calc(var(--nav-h) + clamp(2rem, 5vh, 4.25rem));
+  padding-top: calc(var(--nav-h) + clamp(2rem, 5vh, 3.5rem));
+  padding-bottom: clamp(4.5rem, 7vh, 6rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 2.5rem;
-  background: var(--bg-cream);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
 }
 
-.hero__center {
-  flex: 1;
+/* Piso con retícula en perspectiva 3D (firma visual diegogomes.nl) */
+.perspective-floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -10%;
+  height: 55%;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: center bottom;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.75) 55%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.75) 55%, #000 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__top-strip {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.pillar-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.pillar-tab {
+  position: relative;
+  padding: 0.35rem 0.65rem;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+  transition: color var(--dur);
+}
+
+.pillar-tab:hover {
+  color: var(--fg);
+}
+
+.pillar-tab[aria-selected="true"] {
+  color: var(--fg);
+}
+
+/* Corchetes de enfoque [ ] de diegogomes.nl */
+.pillar-tab[aria-selected="true"]::before,
+.pillar-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+.pillar-tab[aria-selected="true"]::before {
+  left: 0;
+  border-left: 1px solid var(--accent);
+}
+
+.pillar-tab[aria-selected="true"]::after {
+  right: 0;
+  border-right: 1px solid var(--accent);
+}
+
+/* Centro monumental estilo SPOT + corchetes diegogomes.nl + tarjetas flotantes */
+.hero__stage {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  gap: clamp(1.5rem, 3vh, 2.5rem);
+  gap: 1.5rem;
+  padding-block: clamp(1rem, 3vh, 2.5rem);
 }
 
-.hero__display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.15rem, 6.4vw, 5.85rem);
-  line-height: 1.03;
-  letter-spacing: -0.048em;
-  color: var(--ink);
-  max-width: 100%;
+.hero__float-cards {
+  display: none;
 }
 
-.hero__line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.24em 0.26em;
-  line-height: 1.1;
+@media (min-width: 1120px) {
+  .hero__float-cards {
+    display: block;
+    position: absolute;
+    inset: -1.5rem 0 auto 0;
+    height: 150px;
+    pointer-events: none;
+  }
+
+  .float-chip {
+    position: absolute;
+    padding: 0.65rem 0.85rem;
+    background: rgba(17, 23, 40, 0.92);
+    border: 1px solid var(--line-strong);
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .float-chip strong {
+    display: block;
+    color: var(--fg);
+    font-size: 0.78rem;
+    margin-top: 0.15rem;
+  }
+
+  .float-chip::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .float-chip--1 { left: 4%; top: 18px; transform: rotate(-6deg); }
+  .float-chip--2 { left: 17%; top: -10px; transform: rotate(3deg); }
+  .float-chip--3 { right: 17%; top: -8px; transform: rotate(-3deg); }
+  .float-chip--4 { right: 4%; top: 22px; transform: rotate(6deg); }
 }
 
-.hero__pills {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  vertical-align: middle;
-  max-width: 260px;
-}
-
-/* Miniatura visual 16:9 incrustada inline dentro del titular (estilo shortscut) */
-.hero__inline-media {
+.hero__wordmark-wrap {
   position: relative;
-  display: inline-block;
-  width: clamp(4.4rem, 12vw, 11.2rem);
-  aspect-ratio: 16 / 10;
-  margin-block: 0.08em;
-  border-radius: clamp(8px, 1vw, 14px);
-  overflow: hidden;
-  background: #013C4A;
-  border: 1px solid var(--line-strong);
-  vertical-align: middle;
-  flex-shrink: 0;
-  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.12);
+  padding: 0.65rem clamp(0.75rem, 2.5vw, 2rem);
 }
 
-.hero__inline-media img {
+.hero__wordmark-wrap::before,
+.hero__wordmark-wrap::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 420ms ease;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  border-top: 1.5px solid var(--line-strong);
+  border-bottom: 1.5px solid var(--line-strong);
 }
 
-.hero__inline-media img.is-contain {
-  object-fit: contain;
-  background: #013C4A;
-  padding: 4px;
+.hero__wordmark-wrap::before {
+  left: 0;
+  border-left: 1.5px solid var(--line-strong);
 }
 
-.hero__inline-media img.is-active {
-  opacity: 1;
+.hero__wordmark-wrap::after {
+  right: 0;
+  border-right: 1.5px solid var(--line-strong);
+}
+
+.hero__wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12em;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 7.4vw, 6.8rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: var(--fg);
+  text-transform: uppercase;
+}
+
+/* Ojo / lente interactivo inspirado en SPOT junto al wordmark */
+.hero__lens {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.52em;
+  height: 0.52em;
+  border-radius: 50%;
+  background: var(--fg);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.hero__lens-pupil {
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: var(--void);
+  border: 2px solid var(--accent);
+  transition: transform 140ms ease-out;
+}
+
+.hero__headline {
+  font-size: clamp(1.5rem, 3.2vw, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+}
+
+.hero__headline-muted {
+  color: var(--fg-subtle);
 }
 
 .hero__sub {
-  max-width: 48ch;
-  font-size: clamp(0.95rem, 0.9rem + 0.22vw, 1.0625rem);
-  line-height: 1.5;
-  color: var(--ink);
-  font-weight: 500;
+  max-width: 54ch;
+  font-size: clamp(0.98rem, 1.1vw, 1.12rem);
+  color: var(--fg-muted);
 }
 
-.hero__sub-line2 {
-  display: block;
-  margin-top: 0.2rem;
-  color: var(--ink-muted);
-}
-
-.hero__sub strong {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.hero__cta-row {
+.hero__cta-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
 }
 
-/* Marquee inferior con etiqueta izquierda y degradado lateral */
-.hero-marquee {
+.hero__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  padding-block: 1.15rem;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  overflow: hidden;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  color: var(--fg-subtle);
 }
 
-.hero-marquee__label {
-  display: none;
-  align-items: center;
-  gap: 0.75rem;
-  padding-right: 1.25rem;
-  border-right: 1px solid var(--line);
-  flex-shrink: 0;
+.hero__foot strong {
+  color: var(--fg);
 }
 
-@media (min-width: 768px) {
-  .hero-marquee__label {
-    display: flex;
-  }
-}
-
-.dot-matrix {
-  display: grid;
-  grid-template-columns: repeat(4, 4px);
-  gap: 3px;
-}
-
-.dot-matrix span {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.dot-matrix span:nth-child(3n) {
-  opacity: 0.35;
-}
-
-.hero-marquee__label-text {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.25;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink);
-  max-width: 14ch;
-}
-
-.hero-marquee__viewport {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-}
-
-.hero-marquee__track {
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
-  width: max-content;
-  animation: cm-marquee 30s linear infinite;
-}
-
-.hero-marquee__track:hover {
-  animation-play-state: paused;
-}
-
-.hero-marquee__item {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.025em;
-  color: var(--ink-muted);
-  white-space: nowrap;
-}
-
-@keyframes cm-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* ── 02. PROYECTOS DESTACADOS (Superficie piedra + Sticky Split 2 cols) ── */
-.projects-sec {
+/* ── 02. PROYECTOS: INVERSIÓN DE POLARIDAD + SPLIT REPLIT/SHORTSCUT ────── */
+.work-sec {
   padding-block: var(--sec-py);
-  background: var(--bg-stone);
+  background: var(--stone);
+  color: var(--ink);
 }
 
-.sec-head-center {
+.work-head {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
   gap: 1rem;
-  margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line-light);
 }
 
-.sec-head-center h2 {
-  font-size: clamp(2.35rem, 5.8vw, 5.2rem);
-  line-height: 1;
+.work-head__title {
+  font-size: clamp(2.8rem, 7.5vw, 6.2rem);
+  line-height: 0.94;
   letter-spacing: -0.048em;
 }
 
-.sec-head-center sup {
-  font-family: var(--font-mono);
-  font-size: 0.34em;
-  font-weight: 500;
-  vertical-align: top;
-  margin-left: 0.15em;
+.work-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line-light);
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink-muted);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-.sec-head-center p {
-  max-width: 48ch;
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
-  color: var(--ink-muted);
+.work-index a:hover {
+  color: var(--accent-on-light);
 }
 
-.featured-list {
+.work-rows {
   display: flex;
   flex-direction: column;
   gap: clamp(3.5rem, 6vw, 5.5rem);
 }
 
-.featured-row {
+/* Split exacto estilo imagen subida #2 (Replit) + FIG. 01 diegogomes */
+.work-row {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
   align-items: start;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--line);
 }
 
 @media (min-width: 960px) {
-  .featured-row {
+  .work-row {
     grid-template-columns: 5fr 7fr;
     gap: 3.5rem;
   }
 }
 
-.featured-row__info {
+.work-row__left {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  align-items: flex-start;
+  gap: 1.15rem;
 }
 
 @media (min-width: 960px) {
-  .featured-row__info {
+  .work-row__left {
     position: sticky;
     top: calc(var(--nav-h) + 2rem);
   }
 }
 
-.featured-row__kicker {
-  font-family: var(--font-mono);
+.work-row__num {
+  font-family: var(--f-mono);
   font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   color: var(--ink-muted);
 }
 
-.featured-row__title {
-  font-size: clamp(2rem, 3.8vw, 3.4rem);
-  line-height: 1;
+.work-row__name {
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  line-height: 0.98;
   letter-spacing: -0.045em;
 }
 
-.featured-row__desc {
-  font-size: 1rem;
-  color: var(--ink-muted);
-  max-width: 44ch;
-}
-
-.featured-metrics {
+.work-row__meta {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line-light);
 }
 
-.featured-metric__val {
-  font-family: var(--font-display);
+.work-stat__val {
+  font-family: var(--f-display);
   font-weight: 700;
-  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
   letter-spacing: -0.03em;
-  color: var(--accent);
-  line-height: 1.15;
+  color: var(--accent-on-light);
+  line-height: 1.1;
 }
 
-.featured-metric__lbl {
+.work-stat__lbl {
   font-size: 0.82rem;
   color: var(--ink-muted);
   margin-top: 0.25rem;
 }
 
-/* Tarjeta visual de proyecto con píldora flotante "Explorar proyecto" */
-.featured-card {
-  position: relative;
+/* Escenario visual blanco enmarcado (Imagen #2 + FIG. diegogomes) */
+.work-fig {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.work-fig__label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.work-stage {
   display: block;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  background: var(--bg-white);
-  border: 1px solid var(--line);
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  background: var(--canvas);
+  border: 1px solid var(--line-light);
+  border-radius: 14px;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur);
 }
 
-.featured-card:hover {
+.work-stage:hover {
   transform: translateY(-4px);
-  box-shadow: 0 24px 50px rgba(17, 17, 17, 0.1);
+  border-color: var(--accent-on-light);
+  box-shadow: 0 24px 54px rgba(10, 12, 18, 0.1);
 }
 
-.featured-card__virumi {
+.work-stage--virumi {
   background: #013C4A;
   padding: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.featured-card__virumi img {
+.work-stage--virumi img {
   width: 100%;
   aspect-ratio: 1024 / 500;
   object-fit: contain;
 }
 
-.featured-card__steff {
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  background:
-    radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px),
-    var(--bg-white);
-  background-size: 16px 16px;
+/* Marco central interactivo tipo tarjeta Replit para SteffShopper */
+.steff-visual-card {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
-.steff-stage {
-  padding: 1rem 1.15rem;
-  border-radius: var(--r-sm);
-  background: var(--bg-cream);
-  border: 1px solid var(--line);
+.steff-visual-card__frame {
+  border: 2px solid var(--accent-on-light);
+  border-radius: 14px;
+  padding: 1.25rem;
+  background: #F9F9F7;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.75rem;
 }
 
-.steff-stage__head {
+.steff-visual-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--canvas);
+  border: 1px solid var(--line-light);
+  border-radius: 8px;
 }
 
-.steff-stage__head strong {
-  font-family: var(--font-display);
-  font-size: 0.96rem;
+.steff-visual-row strong {
+  font-family: var(--f-display);
+  font-size: 0.95rem;
 }
 
-.steff-stage p {
-  font-size: 0.86rem;
-  color: var(--ink-muted);
-}
-
-.featured-card__bar {
-  padding: 0.95rem 1.35rem;
-  background: var(--bg-white);
-  border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.featured-card__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: var(--r-pill);
-  background: var(--bg-stone);
-  color: var(--ink);
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: background-color var(--dur), color var(--dur);
-}
-
-.featured-card:hover .featured-card__pill {
-  background: var(--accent);
-  color: var(--bg-white);
-}
-
-/* ── 03. BANNER INTERMEDIO OSCURO CON HALFTONE (Estilo Replit × ChatPRD) ─ */
-.banner-sec {
-  padding-bottom: var(--sec-py);
-  background: var(--bg-stone);
-}
-
-.halftone-banner {
+/* ── 03. MANIFIESTO CINÉTICO + SITUACIONES (diegogomes.nl #manifesto) ──── */
+.manifesto-sec {
   position: relative;
-  border-radius: var(--r-lg);
-  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 4vw, 3rem);
-  background:
-    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-    radial-gradient(65% 80% at 50% 0%, rgba(37, 99, 235, 0.45), transparent 72%),
-    var(--bg-dark);
-  background-size: 14px 14px, 100% 100%, 100% 100%;
-  color: var(--ink-light);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  overflow: hidden;
-}
-
-.halftone-banner h2 {
-  font-size: clamp(1.75rem, 3.6vw, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  max-width: 24ch;
-}
-
-.halftone-banner p {
-  max-width: 50ch;
-  color: var(--ink-light-muted);
-}
-
-.halftone-banner__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-/* ── 04. SOLUCIONES + REGLA SUPERIOR + ACORDEÓN GIGANTE + TRACKS NLE ───── */
-.services-sec {
-  position: relative;
-  padding-top: 0;
-  padding-bottom: var(--sec-py);
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0,
-      transparent calc(20% - 1px),
-      var(--line-grid) calc(20% - 1px),
-      var(--line-grid) 20%
-    ),
-    var(--bg-cream);
-}
-
-/* Regla modular superior (estilo 1S-6S de shortscut) */
-.ruler {
-  border-bottom: 1px solid var(--line);
-  padding-block: 0.85rem;
-  margin-bottom: clamp(3rem, 5vw, 4.5rem);
-}
-
-.ruler__grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.5rem;
-}
-
-.ruler__tick {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.ruler__tick span:last-child {
-  color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Acordeón monumental tipo Shortscut (01 Estrategia [media] e investigación) */
-.service-accordion {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(1.75rem, 3vw, 2.75rem);
-  max-width: 1100px;
-  margin-inline: auto;
-}
-
-.svc-row {
-  width: 100%;
-  text-align: center;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
-}
-
-.svc-trigger {
-  width: 100%;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.2em 0.28em;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.85rem, 5.2vw, 4.4rem);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  color: var(--ink);
-  transition: color var(--dur) var(--ease);
-}
-
-.svc-trigger:hover {
-  color: var(--accent);
-}
-
-.svc-row.is-active .svc-trigger {
-  color: var(--accent);
-}
-
-.svc-num {
-  font-family: var(--font-mono);
-  font-size: 0.28em;
-  font-weight: 500;
-  vertical-align: super;
-  align-self: flex-start;
-  margin-top: 0.35em;
-  color: currentColor;
-}
-
-.svc-inline-thumb {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 0;
-  height: clamp(2.6rem, 5.6vw, 4.6rem);
-  border-radius: 10px;
-  overflow: hidden;
-  opacity: 0;
-  background: var(--bg-dark);
-  transition: width 360ms var(--ease), opacity 280ms ease;
-}
-
-.svc-row.is-active .svc-inline-thumb {
-  width: clamp(4.2rem, 9.5vw, 8.2rem);
-  opacity: 1;
-}
-
-.svc-inline-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.svc-panel {
-  max-width: 68ch;
-  margin: 1.25rem auto 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.svc-row:not(.is-active) .svc-panel {
-  display: none;
-}
-
-.svc-panel p {
-  font-size: 1.02rem;
-  color: var(--ink-muted);
-}
-
-.svc-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem;
-}
-
-.svc-chip {
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--r-pill);
-  background: var(--bg-stone);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink);
-}
-
-.svc-client-note {
-  font-size: 0.875rem;
-  color: var(--ink-subtle);
-}
-
-/* Tracks interactivos estilo línea de tiempo de metodología (NLE inspirado en shortscut) */
-.timeline-showcase {
-  margin-top: clamp(3.5rem, 6vw, 5rem);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.timeline-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.timeline-tracks {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.timeline-track {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.65rem;
-}
-
-@media (min-width: 820px) {
-  .timeline-track--1 {
-    grid-template-columns: 1.1fr 1fr 1.2fr;
-  }
-  .timeline-track--2 {
-    grid-template-columns: 0.9fr 1.25fr 1fr;
-    padding-left: 3rem;
-  }
-}
-
-.clip-block {
-  position: relative;
-  text-align: left;
-  padding: 0.95rem 1.15rem;
-  border-radius: var(--r-sm);
-  background: var(--bg-stone);
-  border: 1.5px solid transparent;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  transition: border-color var(--dur), background-color var(--dur), transform var(--dur) var(--ease);
-}
-
-.clip-block:hover {
-  border-color: var(--accent);
-  background: var(--bg-white);
-}
-
-.clip-block[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--bg-white);
-  box-shadow: 0 10px 26px rgba(29, 78, 216, 0.12);
-}
-
-.clip-block__name {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.clip-block__phase {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.timeline-readout {
-  padding: 1rem 1.25rem;
-  border-radius: var(--r-sm);
-  background: var(--bg-white);
-  border: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-}
-
-.timeline-readout strong {
-  color: var(--ink);
-}
-
-/* ── 05. SITUACIONES, CONFIANZA HUMANA, CONOCIMIENTO Y FAQ (#E9E8E3) ───── */
-.context-sec {
   padding-block: var(--sec-py);
-  background: var(--bg-stone);
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
-.problems-grid {
+.manifesto__center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* Palabras gigantes en contorno hueco detrás del manifiesto (diegogomes.nl) */
+.manifesto__ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.manifesto__ghost span {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(237, 236, 241, 0.08);
+}
+
+.manifesto__headline {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(2rem, 5.2vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  max-width: 19ch;
+}
+
+.situations-grid {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
-  margin-bottom: clamp(3.5rem, 6vw, 5rem);
 }
 
 @media (min-width: 768px) {
-  .problems-grid {
+  .situations-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1100px) {
-  .problems-grid {
+@media (min-width: 1120px) {
+  .situations-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-.problem-tile {
+.hud-card {
   padding: 1.5rem;
-  border-radius: var(--r-md);
-  background: var(--bg-cream);
+  background: rgba(17, 23, 40, 0.72);
   border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.6rem;
+  transition: border-color var(--dur), background-color var(--dur);
 }
 
-.problem-tile__num {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+.hud-card:hover {
+  border-color: var(--accent);
+  background: rgba(20, 28, 48, 0.92);
+}
+
+.hud-card__num {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   color: var(--accent);
-  font-weight: 500;
 }
 
-.problem-tile h3 {
+.hud-card h3 {
   font-size: 1.15rem;
-  letter-spacing: -0.025em;
   line-height: 1.25;
 }
 
-.problem-tile p {
+.hud-card p {
   font-size: 0.9rem;
-  color: var(--ink-muted);
+  color: var(--fg-muted);
 }
 
-/* Bloque editorial Fundador */
-.founder-card {
+/* ── 04. SOLUCIONES & METODOLOGÍA (diegogomes.nl WHAT I DO.) ───────────── */
+.services-sec {
+  padding-block: var(--sec-py);
+  border-bottom: 1px solid var(--line);
+}
+
+.services-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 66ch;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.services-head h2 {
+  font-size: clamp(2.5rem, 6.5vw, 5.4rem);
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.svc-list {
+  border-top: 1px solid var(--line);
+}
+
+.svc-item {
+  padding-block: clamp(1.75rem, 3.2vw, 2.75rem);
+  border-bottom: 1px solid var(--line);
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
-  padding: clamp(1.5rem, 3.5vw, 2.75rem);
-  border-radius: var(--r-lg);
-  background: var(--bg-white);
-  border: 1px solid var(--line);
-  align-items: center;
-  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+  gap: 1rem;
+  align-items: start;
+  transition: background-color var(--dur);
 }
 
-@media (min-width: 900px) {
-  .founder-card {
-    grid-template-columns: 4fr 8fr;
-    gap: 3rem;
+@media (min-width: 960px) {
+  .svc-item {
+    grid-template-columns: 4rem 1fr auto;
+    gap: 2rem;
   }
 }
 
-.founder-card__photo {
-  border-radius: var(--r-md);
-  overflow: hidden;
+.svc-item:hover {
+  background: rgba(237, 236, 241, 0.025);
+}
+
+.svc-item__num {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  color: var(--fg-subtle);
+  padding-top: 0.45rem;
+}
+
+.svc-item__title {
+  font-size: clamp(1.55rem, 3vw, 2.55rem);
+  line-height: 1.06;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.svc-item__desc {
+  margin-top: 0.65rem;
+  max-width: 60ch;
+  color: var(--fg-muted);
+}
+
+.svc-item__tags {
+  margin-top: 0.95rem;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.svc-item__client {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--fg-subtle);
+}
+
+.svc-item__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  font-size: 1.25rem;
+  color: var(--fg);
+  transition: border-color var(--dur), color var(--dur), transform var(--dur);
+}
+
+.svc-item__arrow:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+/* Strip de Metodología 01-05 debajo de soluciones */
+.method-strip {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.method-strip__grid {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .method-strip__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .method-strip__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.method-box {
+  padding: 1.35rem;
   border: 1px solid var(--line);
-  max-width: 360px;
-}
-
-.founder-card__photo img {
-  width: 100%;
-  aspect-ratio: 4 / 4.3;
-  object-fit: cover;
-  object-position: center 18%;
-}
-
-.founder-card__body {
+  background: rgba(17, 23, 40, 0.55);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  justify-content: space-between;
   gap: 1rem;
 }
 
-.founder-card__body h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.8rem);
-  line-height: 1.06;
+.method-box--loop {
+  border-color: var(--accent);
+  background: rgba(45, 212, 191, 0.08);
 }
 
-/* Artículos verificados + Canal WhatsApp */
+.method-box__num {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.method-box h3 {
+  font-size: 1.15rem;
+  margin-top: 0.35rem;
+}
+
+.method-box p {
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+  margin-top: 0.35rem;
+}
+
+.method-box__out {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  color: var(--fg-subtle);
+}
+
+/* ── 05. QUIÉN ESTÁ DETRÁS — RETRATO B&N EDITORIAL (Imagen subida #1 + diegogomes) */
+.editorial-about {
+  position: relative;
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  background: #050507;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.editorial-about__watermark {
+  position: absolute;
+  top: 0.15em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(5rem, 19vw, 17rem);
+  line-height: 0.85;
+  color: rgba(237, 236, 241, 0.055);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.editorial-about__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .editorial-about__grid {
+    grid-template-columns: 4fr 4fr 4fr;
+    gap: 2.5rem;
+  }
+}
+
+.editorial-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .editorial-col--right {
+    align-self: end;
+    padding-bottom: 1rem;
+  }
+}
+
+.editorial-serif-name {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.editorial-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.editorial-role em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--accent-rose);
+}
+
+.editorial-copy {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+
+/* Resaltado blanco invertido de diegogomes.nl (#about) */
+.hl-box {
+  background: var(--fg);
+  color: var(--ink);
+  padding: 0.05em 0.3em;
+  font-weight: 600;
+}
+
+/* Retrato B&N con marco técnico Figma de diegogomes.nl */
+.portrait-frame {
+  position: relative;
+  max-width: 340px;
+  margin-inline: auto;
+  border: 1px solid rgba(237, 236, 241, 0.25);
+  background: #08080A;
+}
+
+.portrait-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: grayscale(100%) contrast(1.12) brightness(0.95);
+}
+
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(5, 5, 7, 0.88) 100%);
+  pointer-events: none;
+}
+
+.portrait-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--fg);
+  border: 1px solid var(--accent);
+  z-index: 3;
+}
+
+.portrait-handle--tl { top: -4px; left: -4px; }
+.portrait-handle--tr { top: -4px; right: -4px; }
+.portrait-handle--bl { bottom: -4px; left: -4px; }
+.portrait-handle--br { bottom: -4px; right: -4px; }
+
+.portrait-dims {
+  margin: 0.85rem auto 0;
+  width: fit-content;
+  padding: 0.2rem 0.6rem;
+  background: var(--fg);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* ── 06. CONOCIMIENTO Y FAQ ────────────────────────────────────────────── */
+.knowledge-sec {
+  padding-block: var(--sec-py);
+  border-bottom: 1px solid var(--line);
+}
+
 .articles-grid {
+  margin-top: 2rem;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
-  margin-top: 1.5rem;
 }
 
 @media (min-width: 860px) {
@@ -826,41 +880,38 @@
   }
 }
 
-.article-card {
+.article-box {
   padding: 1.5rem;
-  border-radius: var(--r-md);
-  background: var(--bg-white);
   border: 1px solid var(--line);
+  background: rgba(17, 23, 40, 0.65);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.article-card__meta {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+.article-box__date {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
   color: var(--accent);
 }
 
-.article-card h3 {
+.article-box h3 {
   font-size: 1.12rem;
-  line-height: 1.28;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
   margin-top: 0.45rem;
 }
 
-.article-card p {
-  font-size: 0.9rem;
-  color: var(--ink-muted);
+.article-box p {
+  font-size: 0.88rem;
+  color: var(--fg-muted);
 }
 
-.channel-strip {
+.channel-banner {
   margin-top: 1.25rem;
-  padding: 1.35rem 1.5rem;
-  border-radius: var(--r-md);
-  background: var(--bg-cream);
-  border: 1px solid var(--line);
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line-strong);
+  background: rgba(237, 236, 241, 0.03);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -868,8 +919,7 @@
   gap: 1rem;
 }
 
-/* FAQ Hairline limpio */
-.faq-wrap {
+.faq-grid {
   margin-top: clamp(3.5rem, 6vw, 5rem);
   padding-top: clamp(3rem, 5vw, 4rem);
   border-top: 1px solid var(--line);
@@ -879,18 +929,18 @@
 }
 
 @media (min-width: 960px) {
-  .faq-wrap {
+  .faq-grid {
     grid-template-columns: 4fr 8fr;
     gap: 3.5rem;
   }
 }
 
 .faq-list {
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line);
 }
 
 .faq-item {
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 
 .faq-item summary {
@@ -901,10 +951,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--f-display);
+  font-weight: 600;
   font-size: 1.02rem;
-  letter-spacing: -0.02em;
+  color: var(--fg);
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -916,8 +966,8 @@
 }
 
 .faq-item__plus {
-  font-family: var(--font-mono);
-  font-size: 1.2rem;
+  font-family: var(--f-mono);
+  font-size: 1.15rem;
   transition: transform var(--dur);
 }
 
@@ -927,7 +977,179 @@
 
 .faq-item p {
   padding-bottom: 1.15rem;
-  font-size: 0.93rem;
-  color: var(--ink-muted);
+  font-size: 0.92rem;
+  color: var(--fg-muted);
   max-width: 64ch;
+}
+
+/* ── 07. CONTACTO Y FIRMA PARTÍCULAS (diegogomes.nl #signature) ────────── */
+.signature-sec {
+  padding-top: 0;
+  padding-bottom: 4.5rem;
+  background: var(--void);
+  overflow: hidden;
+}
+
+.sig-marquee {
+  border-bottom: 1px solid var(--line);
+  padding-block: 1.25rem;
+  overflow: hidden;
+}
+
+.sig-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  width: max-content;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.8vw, 3.2rem);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: rgba(237, 236, 241, 0.22);
+  animation: sig-scroll 26s linear infinite;
+}
+
+.sig-marquee__dot {
+  color: var(--accent);
+}
+
+@keyframes sig-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.sig-body {
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.sig-avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.sig-avail__sq {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+
+.sig-avail__pill {
+  padding: 0.2rem 0.55rem;
+  background: var(--fg);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sig-cta-link {
+  display: inline-block;
+  margin-top: 1.15rem;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5.8vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  transition: color var(--dur);
+}
+
+.sig-cta-link:hover {
+  color: var(--accent);
+}
+
+.sig-links {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 768px) {
+  .sig-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+}
+
+.sig-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+  transition: color var(--dur), border-color var(--dur);
+}
+
+.sig-link-row strong {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.sig-link-row:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.sig-link-row:hover strong {
+  color: var(--accent);
+}
+
+/* Wordmark de partículas estilo diegogomes.nl con guía de altura */
+.particle-brand {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-block: 1.5rem;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.particle-brand__canvas {
+  width: 100%;
+  max-width: 1080px;
+  height: clamp(72px, 11vw, 130px);
+}
+
+.particle-brand__sub {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+  text-align: center;
+}
+
+.sig-footer {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.sig-footer a {
+  color: var(--fg-muted);
+}
+
+.sig-footer a:hover {
+  color: var(--accent);
 }

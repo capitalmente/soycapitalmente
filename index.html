@@ -4,33 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Capitalmente — Datos para decidir. Sistemas para crecer.</title>
-  <meta name="description" content="Capitalmente diseña e implementa soluciones empresariales integrando estrategia, investigación, diseño, tecnología y datos para empresas que buscan crecer con orden.">
+  <meta name="description" content="Capitalmente diseña e implementa soluciones empresariales integrando estrategia, investigación, diseño, tecnología y datos para empresas en crecimiento.">
   <link rel="canonical" href="https://soycapitalmente.com/">
-  <meta name="theme-color" content="#FEFCF6">
+  <meta name="theme-color" content="#05060A">
   <meta name="facebook-domain-verification" content="3tw7wj05ieqg1iot8c7wy5cft0pyy4">
 
   <meta property="og:site_name" content="Capitalmente">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Capitalmente — Datos para decidir. Sistemas para crecer.">
-  <meta property="og:description" content="Tu negocio ya funciona. Hagamos que crezca mejor. Estrategia, investigación, diseño, tecnología y datos.">
+  <meta property="og:description" content="Tu negocio ya funciona. Hagamos que funcione mejor. Estrategia, investigación, diseño, tecnología y datos.">
   <meta property="og:url" content="https://soycapitalmente.com/">
   <meta property="og:image" content="https://soycapitalmente.com/assets/img/virumi-feature.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Capitalmente — Datos para decidir. Sistemas para crecer.">
-  <meta name="twitter:description" content="Identificamos qué limita el crecimiento de tu empresa y construimos los sistemas, estrategias y soluciones digitales que necesita.">
+  <meta name="twitter:description" content="Identificamos qué limita el crecimiento de tu empresa y diseñamos los sistemas, estrategias y soluciones digitales que necesita.">
   <meta name="twitter:image" content="https://soycapitalmente.com/assets/img/virumi-feature.png">
 
   <link rel="icon" href="./assets/img/favicon.png" sizes="32x32">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./assets/css/tokens.css?v=20261208b">
-  <link rel="stylesheet" href="./assets/css/base.css?v=20261208b">
-  <link rel="stylesheet" href="./assets/css/components.css?v=20261208b">
-  <link rel="stylesheet" href="./assets/css/sections.css?v=20261208b">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=20261208c">
+  <link rel="stylesheet" href="./assets/css/base.css?v=20261208c">
+  <link rel="stylesheet" href="./assets/css/components.css?v=20261208c">
+  <link rel="stylesheet" href="./assets/css/sections.css?v=20261208c">
 
   <script type="application/ld+json">
   {
@@ -67,778 +67,686 @@
 
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- 00. NAVBAR FIJA EDITORIAL -->
-  <header class="site-nav" id="site-nav">
-    <div class="wrap nav-inner">
-      <a href="#top" class="brand" aria-label="Capitalmente — Inicio">
-        <span class="brand__sq" aria-hidden="true">
-          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 11 11 3M5 3h6v6"/>
-          </svg>
-        </span>
-        <span>capitalmente<span class="brand__reg">®</span></span>
+  <!-- Marco perimetral HUD con crucetas (escritorio) -->
+  <div class="hud-frame" aria-hidden="true">
+    <span class="hud-cross hud-cross--tl"></span>
+    <span class="hud-cross hud-cross--tr"></span>
+    <span class="hud-cross hud-cross--bl"></span>
+    <span class="hud-cross hud-cross--br"></span>
+  </div>
+
+  <!-- 00. NAVBAR SUPERIOR HUD -->
+  <header class="hud-nav">
+    <div class="wrap hud-nav__inner">
+      <a href="#top" class="hud-brand" aria-label="Capitalmente — Inicio">
+        <span>CM</span><span class="hud-brand__dot" aria-hidden="true"></span>
       </a>
 
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#proyectos" class="nav-link">Proyectos</a>
-        <a href="#soluciones" class="nav-link">Soluciones</a>
-        <a href="#metodologia" class="nav-link">Metodología</a>
-        <a href="#nosotros" class="nav-link">Nosotros</a>
+      <nav class="hud-links" aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#manifiesto">Enfoque</a>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#nosotros">Dirección</a>
+        <a href="#conocimiento">Criterio</a>
+        <a href="#contacto">Contacto</a>
       </nav>
 
-      <div class="nav-actions">
+      <div class="hud-nav__actions">
         <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
            target="_blank" rel="noopener noreferrer"
-           class="btn-dot btn-dot--nav"
+           class="btn btn--accent btn--sm nav-cta"
            data-wa-commercial
            data-section-id="header"
            data-cta-id="header_whatsapp_commercial"
            data-cta-position="header">
-          <span class="btn-dot__label">Hablemos</span>
-          <span class="btn-dot__circle" aria-hidden="true"></span>
+          Hablemos →
         </a>
-
-        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">
-          Menú
+        <button type="button" class="hud-menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+          Menú =
         </button>
       </div>
     </div>
   </header>
 
-  <!-- DRAWER MÓVIL -->
-  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú móvil" hidden>
+  <!-- DRAWER MÓVIL HUD -->
+  <div class="hud-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú móvil" hidden>
     <nav aria-label="Navegación móvil">
-      <ul class="mobile-drawer__list">
-        <li><a href="#proyectos" class="mobile-drawer__link" data-menu-close><span>Proyectos</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="#soluciones" class="mobile-drawer__link" data-menu-close><span>Soluciones</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="#metodologia" class="mobile-drawer__link" data-menu-close><span>Metodología</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="#nosotros" class="mobile-drawer__link" data-menu-close><span>Nosotros</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="#faq" class="mobile-drawer__link" data-menu-close><span>Preguntas frecuentes</span><span aria-hidden="true">↗</span></a></li>
+      <ul class="hud-drawer__list">
+        <li><a href="#proyectos" class="hud-drawer__link" data-menu-close><span>Proyectos</span><span>02</span></a></li>
+        <li><a href="#manifiesto" class="hud-drawer__link" data-menu-close><span>Enfoque</span><span>03</span></a></li>
+        <li><a href="#soluciones" class="hud-drawer__link" data-menu-close><span>Soluciones</span><span>04</span></a></li>
+        <li><a href="#nosotros" class="hud-drawer__link" data-menu-close><span>Dirección</span><span>05</span></a></li>
+        <li><a href="#conocimiento" class="hud-drawer__link" data-menu-close><span>Criterio &amp; FAQ</span><span>06</span></a></li>
       </ul>
     </nav>
 
-    <div class="mobile-drawer__foot">
+    <div class="hud-drawer__foot">
       <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
          target="_blank" rel="noopener noreferrer"
-         class="btn-dot btn-dot--accent btn-dot--lg"
+         class="btn btn--accent"
          data-wa-commercial
          data-section-id="mobile_menu"
          data-cta-id="mobile_whatsapp_commercial"
          data-cta-position="mobile_menu"
          data-menu-close>
-        <span class="btn-dot__label">Hablemos de tu negocio</span>
-        <span class="btn-dot__circle" aria-hidden="true"></span>
+        Hablemos de tu negocio →
       </a>
       <a href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y"
          target="_blank" rel="noopener noreferrer"
-         class="mobile-drawer__channel"
+         class="btn btn--ghost"
          data-wa-channel
          data-section-id="mobile_menu"
          data-cta-id="mobile_whatsapp_channel"
          data-cta-position="mobile_menu"
          data-menu-close>
-        Seguir el Canal informativo de WhatsApp →
+        Canal informativo de WhatsApp ↗
       </a>
     </div>
   </div>
 
   <main id="contenido">
 
-    <!-- 01. HERO CON TITULAR MONUMENTAL + MEDIA INLINE + MARQUEE -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero__center">
-        <h1 class="hero__display" id="hero-title">
-          <span class="hero__line">
-            <span>Tu negocio</span>
-            <span class="hero__pills" aria-hidden="true">
-              <span class="pill-tag">Estrategia</span>
-              <span class="pill-tag">Diseño</span>
-              <span class="pill-tag">Sistemas</span>
-            </span>
-          </span>
-          <span class="hero__line">
-            <span>ya funciona</span>
-            <span class="hero__inline-media" id="hero-cycle" aria-hidden="true">
-              <img src="./assets/img/virumi-feature.png" alt="" class="is-contain is-active" width="1024" height="500" fetchpriority="high" decoding="async">
-              <img src="./assets/img/cm-hero.jpg" alt="" width="1280" height="960" loading="eager" decoding="async">
-              <img src="./assets/img/cm-commerce.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
-            </span>
-            <span>hagamos</span>
-          </span>
-          <span class="hero__line">
-            <span>que funcione mejor</span>
-          </span>
+    <!-- 01. HERO CINEMÁTICO (diegogomes.nl HUD + SPOT Wordmark + Piso 3D) -->
+    <section class="hero bg-hud-grid" id="inicio" data-chapter="01 / 07 — IDENTIDAD" aria-labelledby="hero-title">
+      <div class="perspective-floor" aria-hidden="true"></div>
+
+      <div class="wrap hero__top-strip">
+        <div class="pillar-tabs" role="tablist" aria-label="Pilares de Capitalmente">
+          <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="0">/ Estrategia</button>
+          <button type="button" class="pillar-tab" role="tab" aria-selected="true" data-pillar="1">/ Diseño &amp; Sistemas</button>
+          <button type="button" class="pillar-tab" role="tab" aria-selected="false" data-pillar="2">/ Datos &amp; IA</button>
+        </div>
+
+        <span class="hud-tag">
+          <span class="hud-tag__box">01 / 07</span>
+          <span>PyMEs México &amp; LATAM</span>
+        </span>
+      </div>
+
+      <div class="wrap hero__stage">
+        <!-- Tarjetas técnicas flotantes en perspectiva (diegogomes.nl) -->
+        <div class="hero__float-cards" aria-hidden="true">
+          <div class="float-chip float-chip--1"><span>FIG. 01</span><strong>JTBD Research</strong></div>
+          <div class="float-chip float-chip--2"><span>FIG. 02</span><strong>UX / UI Systems</strong></div>
+          <div class="float-chip float-chip--3"><span>FIG. 03</span><strong>Flutter · Supabase</strong></div>
+          <div class="float-chip float-chip--4"><span>FIG. 04</span><strong>GA4 &amp; Datos</strong></div>
+        </div>
+
+        <!-- Wordmark monumental estilo SPOT + corchetes diegogomes.nl -->
+        <div class="hero__wordmark-wrap">
+          <div class="hero__wordmark" aria-hidden="true">
+            <span>CAPITALMENTE</span>
+            <span class="hero__lens" id="hero-lens"><span class="hero__lens-pupil" id="hero-pupil"></span></span>
+          </div>
+        </div>
+
+        <h1 class="hero__headline" id="hero-title">
+          <span class="hero__headline-muted">Tu negocio ya funciona.</span>
+          <span> Hagamos que funcione mejor.</span>
         </h1>
 
-        <p class="hero__sub">
-          Identificamos qué limita el crecimiento de tu empresa y construimos los sistemas exactos para avanzar.
-          <span class="hero__sub-line2"><strong>Datos para decidir.</strong> Sistemas para crecer.</span>
+        <p class="hero__sub" id="hero-pillar-copy">
+          Identificamos qué limita el crecimiento de tu empresa y diseñamos los sistemas, estrategias y soluciones digitales que necesita para avanzar.
         </p>
 
-        <div class="hero__cta-row">
+        <div class="hero__cta-group">
           <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
              target="_blank" rel="noopener noreferrer"
-             class="btn-dot btn-dot--accent btn-dot--lg"
+             class="btn btn--accent btn--pill-xl"
              data-wa-commercial
              data-section-id="hero"
              data-cta-id="hero_whatsapp_commercial"
              data-cta-position="hero_primary">
-            <span class="btn-dot__label">Hablemos de tu negocio</span>
-            <span class="btn-dot__circle" aria-hidden="true"></span>
+            Hablemos de tu negocio →
           </a>
 
-          <a href="#proyectos" class="btn-dot btn-dot--lg">
-            <span class="btn-dot__label">Ver nuestro trabajo</span>
-            <span class="btn-dot__circle" aria-hidden="true"></span>
+          <a href="#proyectos" class="btn btn--ghost">
+            Ver nuestro trabajo ↓
           </a>
         </div>
       </div>
 
-      <!-- Marquee inferior (Capacidades integradas reales, sin logos ficticios) -->
-      <div class="wrap">
-        <div class="hero-marquee" aria-label="Capacidades integradas de Capitalmente">
-          <div class="hero-marquee__label">
-            <div class="dot-matrix" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <span class="hero-marquee__label-text">Capacidades integradas</span>
-          </div>
-
-          <div class="hero-marquee__viewport">
-            <div class="hero-marquee__track">
-              <span class="hero-marquee__item">Investigación JTBD</span>
-              <span class="hero-marquee__item">Estrategia Comercial</span>
-              <span class="hero-marquee__item">Diseño UX/UI</span>
-              <span class="hero-marquee__item">Web &amp; Apps Móviles</span>
-              <span class="hero-marquee__item">Sistemas Internos</span>
-              <span class="hero-marquee__item">Analítica &amp; Datos</span>
-              <span class="hero-marquee__item">Automatización e IA</span>
-              <span class="hero-marquee__item">Diseño de Servicios</span>
-              <!-- Duplicado para loop continuo sin salto -->
-              <span class="hero-marquee__item" aria-hidden="true">Investigación JTBD</span>
-              <span class="hero-marquee__item" aria-hidden="true">Estrategia Comercial</span>
-              <span class="hero-marquee__item" aria-hidden="true">Diseño UX/UI</span>
-              <span class="hero-marquee__item" aria-hidden="true">Web &amp; Apps Móviles</span>
-              <span class="hero-marquee__item" aria-hidden="true">Sistemas Internos</span>
-              <span class="hero-marquee__item" aria-hidden="true">Analítica &amp; Datos</span>
-              <span class="hero-marquee__item" aria-hidden="true">Automatización e IA</span>
-              <span class="hero-marquee__item" aria-hidden="true">Diseño de Servicios</span>
-            </div>
-          </div>
-        </div>
+      <div class="wrap hero__foot">
+        <span><strong>Datos para decidir. Sistemas para crecer.</strong></span>
+        <span>No empezamos vendiendo herramientas: empezamos entendiendo el problema.</span>
       </div>
     </section>
 
-    <!-- 02. PROYECTOS DESTACADOS (Superficie Piedra #E9E8E3 + Sticky 2 Cols) -->
-    <section class="projects-sec" id="proyectos" aria-labelledby="proyectos-title">
+    <!-- 02. PROYECTOS — INVERSIÓN DE POLARIDAD A PIEDRA CLARA (Imagen #2 Replit + FIG. diegogomes) -->
+    <section class="work-sec is-light" id="proyectos" data-chapter="02 / 07 — PROYECTOS" aria-labelledby="proyectos-title">
       <div class="wrap">
-        <div class="sec-head-center">
-          <span class="pill-tag">Nuestro <span class="pill-tag__dot" aria-hidden="true"></span> Trabajo</span>
-          <h2 id="proyectos-title">Proyectos reales<sup>(02)</sup></h2>
-          <p>
-            No empezamos vendiendo herramientas. Empezamos entendiendo el problema y construyendo la solución, diferenciando siempre qué está construido y qué sigue en validación.
+        <div class="work-head">
+          <span class="hud-tag">
+            <span class="hud-tag__box">02</span>
+            <span>Proyectos y evidencia real</span>
+          </span>
+          <h2 class="work-head__title" id="proyectos-title">PROYECTOS<span class="sq-dot" aria-hidden="true"></span></h2>
+          <p class="muted" style="max-width: 56ch;">
+            Nuestro trabajo conecta investigación, estrategia y desarrollo. Distinguimos en cada proyecto qué está investigado, diseñado, construido y qué continúa en validación.
           </p>
         </div>
 
-        <div class="featured-list">
-          <!-- PROYECTO 01: STEFFSHOPPER -->
-          <article class="featured-row">
-            <div class="featured-row__info">
-              <span class="featured-row__kicker">01 · Caso empresarial · Comercio internacional</span>
-              <h3 class="featured-row__title">SteffShopper</h3>
-              <p class="featured-row__desc">
-                Transformación y evolución integral de un negocio de compras internacionales asistidas: investigación del consumidor, arquitectura comercial, experiencia digital y sistemas de operación.
+        <div class="work-index" aria-label="Índice de proyectos">
+          <a href="#proyecto-steffshopper">01 SteffShopper</a>
+          <a href="#proyecto-virumi">02 Virumi (Producto propio)</a>
+        </div>
+
+        <div class="work-rows">
+          <!-- 01 STEFFSHOPPER -->
+          <article class="work-row" id="proyecto-steffshopper">
+            <div class="work-row__left">
+              <span class="work-row__num">01 / 02 · COMERCIO INTERNACIONAL</span>
+              <h3 class="work-row__name">SteffShopper</h3>
+              <p class="muted">
+                Transformación y evolución integral de un negocio de compras internacionales asistidas: investigación del consumidor, arquitectura comercial, experiencia web y sistemas de operación.
               </p>
 
-              <div class="featured-metrics">
+              <div class="work-row__meta">
                 <div>
-                  <p class="featured-metric__val">Investigado</p>
-                  <p class="featured-metric__lbl">Consumidor, segmentos y JTBD documentados</p>
+                  <p class="work-stat__val">Investigado</p>
+                  <p class="work-stat__lbl">Entrevistas, segmentos y JTBD</p>
                 </div>
                 <div>
-                  <p class="featured-metric__val">En ejecución</p>
-                  <p class="featured-metric__lbl">Diseño web, app shoppers y validación comercial</p>
+                  <p class="work-stat__val">En ejecución</p>
+                  <p class="work-stat__lbl">UX/UI, app shoppers y validación</p>
                 </div>
               </div>
 
-              <div>
-                <a href="./proyectos/steffshopper/" class="btn-dot btn-dot--white">
-                  <span class="btn-dot__label">Explorar el proyecto</span>
-                  <span class="btn-dot__circle" aria-hidden="true"></span>
-                </a>
-              </div>
+              <a href="./proyectos/steffshopper/" class="btn btn--dark-on-light">
+                Explorar el proyecto →
+              </a>
             </div>
 
-            <a href="./proyectos/steffshopper/" class="featured-card" aria-label="Explorar caso de estudio SteffShopper">
-              <div class="featured-card__steff">
-                <div class="steff-stage">
-                  <div class="steff-stage__head">
-                    <strong>01 · Investigación y propuesta de valor</strong>
-                    <span class="state-pill state-pill--ok">Investigado</span>
-                  </div>
-                  <p>Entrevistas, análisis de segmentos, fricciones de compra internacional y redefinición de oferta.</p>
-                </div>
-
-                <div class="steff-stage">
-                  <div class="steff-stage__head">
-                    <strong>02 · Arquitectura comercial, marca y UX/UI</strong>
-                    <span class="state-pill state-pill--info">Diseñado / en evolución</span>
-                  </div>
-                  <p>Posicionamiento, identidad visual, experiencia del comprador y estructura del canal web.</p>
-                </div>
-
-                <div class="steff-stage">
-                  <div class="steff-stage__head">
-                    <strong>03 · Sistemas operativos, app y datos</strong>
-                    <span class="state-pill state-pill--warn">Desarrollo y validación</span>
-                  </div>
-                  <p>Herramienta para shoppers, administración, trazabilidad e instrumentación de experimentos.</p>
-                </div>
+            <div class="work-fig">
+              <div class="work-fig__label">
+                <span>FIG. 01 — SteffShopper</span>
+                <span>ESTADOS REALES VERIFICADOS</span>
               </div>
-
-              <div class="featured-card__bar">
-                <span>Arquitectura verificada · Sin capturas confidenciales expuestas</span>
-                <span class="featured-card__pill">Ver caso →</span>
-              </div>
-            </a>
+              <a href="./proyectos/steffshopper/" class="work-stage" aria-label="Abrir caso de estudio SteffShopper">
+                <div class="steff-visual-card">
+                  <div class="steff-visual-card__frame">
+                    <div class="steff-visual-row">
+                      <strong>01 · Investigación del consumidor &amp; JTBD</strong>
+                      <span class="state-tag state-tag--ok">Investigado</span>
+                    </div>
+                    <div class="steff-visual-row">
+                      <strong>02 · Arquitectura comercial, marca &amp; web</strong>
+                      <span class="state-tag state-tag--info">En evolución</span>
+                    </div>
+                    <div class="steff-visual-row">
+                      <strong>03 · App shoppers, sistema admin &amp; datos</strong>
+                      <span class="state-tag state-tag--warn">Validación</span>
+                    </div>
+                  </div>
+                  <p class="muted" style="font-size: 0.86rem;">
+                    Materiales operativos confidenciales resguardados. Sin métricas ficticias ni pantallas simuladas.
+                  </p>
+                </div>
+              </a>
+            </div>
           </article>
 
-          <!-- PROYECTO 02: VIRUMI -->
-          <article class="featured-row">
-            <div class="featured-row__info">
-              <span class="featured-row__kicker">02 · Producto digital propio · App móvil</span>
-              <h3 class="featured-row__title">Virumi</h3>
-              <p class="featured-row__desc">
-                Producto digital diseñado y desarrollado internamente por Capitalmente para organizar hogares compartidos: tareas, gastos divididos con comprobantes, acuerdos y comunicación.
+          <!-- 02 VIRUMI -->
+          <article class="work-row" id="proyecto-virumi" style="padding-top: 3rem; border-top: 1px solid var(--line-light);">
+            <div class="work-row__left">
+              <span class="work-row__num">02 / 02 · PRODUCTO DIGITAL PROPIO</span>
+              <h3 class="work-row__name">Virumi</h3>
+              <p class="muted">
+                Producto digital diseñado y desarrollado internamente por Capitalmente para facilitar la organización diaria de hogares compartidos: tareas, gastos divididos con comprobantes, acuerdos y chat.
               </p>
 
-              <div class="featured-metrics">
+              <div class="work-row__meta">
                 <div>
-                  <p class="featured-metric__val">v1.2.0+5</p>
-                  <p class="featured-metric__lbl">Producto propio en Android e iOS</p>
+                  <p class="work-stat__val">v1.2.0+5</p>
+                  <p class="work-stat__lbl">App móvil Android &amp; iOS</p>
                 </div>
                 <div>
-                  <p class="featured-metric__val">Supabase</p>
-                  <p class="featured-metric__lbl">Flutter + Riverpod + Auth, Postgres y Realtime</p>
+                  <p class="work-stat__val">Supabase</p>
+                  <p class="work-stat__lbl">Flutter + Riverpod + Postgres</p>
                 </div>
               </div>
 
-              <div>
-                <a href="./proyectos/virumi/" class="btn-dot btn-dot--white">
-                  <span class="btn-dot__label">Explorar el producto</span>
-                  <span class="btn-dot__circle" aria-hidden="true"></span>
-                </a>
-              </div>
+              <a href="./proyectos/virumi/" class="btn btn--dark-on-light">
+                Explorar el producto →
+              </a>
             </div>
 
-            <a href="./proyectos/virumi/" class="featured-card" aria-label="Explorar producto propio Virumi">
-              <div class="featured-card__virumi">
+            <div class="work-fig">
+              <div class="work-fig__label">
+                <span>FIG. 02 — Virumi</span>
+                <span>GRÁFICO OFICIAL DEL PRODUCTO</span>
+              </div>
+              <a href="./proyectos/virumi/" class="work-stage work-stage--virumi" aria-label="Abrir ficha del producto propio Virumi">
                 <img src="./assets/img/virumi-feature.png"
                      alt="Virumi: Tu casa compartida, en orden. Tareas, gastos divididos y acuerdos."
                      width="1024" height="500"
-                     loading="lazy" decoding="async">
-              </div>
-
-              <div class="featured-card__bar">
-                <span>Módulos: Auth, QR, Tareas, Finanzas, Wiki y Chat</span>
-                <span class="featured-card__pill">Ver producto →</span>
-              </div>
-            </a>
+                     fetchpriority="high" decoding="async">
+              </a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 03. BANNER INTERMEDIO OSCURO CON TRAMA HALFTONE -->
-    <section class="banner-sec" aria-label="Consulta comercial rápida">
+    <!-- 03. MANIFIESTO CINÉTICO + 6 SITUACIONES (diegogomes.nl #manifesto) -->
+    <section class="manifesto-sec bg-hud-grid" id="manifiesto" data-chapter="03 / 07 — ENFOQUE" aria-labelledby="manifiesto-title">
+      <div class="perspective-floor" aria-hidden="true"></div>
+      <div class="manifesto__ghost" aria-hidden="true">
+        <span>ESTRATEGIA</span>
+        <span>SISTEMAS</span>
+        <span>DATOS</span>
+      </div>
+
       <div class="wrap">
-        <div class="halftone-banner is-dark">
-          <span class="pill-tag" style="color: var(--ink-light); border-color: rgba(255,255,255,0.35);">
-            Estrategia <span class="pill-tag__dot" aria-hidden="true"></span> Ejecución
+        <div class="manifesto__center">
+          <span class="hud-tag">
+            <span class="hud-tag__box">03 / 07</span>
+            <span>Principio central</span>
           </span>
-          <h2>Una empresa no funciona por departamentos aislados. Sus soluciones tampoco deberían hacerlo.</h2>
-          <p>
-            Comprender, decidir, construir y mejorar colaboran en un mismo ciclo. No necesitas contratar todo a la vez: empezamos por lo que hoy frena tu crecimiento.
-          </p>
-          <div class="halftone-banner__actions">
-            <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
-               target="_blank" rel="noopener noreferrer"
-               class="btn-dot btn-dot--white btn-dot--lg"
-               data-wa-commercial
-               data-section-id="banner_mid"
-               data-cta-id="banner_whatsapp_commercial"
-               data-cta-position="mid_banner">
-              <span class="btn-dot__label">Hablemos de tu negocio</span>
-              <span class="btn-dot__circle" aria-hidden="true"></span>
-            </a>
-
-            <a href="#soluciones" class="btn-dot btn-dot--lg">
-              <span class="btn-dot__label">Ver soluciones</span>
-              <span class="btn-dot__circle" aria-hidden="true"></span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. SOLUCIONES + REGLA SUPERIOR + ACORDEÓN GIGANTE + TRACKS METODOLÓGICOS -->
-    <section class="services-sec" id="soluciones" aria-labelledby="soluciones-title">
-      <!-- Regla modular de 5 etapas (estilo 1S-6S de shortscut) -->
-      <div class="ruler" id="metodologia" aria-label="Etapas de metodología Capitalmente">
-        <div class="wrap ruler__grid">
-          <div class="ruler__tick"><span>01</span><span>Investigar</span></div>
-          <div class="ruler__tick"><span>02</span><span>Diagnosticar</span></div>
-          <div class="ruler__tick"><span>03</span><span>Diseñar</span></div>
-          <div class="ruler__tick"><span>04</span><span>Construir</span></div>
-          <div class="ruler__tick"><span>05</span><span>Optimizar</span></div>
-        </div>
-      </div>
-
-      <div class="wrap">
-        <div class="sec-head-center" style="margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);">
-          <span class="pill-tag">Nuestras <span class="pill-tag__dot" aria-hidden="true"></span> Soluciones</span>
-          <h2 id="soluciones-title" class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden;">Soluciones empresariales de Capitalmente</h2>
-        </div>
-
-        <!-- Acordeón monumental tipo Shortscut -->
-        <div class="service-accordion">
-          <!-- 01 -->
-          <article class="svc-row is-active" data-solution-id="estrategia_investigacion">
-            <button type="button" class="svc-trigger" aria-expanded="true" data-svc-toggle>
-              <span>Estrategia</span>
-              <span class="svc-inline-thumb" aria-hidden="true"><img src="./assets/img/cm-commerce.jpg" alt="" width="400" height="250" loading="lazy"></span>
-              <span>e investigación</span>
-              <span class="svc-num">(01)</span>
-            </button>
-            <div class="svc-panel">
-              <p>Para empresas que necesitan entender mejor a sus clientes, definir su propuesta de valor y tomar decisiones comerciales antes de invertir.</p>
-              <div class="svc-chips">
-                <span class="svc-chip">Diagnóstico</span>
-                <span class="svc-chip">Investigación y JTBD</span>
-                <span class="svc-chip">Segmentación</span>
-                <span class="svc-chip">Arquitectura de oferta</span>
-              </div>
-              <p class="svc-client-note"><strong>Qué aporta tu empresa:</strong> contexto comercial actual y apertura para escuchar a clientes reales.</p>
-              <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conversar%20sobre%20Estrategia%20e%20investigaci%C3%B3n%20para%20mi%20negocio."
-                 target="_blank" rel="noopener noreferrer"
-                 class="btn-dot"
-                 data-wa-commercial
-                 data-section-id="soluciones"
-                 data-solution-id="estrategia_investigacion"
-                 data-cta-id="solution_estrategia_whatsapp"
-                 data-cta-position="solutions_accordion">
-                <span class="btn-dot__label">Conversar sobre estrategia</span>
-                <span class="btn-dot__circle" aria-hidden="true"></span>
-              </a>
-            </div>
-          </article>
-
-          <!-- 02 -->
-          <article class="svc-row" data-solution-id="diseno_experiencias_productos">
-            <button type="button" class="svc-trigger" aria-expanded="false" data-svc-toggle>
-              <span>Diseño</span>
-              <span class="svc-inline-thumb" aria-hidden="true"><img src="./assets/img/cm-hero.jpg" alt="" width="400" height="250" loading="lazy"></span>
-              <span>y producto</span>
-              <span class="svc-num">(02)</span>
-            </button>
-            <div class="svc-panel">
-              <p>Para empresas que necesitan mejorar cómo sus clientes descubren, comprenden, utilizan o contratan sus productos y servicios.</p>
-              <div class="svc-chips">
-                <span class="svc-chip">Web estratégica</span>
-                <span class="svc-chip">Interfaces UX/UI</span>
-                <span class="svc-chip">Prototipos</span>
-                <span class="svc-chip">Diseño de servicios</span>
-              </div>
-              <p class="svc-client-note"><strong>Qué aporta tu empresa:</strong> objetivos comerciales claros y retroalimentación oportuna sobre prototipos.</p>
-              <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conversar%20sobre%20Dise%C3%B1o%20de%20experiencias%20y%20productos%20para%20mi%20negocio."
-                 target="_blank" rel="noopener noreferrer"
-                 class="btn-dot"
-                 data-wa-commercial
-                 data-section-id="soluciones"
-                 data-solution-id="diseno_experiencias_productos"
-                 data-cta-id="solution_diseno_whatsapp"
-                 data-cta-position="solutions_accordion">
-                <span class="btn-dot__label">Conversar sobre diseño</span>
-                <span class="btn-dot__circle" aria-hidden="true"></span>
-              </a>
-            </div>
-          </article>
-
-          <!-- 03 -->
-          <article class="svc-row" data-solution-id="sistemas_tecnologia">
-            <button type="button" class="svc-trigger" aria-expanded="false" data-svc-toggle>
-              <span>Sistemas</span>
-              <span class="svc-inline-thumb" aria-hidden="true"><img src="./assets/img/virumi-feature.png" alt="" style="object-fit: contain; background: #013C4A;" width="400" height="250" loading="lazy"></span>
-              <span>y tecnología</span>
-              <span class="svc-num">(03)</span>
-            </button>
-            <div class="svc-panel">
-              <p>Para empresas que necesitan organizar información, digitalizar procesos manuales o construir herramientas digitales propias.</p>
-              <div class="svc-chips">
-                <span class="svc-chip">Apps web y móviles</span>
-                <span class="svc-chip">Sistemas internos</span>
-                <span class="svc-chip">Automatizaciones</span>
-                <span class="svc-chip">Integraciones e IA</span>
-              </div>
-              <p class="svc-client-note"><strong>Qué aporta tu empresa:</strong> reglas operativas reales y participación del equipo en adopción.</p>
-              <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conversar%20sobre%20Sistemas%20y%20tecnolog%C3%ADa%20para%20mi%20negocio."
-                 target="_blank" rel="noopener noreferrer"
-                 class="btn-dot"
-                 data-wa-commercial
-                 data-section-id="soluciones"
-                 data-solution-id="sistemas_tecnologia"
-                 data-cta-id="solution_sistemas_whatsapp"
-                 data-cta-position="solutions_accordion">
-                <span class="btn-dot__label">Conversar sobre sistemas</span>
-                <span class="btn-dot__circle" aria-hidden="true"></span>
-              </a>
-            </div>
-          </article>
-
-          <!-- 04 -->
-          <article class="svc-row" data-solution-id="datos_rendimiento">
-            <button type="button" class="svc-trigger" aria-expanded="false" data-svc-toggle>
-              <span>Datos</span>
-              <span class="svc-inline-thumb" aria-hidden="true"><img src="./assets/img/method-prisms.jpg" alt="" width="400" height="250" loading="lazy"></span>
-              <span>y rendimiento</span>
-              <span class="svc-num">(04)</span>
-            </button>
-            <div class="svc-panel">
-              <p>Para empresas que necesitan comprender qué funciona en sus canales, detectar oportunidades y mejorar decisiones con evidencia.</p>
-              <div class="svc-chips">
-                <span class="svc-chip">Planes de medición</span>
-                <span class="svc-chip">Instrumentación GA4</span>
-                <span class="svc-chip">Tableros</span>
-                <span class="svc-chip">Experimentación</span>
-              </div>
-              <p class="svc-client-note"><strong>Qué aporta tu empresa:</strong> acceso a propiedades digitales vigentes y definición conjunta de indicadores.</p>
-              <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conversar%20sobre%20Datos%20y%20rendimiento%20para%20mi%20negocio."
-                 target="_blank" rel="noopener noreferrer"
-                 class="btn-dot"
-                 data-wa-commercial
-                 data-section-id="soluciones"
-                 data-solution-id="datos_rendimiento"
-                 data-cta-id="solution_datos_whatsapp"
-                 data-cta-position="solutions_accordion">
-                <span class="btn-dot__label">Conversar sobre datos</span>
-                <span class="btn-dot__circle" aria-hidden="true"></span>
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Tracks interactivos de Metodología (Inspirado en el NLE timeline de shortscut) -->
-        <div class="timeline-showcase" aria-label="Metodología adaptable en cinco etapas">
-          <div class="timeline-head">
-            <span class="pill-tag">Metodología <span class="pill-tag__dot" aria-hidden="true"></span> Adaptable</span>
-            <span class="muted" style="font-size: 0.85rem;">Antes de construir, necesitamos entender. Selecciona una etapa:</span>
-          </div>
-
-          <div class="timeline-tracks">
-            <div class="timeline-track timeline-track--1">
-              <button type="button" class="clip-block" aria-pressed="true" data-clip="0">
-                <span class="clip-block__name">01_investigar_contexto.jtbd</span>
-                <span class="clip-block__phase">ETAPA 01</span>
-              </button>
-              <button type="button" class="clip-block" aria-pressed="false" data-clip="1">
-                <span class="clip-block__name">02_diagnosticar_causas.map</span>
-                <span class="clip-block__phase">ETAPA 02</span>
-              </button>
-              <button type="button" class="clip-block" aria-pressed="false" data-clip="2">
-                <span class="clip-block__name">03_disenar_solucion.blueprint</span>
-                <span class="clip-block__phase">ETAPA 03</span>
-              </button>
-            </div>
-
-            <div class="timeline-track timeline-track--2">
-              <button type="button" class="clip-block" aria-pressed="false" data-clip="3">
-                <span class="clip-block__name">04_construir_sistemas.build</span>
-                <span class="clip-block__phase">ETAPA 04</span>
-              </button>
-              <button type="button" class="clip-block" aria-pressed="false" data-clip="4">
-                <span class="clip-block__name">05_optimizar_evidencia.loop</span>
-                <span class="clip-block__phase">ETAPA 05</span>
-              </button>
-              <button type="button" class="clip-block" aria-pressed="false" data-clip="5">
-                <span class="clip-block__name">iteracion_continua.cycle</span>
-                <span class="clip-block__phase">RETORNO</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="timeline-readout" aria-live="polite">
-            <span id="clip-readout"><strong>01 · Investigar:</strong> Comprendemos el contexto, las personas, los procesos y las necesidades reales. Entregables posibles: investigación inicial, mapa de contexto e identificación de necesidades.</span>
-            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent);">Alcance adaptable por proyecto</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. SITUACIONES + QUIÉN ESTÁ DETRÁS + CONOCIMIENTO + FAQ (#E9E8E3) -->
-    <section class="context-sec" id="nosotros" aria-labelledby="problemas-title">
-      <div class="wrap">
-        <div class="sec-head-center">
-          <span class="pill-tag">Cuándo <span class="pill-tag__dot" aria-hidden="true"></span> Ayudamos</span>
-          <h2 id="problemas-title" style="font-size: clamp(2rem, 4.4vw, 3.8rem); max-width: 24ch;">
-            Crecer no siempre significa trabajar más.
+          <h2 class="manifesto__headline" id="manifiesto-title">
+            Las herramientas cambian cada semana. El problema de tu negocio, no.
           </h2>
-          <p>A veces significa cambiar cómo funciona tu negocio. Estas son seis situaciones donde suele abrirse el mayor margen de mejora.</p>
+          <p class="muted" style="max-width: 56ch;">
+            Crecer no siempre significa trabajar más ni comprar más software. A veces significa cambiar cómo funciona tu empresa.
+          </p>
         </div>
 
-        <div class="problems-grid">
-          <article class="problem-tile">
-            <span class="problem-tile__num">01 · COMERCIAL</span>
+        <div class="situations-grid">
+          <article class="hud-card">
+            <span class="hud-card__num">[ 01 ] ESTABILIDAD COMERCIAL</span>
             <h3>Vendes, pero no puedes predecir cuánto venderás.</h3>
-            <p>Ordenar propuesta de valor, comprensión del comprador y seguimiento comercial medible.</p>
+            <p>Comprender por qué compran tus clientes y estructurar una oferta comercial medible.</p>
           </article>
-          <article class="problem-tile">
-            <span class="problem-tile__num">02 · OPERACIÓN</span>
+          <article class="hud-card">
+            <span class="hud-card__num">[ 02 ] DELEGACIÓN</span>
             <h3>Tu negocio depende demasiado de ti.</h3>
-            <p>Documentar criterios, corregir fricciones operativas y estructurar procesos delegables.</p>
+            <p>Documentar criterios operativos clave y reducir errores repetitivos para poder delegar.</p>
           </article>
-          <article class="problem-tile">
-            <span class="problem-tile__num">03 · CONTROL</span>
+          <article class="hud-card">
+            <span class="hud-card__num">[ 03 ] CONTROL</span>
             <h3>Tu equipo trabaja con herramientas desconectadas.</h3>
-            <p>Centralizar la información cuando las hojas sueltas y chats ya frenan el servicio.</p>
+            <p>Centralizar clientes, pedidos y operación cuando los archivos dispersos ya frenan el servicio.</p>
           </article>
-          <article class="problem-tile">
-            <span class="problem-tile__num">04 · DATOS</span>
+          <article class="hud-card">
+            <span class="hud-card__num">[ 04 ] INVERSIÓN</span>
             <h3>Inviertes en marketing sin saber qué funciona.</h3>
             <p>Medir qué canales e interacciones traen prospectos reales antes de subir presupuesto.</p>
           </article>
-          <article class="problem-tile">
-            <span class="problem-tile__num">05 · TECNOLOGÍA</span>
+          <article class="hud-card">
+            <span class="hud-card__num">[ 05 ] DIGITALIZACIÓN</span>
             <h3>Necesitas digitalizar un proceso y no sabes por dónde empezar.</h3>
-            <p>Definir qué conviene sistematizar por fases sin pagar software innecesario.</p>
+            <p>Definir qué conviene sistematizar por etapas reales sin comprar tecnología innecesaria.</p>
           </article>
-          <article class="problem-tile">
-            <span class="problem-tile__num">06 · VALIDACIÓN</span>
+          <article class="hud-card">
+            <span class="hud-card__num">[ 06 ] VALIDACIÓN</span>
             <h3>Quieres lanzar algo nuevo sin invertir a ciegas.</h3>
-            <p>Investigar necesidades, prototipar y probar hipótesis antes de comprometer caja.</p>
+            <p>Investigar necesidades, prototipar y contrastar hipótesis antes de comprometer caja.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. SOLUCIONES & METODOLOGÍA (diegogomes.nl WHAT I DO.) -->
+    <section class="services-sec bg-hud-grid" id="soluciones" data-chapter="04 / 07 — SOLUCIONES" aria-labelledby="soluciones-title">
+      <div class="wrap">
+        <div class="services-head">
+          <span class="hud-tag">
+            <span class="hud-tag__box">04</span>
+            <span>Capacidades y oferta</span>
+          </span>
+          <h2 id="soluciones-title">LO QUE HACEMOS<span class="sq-dot" aria-hidden="true"></span></h2>
+          <p class="muted">
+            Una empresa no funciona por departamentos aislados. Integramos cuatro líneas de capacidad —no necesitas contratar todas a la vez— y definimos el alcance según tu realidad.
+          </p>
+        </div>
+
+        <div class="svc-list">
+          <article class="svc-item" data-solution-id="estrategia_investigacion">
+            <span class="svc-item__num">01</span>
+            <div>
+              <h3 class="svc-item__title">Estrategia e investigación</h3>
+              <p class="svc-item__desc">Para empresas que necesitan entender mejor a sus clientes, definir su propuesta de valor y tomar decisiones comerciales antes de invertir.</p>
+              <p class="svc-item__tags">DIAGNÓSTICO · INVESTIGACIÓN JTBD · SEGMENTACIÓN · ESTRATEGIA COMERCIAL · ARQUITECTURA DE OFERTA</p>
+              <p class="svc-item__client">Qué aporta tu empresa: contexto comercial actual y apertura para escuchar a clientes reales.</p>
+            </div>
+            <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conversar%20sobre%20Estrategia%20e%20investigaci%C3%B3n%20para%20mi%20negocio."
+               target="_blank" rel="noopener noreferrer"
+               class="svc-item__arrow"
+               aria-label="Conversar sobre Estrategia e investigación por WhatsApp"
+               data-wa-commercial data-section-id="soluciones" data-solution-id="estrategia_investigacion" data-cta-id="solution_estrategia_whatsapp" data-cta-position="solutions_list">↗</a>
+          </article>
+
+          <article class="svc-item" data-solution-id="diseno_experiencias_productos">
+            <span class="svc-item__num">02</span>
+            <div>
+              <h3 class="svc-item__title">Diseño de experiencias y productos</h3>
+              <p class="svc-item__desc">Para empresas que necesitan mejorar cómo sus clientes descubren, comprenden, utilizan o contratan sus productos y servicios.</p>
+              <p class="svc-item__tags">EXPERIENCIA WEB · INTERFACES UX/UI · PROTOTIPOS · CUSTOMER JOURNEY · DISEÑO DE SERVICIOS</p>
+              <p class="svc-item__client">Qué aporta tu empresa: objetivos comerciales claros y retroalimentación oportuna sobre prototipos.</p>
+            </div>
+            <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conversar%20sobre%20Dise%C3%B1o%20de%20experiencias%20y%20productos%20para%20mi%20negocio."
+               target="_blank" rel="noopener noreferrer"
+               class="svc-item__arrow"
+               aria-label="Conversar sobre Diseño de experiencias y productos por WhatsApp"
+               data-wa-commercial data-section-id="soluciones" data-solution-id="diseno_experiencias_productos" data-cta-id="solution_diseno_whatsapp" data-cta-position="solutions_list">↗</a>
+          </article>
+
+          <article class="svc-item" data-solution-id="sistemas_tecnologia">
+            <span class="svc-item__num">03</span>
+            <div>
+              <h3 class="svc-item__title">Sistemas y tecnología</h3>
+              <p class="svc-item__desc">Para empresas que necesitan organizar información, digitalizar procesos manuales o construir herramientas digitales propias.</p>
+              <p class="svc-item__tags">APPS WEB &amp; MÓVILES · SISTEMAS INTERNOS · AUTOMATIZACIÓN · INTEGRACIONES · IA APLICADA</p>
+              <p class="svc-item__client">Qué aporta tu empresa: reglas operativas reales y participación del equipo en adopción.</p>
+            </div>
+            <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conversar%20sobre%20Sistemas%20y%20tecnolog%C3%ADa%20para%20mi%20negocio."
+               target="_blank" rel="noopener noreferrer"
+               class="svc-item__arrow"
+               aria-label="Conversar sobre Sistemas y tecnología por WhatsApp"
+               data-wa-commercial data-section-id="soluciones" data-solution-id="sistemas_tecnologia" data-cta-id="solution_sistemas_whatsapp" data-cta-position="solutions_list">↗</a>
+          </article>
+
+          <article class="svc-item" data-solution-id="datos_rendimiento">
+            <span class="svc-item__num">04</span>
+            <div>
+              <h3 class="svc-item__title">Datos y rendimiento</h3>
+              <p class="svc-item__desc">Para empresas que necesitan comprender qué funciona en sus canales, identificar oportunidades y respaldar decisiones con evidencia.</p>
+              <p class="svc-item__tags">PLANES DE MEDICIÓN · INSTRUMENTACIÓN GA4 · TABLEROS · ANÁLISIS · EXPERIMENTACIÓN</p>
+              <p class="svc-item__client">Qué aporta tu empresa: acceso a propiedades digitales vigentes y definición conjunta de indicadores.</p>
+            </div>
+            <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conversar%20sobre%20Datos%20y%20rendimiento%20para%20mi%20negocio."
+               target="_blank" rel="noopener noreferrer"
+               class="svc-item__arrow"
+               aria-label="Conversar sobre Datos y rendimiento por WhatsApp"
+               data-wa-commercial data-section-id="soluciones" data-solution-id="datos_rendimiento" data-cta-id="solution_datos_whatsapp" data-cta-position="solutions_list">↗</a>
           </article>
         </div>
 
-        <!-- Confianza Humana -->
-        <div class="founder-card">
-          <figure class="founder-card__photo">
-            <img src="./assets/img/founder.jpg" alt="Fundador y responsable de Capitalmente" width="900" height="1000" loading="lazy" decoding="async">
-          </figure>
-          <div class="founder-card__body">
-            <span class="pill-tag">Quién está <span class="pill-tag__dot" aria-hidden="true"></span> Detrás</span>
-            <h2>Entender a las personas. Diseñar mejores sistemas.</h2>
-            <p class="muted">
-              Capitalmente parte de una idea práctica: los problemas de crecimiento rara vez son solo de marketing o solo de software. Suelen vivir en el cruce entre cómo deciden tus clientes y cómo opera tu empresa.
-            </p>
-            <p class="muted">
-              Trabajamos de forma directa con dueños y responsables de negocio. No simulamos una agencia gigantesca ni vendemos herramientas que no necesitas: hablamos claro, distinguimos hechos de hipótesis y construimos sistemas que tu equipo sí adopta.
-            </p>
-            <a href="#proyectos" class="btn-outline">Conoce Capitalmente en sus proyectos</a>
-          </div>
+        <!-- Metodología adaptable en 5 etapas -->
+        <div class="method-strip" id="metodologia">
+          <span class="hud-tag">
+            <span class="hud-tag__box">METODOLOGÍA</span>
+            <span>Antes de construir, necesitamos entender · Ciclo iterativo</span>
+          </span>
+
+          <ol class="method-strip__grid">
+            <li class="method-box">
+              <div>
+                <span class="method-box__num">01 / INVESTIGAR</span>
+                <h3>Contexto</h3>
+                <p>Personas, operación real y necesidades detrás del problema.</p>
+              </div>
+              <span class="method-box__out">Mapa de contexto · Hallazgos</span>
+            </li>
+            <li class="method-box">
+              <div>
+                <span class="method-box__num">02 / DIAGNOSTICAR</span>
+                <h3>Causas</h3>
+                <p>Separar síntomas de causas raíz y priorizar oportunidades.</p>
+              </div>
+              <span class="method-box__out">Diagnóstico · Hipótesis</span>
+            </li>
+            <li class="method-box">
+              <div>
+                <span class="method-box__num">03 / DISEÑAR</span>
+                <h3>Solución</h3>
+                <p>Alcance, experiencia, arquitectura y criterios de evaluación.</p>
+              </div>
+              <span class="method-box__out">Blueprint · Prototipo · Roadmap</span>
+            </li>
+            <li class="method-box">
+              <div>
+                <span class="method-box__num">04 / CONSTRUIR</span>
+                <h3>Sistemas</h3>
+                <p>Desarrollo e implementación enfocados en adopción real.</p>
+              </div>
+              <span class="method-box__out">Interfaces · Código · Procesos</span>
+            </li>
+            <li class="method-box method-box--loop">
+              <div>
+                <span class="method-box__num">05 / OPTIMIZAR ↺</span>
+                <h3>Evidencia</h3>
+                <p>Medir, aprender y retroalimentar las etapas 01 y 02.</p>
+              </div>
+              <span class="method-box__out">Indicadores · Mejora continua</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. QUIÉN ESTÁ DETRÁS — RETRATO EDITORIAL B&N (Imagen #1 William & Hugo + diegogomes) -->
+    <section class="editorial-about" id="nosotros" data-chapter="05 / 07 — DIRECCIÓN" aria-labelledby="nosotros-title">
+      <p class="editorial-about__watermark" aria-hidden="true">Capitalmente</p>
+
+      <div class="wrap">
+        <div style="margin-bottom: 2.5rem;">
+          <span class="hud-tag">
+            <span class="hud-tag__box">05</span>
+            <span>Quién está detrás · Entender a las personas. Diseñar mejores sistemas.</span>
+          </span>
         </div>
 
-        <!-- Conocimiento + Canal informativo -->
-        <div id="conocimiento">
-          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem;">
-            <div>
-              <span class="pill-tag">Conocimiento <span class="pill-tag__dot" aria-hidden="true"></span> Criterio</span>
-              <h2 style="font-size: clamp(1.75rem, 3.2vw, 2.75rem); margin-top: 0.75rem;">Ideas para entender mejor tu negocio.</h2>
-            </div>
-            <p class="muted" style="font-size: 0.88rem; max-width: 44ch;">
-              Estrategia · Marketing y ventas · Psicología del consumidor · Diseño · Tecnología e IA · Datos · Operación.
+        <div class="editorial-about__grid">
+          <div class="editorial-col">
+            <h2 class="editorial-serif-name" id="nosotros-title">Dirección</h2>
+            <p class="editorial-role">Estrategia &amp; <em>Diseño de Sistemas</em></p>
+            <p class="editorial-copy">
+              Los problemas de crecimiento rara vez son solo de marketing o solo de código. Viven en el cruce entre <span class="hl-box">entender a las personas</span> y construir <span class="hl-box">sistemas que tu equipo adopta</span>.
             </p>
           </div>
 
-          <div class="articles-grid">
-            <article class="article-card">
-              <div>
-                <span class="article-card__meta">09.07.2026 · Operación e IA</span>
-                <h3>Automatizar sin estrategia solo escala el desorden</h3>
-              </div>
-              <p>Por qué digitalizar un proceso confuso multiplica retrabajos y qué revisar antes de automatizar.</p>
-            </article>
-
-            <article class="article-card">
-              <div>
-                <span class="article-card__meta">26.06.2026 · Ventas</span>
-                <h3>El peor competidor en ventas no siempre es otra empresa: muchas veces es la no decisión</h3>
-              </div>
-              <p>Cómo el riesgo percibido y la falta de claridad frenan a clientes que sí tienen la necesidad.</p>
-            </article>
-
-            <article class="article-card">
-              <div>
-                <span class="article-card__meta">23.06.2026 · Estrategia y caja</span>
-                <h3>El crecimiento no solo trae ingresos: también exige caja</h3>
-              </div>
-              <p>Relación entre ritmo comercial, capacidad operativa y liquidez al evaluar inversiones.</p>
-            </article>
-          </div>
-
-          <aside class="channel-strip" aria-label="Canal informativo de WhatsApp">
-            <div style="max-width: 58ch;">
-              <strong style="font-family: var(--font-display); font-size: 1.05rem;">Canal informativo de WhatsApp (complemento solo lectura)</strong>
-              <p class="muted" style="font-size: 0.9rem; margin-top: 0.2rem;">
-                Notas, artículos y herramientas prácticas conforme se publican. Tu número permanece privado y es independiente del contacto comercial.
-              </p>
-            </div>
-            <a href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y"
-               target="_blank" rel="noopener noreferrer"
-               class="btn-outline"
-               data-wa-channel
-               data-section-id="conocimiento"
-               data-cta-id="knowledge_whatsapp_channel"
-               data-cta-position="knowledge_strip">
-              Seguir canal informativo →
-            </a>
-          </aside>
-        </div>
-
-        <!-- Preguntas frecuentes (9 preguntas comerciales verificadas) -->
-        <div class="faq-wrap" id="faq">
           <div>
-            <span class="pill-tag">Preguntas <span class="pill-tag__dot" aria-hidden="true"></span> Frecuentes</span>
+            <figure class="portrait-frame">
+              <span class="portrait-handle portrait-handle--tl" aria-hidden="true"></span>
+              <span class="portrait-handle portrait-handle--tr" aria-hidden="true"></span>
+              <span class="portrait-handle portrait-handle--bl" aria-hidden="true"></span>
+              <span class="portrait-handle portrait-handle--br" aria-hidden="true"></span>
+              <img src="./assets/img/founder.jpg" alt="Fundador y director de Capitalmente" width="900" height="1000" loading="lazy" decoding="async">
+            </figure>
+            <p class="portrait-dims" aria-hidden="true">CAPITALMENTE · CDMX</p>
+          </div>
+
+          <div class="editorial-col editorial-col--right">
+            <p class="editorial-serif-name">Criterio</p>
+            <p class="editorial-role">Datos &amp; <em>Ejecución Directa</em></p>
+            <p class="editorial-copy">
+              Trabajamos directo con dueños y responsables de PyMEs: hablamos en español claro, <span class="hl-box">sin vender herramientas que no necesitas</span> y distinguiendo siempre hechos verificados de hipótesis.
+            </p>
+            <div style="margin-top: 0.75rem;">
+              <a href="#proyectos" class="btn btn--ghost btn--sm">Conoce Capitalmente en sus proyectos →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. CONOCIMIENTO Y PREGUNTAS FRECUENTES -->
+    <section class="knowledge-sec bg-hud-grid" id="conocimiento" data-chapter="06 / 07 — CRITERIO" aria-labelledby="conocimiento-title">
+      <div class="wrap">
+        <span class="hud-tag">
+          <span class="hud-tag__box">06</span>
+          <span>Conocimiento · Estrategia · Ventas · Consumidor · IA · Datos</span>
+        </span>
+        <h2 id="conocimiento-title" style="font-size: clamp(2rem, 4.5vw, 3.6rem); margin-top: 0.75rem;">
+          IDEAS PARA ENTENDER MEJOR TU NEGOCIO<span class="sq-dot" aria-hidden="true"></span>
+        </h2>
+
+        <div class="articles-grid">
+          <article class="article-box">
+            <div>
+              <span class="article-box__date">09.07.2026 · OPERACIÓN &amp; IA</span>
+              <h3>Automatizar sin estrategia solo escala el desorden</h3>
+            </div>
+            <p>Por qué digitalizar un proceso confuso multiplica retrabajos y qué revisar antes de incorporar automatizaciones.</p>
+          </article>
+
+          <article class="article-box">
+            <div>
+              <span class="article-box__date">26.06.2026 · VENTAS &amp; CONSUMIDOR</span>
+              <h3>El peor competidor en ventas no siempre es otra empresa: muchas veces es la no decisión</h3>
+            </div>
+            <p>Cómo la incertidumbre, el riesgo percibido y la falta de claridad frenan a clientes que sí tienen la necesidad.</p>
+          </article>
+
+          <article class="article-box">
+            <div>
+              <span class="article-box__date">23.06.2026 · ESTRATEGIA &amp; CAJA</span>
+              <h3>El crecimiento no solo trae ingresos: también exige caja</h3>
+            </div>
+            <p>Relación entre ritmo comercial, capacidad operativa y liquidez al evaluar nuevas inversiones.</p>
+          </article>
+        </div>
+
+        <aside class="channel-banner" aria-label="Canal informativo de WhatsApp">
+          <div style="max-width: 58ch;">
+            <strong style="font-family: var(--f-display); font-size: 1.05rem;">Canal informativo de WhatsApp (complemento solo lectura)</strong>
+            <p class="muted" style="font-size: 0.88rem; margin-top: 0.25rem;">
+              Publicamos notas, artículos y herramientas prácticas conforme avanzamos la biblioteca web. Tu número permanece privado y es independiente del contacto comercial.
+            </p>
+          </div>
+          <a href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn--ghost"
+             data-wa-channel data-section-id="conocimiento" data-cta-id="knowledge_whatsapp_channel" data-cta-position="knowledge_banner">
+            Seguir canal informativo ↗
+          </a>
+        </aside>
+
+        <!-- 9 Preguntas Frecuentes -->
+        <div class="faq-grid" id="faq">
+          <div>
+            <span class="hud-tag"><span class="hud-tag__box">FAQ</span><span>Claridad comercial</span></span>
             <h2 style="font-size: clamp(1.75rem, 3vw, 2.5rem); margin-top: 0.75rem;">Respuestas directas antes de empezar.</h2>
           </div>
 
           <div class="faq-list">
             <details class="faq-item" open>
               <summary><span>¿Con qué tipo de empresas trabaja Capitalmente?</span><span class="faq-item__plus" aria-hidden="true">+</span></summary>
-              <p>Principalmente con PyMEs que ya tienen clientes y operación activa y buscan mejorar organización, competitividad, medición o infraestructura digital.</p>
+              <p>Principalmente con PyMEs que ya tienen clientes y actividad comercial y buscan ordenar procesos, fortalecer ventas, medir resultados o construir infraestructura digital.</p>
             </details>
             <details class="faq-item">
               <summary><span>¿Necesito saber exactamente qué solución quiero contratar?</span><span class="faq-item__plus" aria-hidden="true">+</span></summary>
-              <p>No. Muchas empresas llegan con un problema comercial u operativo; primero entendemos la causa y definimos qué solución realmente conviene.</p>
+              <p>No. Muchas empresas llegan con un problema comercial u operativo; primero entendemos la causa y determinamos qué solución realmente conviene.</p>
             </details>
             <details class="faq-item">
               <summary><span>¿Puedo contratar únicamente el diseño o desarrollo de un sistema?</span><span class="faq-item__plus" aria-hidden="true">+</span></summary>
-              <p>Sí, cuando el problema y los requisitos están claros, haciendo siempre una revisión inicial para alinearlo a la operación real del negocio.</p>
+              <p>Sí, cuando el problema y los requisitos están claros, haciendo una revisión inicial para alinearlo con la operación real del negocio.</p>
             </details>
             <details class="faq-item">
               <summary><span>¿Cómo comienza un proyecto?</span><span class="faq-item__plus" aria-hidden="true">+</span></summary>
-              <p>Nos escribes por WhatsApp comercial, exploramos tu situación y determinamos si somos el socio adecuado y qué alcance conviene plantear.</p>
+              <p>Nos escribes por WhatsApp comercial, exploramos tu situación y determinamos si Capitalmente es el socio adecuado y qué alcance plantear.</p>
             </details>
             <details class="faq-item">
               <summary><span>¿Todos los proyectos requieren una aplicación?</span><span class="faq-item__plus" aria-hidden="true">+</span></summary>
-              <p>No. Recomendamos software, automatización o IA solo cuando existe una necesidad operativa o comercial que justifica construirlos.</p>
+              <p>No. Recomendamos software, automatización o IA únicamente cuando existe una necesidad operativa o comercial justificada.</p>
             </details>
             <details class="faq-item">
               <summary><span>¿Cómo se define el alcance?</span><span class="faq-item__plus" aria-hidden="true">+</span></summary>
-              <p>Según el problema prioritario, las fases necesarias y la capacidad de adopción de tu equipo, dividido en entregables claros y verificables.</p>
+              <p>Según el problema prioritario, las etapas necesarias y la capacidad de adopción de tu equipo, en fases claras y verificables.</p>
             </details>
             <details class="faq-item">
               <summary><span>¿Cómo se determina el costo?</span><span class="faq-item__plus" aria-hidden="true">+</span></summary>
-              <p>Cada propuesta se cotiza a medida según el alcance y etapas acordadas, sin paquetes genéricos ni condiciones ocultas.</p>
+              <p>Cada propuesta se cotiza a medida por escrito una vez acordado el alcance, sin tarifas genéricas ni paquetes cerrados.</p>
             </details>
             <details class="faq-item">
               <summary><span>¿Se puede trabajar de forma remota?</span><span class="faq-item__plus" aria-hidden="true">+</span></summary>
-              <p>Sí. Trabajamos de forma remota con empresas en México y Latinoamérica, acordando sesiones presenciales solo cuando un proyecto específico lo requiera.</p>
+              <p>Sí. Operamos de forma remota con empresas en México y Latinoamérica, ajustando sesiones presenciales solo cuando un proyecto lo requiera.</p>
             </details>
             <details class="faq-item">
               <summary><span>¿Qué sucede después de implementar una solución?</span><span class="faq-item__plus" aria-hidden="true">+</span></summary>
-              <p>Entregamos documentación y criterios de operación; según lo acordado en el alcance, puede incluirse seguimiento, medición e iteración posterior.</p>
+              <p>Entregamos documentación y criterios de operación; según el alcance acordado, puede incluirse medición, soporte e iteración continua.</p>
             </details>
           </div>
         </div>
       </div>
     </section>
 
-  </main>
+    <!-- 07. CONTACTO Y WORDMARK DE PARTÍCULAS (diegogomes.nl #signature) -->
+    <footer class="signature-sec" id="contacto" data-chapter="07 / 07 — CONTACTO">
+      <div class="sig-marquee" aria-hidden="true">
+        <div class="sig-marquee__track">
+          <span>Estrategia</span><span class="sig-marquee__dot">▪</span>
+          <span>Diseño</span><span class="sig-marquee__dot">▪</span>
+          <span>Sistemas</span><span class="sig-marquee__dot">▪</span>
+          <span>Datos</span><span class="sig-marquee__dot">▪</span>
+          <span>Estrategia</span><span class="sig-marquee__dot">▪</span>
+          <span>Diseño</span><span class="sig-marquee__dot">▪</span>
+          <span>Sistemas</span><span class="sig-marquee__dot">▪</span>
+          <span>Datos</span><span class="sig-marquee__dot">▪</span>
+        </div>
+      </div>
 
-  <!-- 06. CTA FINAL + FOOTER ESTILO SHORTSCUT (#FEFCF6) -->
-  <footer class="site-footer" id="contacto">
-    <div class="wrap">
-      <div class="footer-top">
-        <div>
-          <h2 class="footer-cta__title">¿Qué necesita resolver tu negocio?</h2>
+      <div class="wrap sig-body">
+        <div class="sig-avail">
+          <span class="sig-avail__sq" aria-hidden="true"></span>
+          <span>07 · Contacto comercial</span>
+          <span class="sig-avail__pill">PYMES MÉXICO &amp; LATAM</span>
+        </div>
 
+        <p class="muted" style="margin-top: 1rem; max-width: 56ch;">
+          ¿Qué necesita resolver tu negocio para dar el siguiente paso? Cuéntanos qué está pasando en tu empresa y exploremos si Capitalmente es el socio adecuado.
+        </p>
+
+        <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
+           target="_blank" rel="noopener noreferrer"
+           class="sig-cta-link"
+           data-wa-commercial
+           data-section-id="contacto"
+           data-cta-id="closing_whatsapp_commercial"
+           data-cta-position="closing_primary">
+          Hablemos de tu negocio ↗
+        </a>
+
+        <div class="sig-links">
           <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
              target="_blank" rel="noopener noreferrer"
-             class="footer-avatar-cta"
-             data-wa-commercial
-             data-section-id="footer_cta"
-             data-cta-id="closing_whatsapp_commercial"
-             data-cta-position="footer_avatar_cta">
-            <img src="./assets/img/founder.jpg" alt="" width="44" height="44" loading="lazy" aria-hidden="true">
-            <span>Hablemos de tu negocio</span>
+             class="sig-link-row"
+             data-wa-commercial data-section-id="footer" data-cta-id="footer_whatsapp_commercial" data-cta-position="footer">
+            <span>WA &nbsp;<strong>+52 55 5139 6193 (Comercial)</strong></span>
+            <span>↗</span>
           </a>
-
-          <p class="muted" style="font-size: 0.88rem; margin-top: 0.85rem; max-width: 44ch;">
-            Cuéntanos qué está pasando en tu empresa por WhatsApp comercial (+52 55 5139 6193) y exploremos si Capitalmente es el socio adecuado.
-          </p>
-
-          <div class="footer-alt-channel">
-            <span>¿Solo quieres seguir nuestras notas?</span>
-            <a href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y"
-               target="_blank" rel="noopener noreferrer"
-               data-wa-channel
-               data-section-id="footer"
-               data-cta-id="footer_whatsapp_channel"
-               data-cta-position="footer">
-              Canal informativo de WhatsApp →
-            </a>
-          </div>
+          <a href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y"
+             target="_blank" rel="noopener noreferrer"
+             class="sig-link-row"
+             data-wa-channel data-section-id="footer" data-cta-id="footer_whatsapp_channel" data-cta-position="footer">
+            <span>CH &nbsp;<strong>Canal informativo de WhatsApp</strong></span>
+            <span>↗</span>
+          </a>
+          <a href="./proyectos/steffshopper/" class="sig-link-row">
+            <span>01 &nbsp;<strong>Caso de estudio: SteffShopper</strong></span>
+            <span>↗</span>
+          </a>
+          <a href="./proyectos/virumi/" class="sig-link-row">
+            <span>02 &nbsp;<strong>Producto propio: Virumi</strong></span>
+            <span>↗</span>
+          </a>
         </div>
 
-        <div class="footer-cols">
-          <div>
-            <span class="pill-tag">Navegación</span>
-            <ul class="footer-col__list">
-              <li><a href="#top">Inicio</a></li>
-              <li><a href="#proyectos">Proyectos</a></li>
-              <li><a href="#soluciones">Soluciones</a></li>
-              <li><a href="#metodologia">Metodología</a></li>
-              <li><a href="#nosotros">Sobre nosotros</a></li>
-              <li><a href="#conocimiento">Conocimiento</a></li>
-            </ul>
-          </div>
+        <!-- Wordmark de partículas estilo diegogomes.nl -->
+        <div class="particle-brand">
+          <canvas class="particle-brand__canvas" id="particle-wordmark" width="1080" height="130" aria-label="Capitalmente"></canvas>
+          <p class="particle-brand__sub">DATOS PARA DECIDIR · SISTEMAS PARA CRECER</p>
+        </div>
 
-          <div>
-            <span class="pill-tag">Proyectos</span>
-            <ul class="footer-col__list">
-              <li><a href="./proyectos/steffshopper/">SteffShopper</a></li>
-              <li><a href="./proyectos/virumi/">Virumi</a></li>
-              <li><a href="#faq">Preguntas frecuentes</a></li>
-              <li><a href="./aviso-de-privacidad/">Aviso de privacidad</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-hq">
-            <span class="pill-tag">Ubicación</span>
-            <svg class="analog-clock" viewBox="0 0 64 64" role="img" aria-label="Reloj en vivo de Ciudad de México">
-              <circle cx="32" cy="32" r="30" fill="#E9E8E3" stroke="rgba(17,17,17,0.12)" stroke-width="1"/>
-              <line id="clock-hour" x1="32" y1="32" x2="32" y2="18" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
-              <line id="clock-min" x1="32" y1="32" x2="32" y2="12" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
-              <line id="clock-sec" x1="32" y1="36" x2="32" y2="10" stroke="#1D4ED8" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="32" cy="32" r="2.6" fill="#1D4ED8"/>
-            </svg>
-            <div>
-              <p class="footer-hq__city">Ciudad de México, MX</p>
-              <p class="footer-hq__time"><time id="cdmx-time">--:-- (GMT-6)</time></p>
-            </div>
-          </div>
+        <div class="sig-footer">
+          <span>&copy; 2026 CAPITALMENTE</span>
+          <span>CDMX <time id="cdmx-clock">--:--</time></span>
+          <a href="./aviso-de-privacidad/">Aviso de privacidad</a>
+          <a href="#top">Subir ↑</a>
         </div>
       </div>
+    </footer>
 
-      <!-- Wordmark monumental estilo Shortscut -->
-      <div class="footer-wordmark" aria-hidden="true">
-        <span class="footer-wordmark__sq">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 19 19 5M9 5h10v10"/>
-          </svg>
-        </span>
-        <span>capitalmente<sup style="font-size: 0.35em; vertical-align: super;">®</sup></span>
-      </div>
+  </main>
 
-      <div class="footer-bar">
-        <a href="#top">Subir al inicio ↑</a>
-        <span>&copy; 2026 Capitalmente — Datos para decidir. Sistemas para crecer.</span>
-        <a href="./aviso-de-privacidad/">Aviso de privacidad</a>
-      </div>
-    </div>
-  </footer>
+  <!-- Barra de progreso HUD fija inferior (diegogomes.nl) -->
+  <div class="hud-status-bar" aria-hidden="true">
+    <div class="hud-status-bar__progress" id="hud-progress"></div>
+    <span class="hud-status-bar__chapter" id="hud-chapter">01 / 07 — IDENTIDAD</span>
+    <span class="hud-status-bar__coords">CDMX 19.43N 99.13W</span>
+  </div>
 
-  <script defer src="./assets/js/main.js?v=20261208b"></script>
+  <script defer src="./assets/js/main.js?v=20261208c"></script>
 </body>
 </html>

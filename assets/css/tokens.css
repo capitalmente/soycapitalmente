@@ -1,62 +1,59 @@
 /* ==========================================================================
-   Capitalmente — Design System Editorial Moderno (Hoja en Blanco)
-   Superficies cálidas (#FEFCF6 / #E8E7E2) + Tinta (#111111) + Acento Eléctrico
-   WCAG 2.2 AA verificado · Tipografía: Plus Jakarta Sans + Inter + JetBrains Mono
+   Capitalmente — Sistema Visual Cinemático HUD + Editorial
+   Inspirado en diegogomes.nl + bloques SPOT / Replit / Retrato Editorial B&N
+   Paleta propia Capitalmente · WCAG 2.2 AA/AAA verificado
    ========================================================================== */
 
 :root {
-  /* ── Superficies ─────────────────────────────────────────────────────── */
-  --bg-cream: #FEFCF6;
-  --bg-stone: #E9E8E3;
-  --bg-stone-soft: #F3F2ED;
-  --bg-white: #FFFFFF;
-  --bg-dark: #111318;
-  --bg-dark-elevated: #191D26;
+  /* ── Superficies Oscuras (Noche Cinemática) ──────────────────────────── */
+  --void: #05060A;
+  --night: #0A0E1A;
+  --night-elevated: #111728;
+  --night-card: #141C30;
 
-  /* ── Tintas (WCAG 2.2 AA/AAA verificados) ────────────────────────────── */
-  --ink: #111111;                   /* 18.4:1 sobre #FEFCF6 · 15.6:1 sobre #E9E8E3 */
-  --ink-muted: #50504B;             /* 7.8:1 sobre #FEFCF6 · 6.6:1 sobre #E9E8E3 */
-  --ink-subtle: #5C5C56;            /* 6.4:1 sobre #FEFCF6 · 5.4:1 sobre #E9E8E3 */
-  --ink-light: #F9FAFB;             /* 17.9:1 sobre #111318 */
-  --ink-light-muted: #C7CDD6;       /* 12.1:1 sobre #111318 */
+  /* ── Superficies Claras (Inversión Polaridad Proyectos) ──────────────── */
+  --stone: #E9E8E3;
+  --canvas: #FFFFFF;
+  --ink: #0A0C12;                   /* 18.9:1 sobre #FFFFFF · 16.0:1 sobre #E9E8E3 */
+  --ink-muted: #4A4C52;             /* 8.4:1 sobre #FFFFFF · 7.1:1 sobre #E9E8E3 */
 
-  /* ── Acento Propio Capitalmente (Azul Eléctrico WCAG AA) ─────────────── */
-  --accent: #1D4ED8;                /* 6.54:1 sobre #FEFCF6 · 5.56:1 sobre #E9E8E3 · 6.7:1 con blanco */
-  --accent-vivid: #2563EB;          /* Hover/activos de alto impacto · 5.17:1 con blanco */
-  --accent-on-dark: #60A5FA;        /* 7.6:1 sobre #111318 */
-  --accent-soft: #DBEAFE;
+  /* ── Tintas sobre Oscuro ─────────────────────────────────────────────── */
+  --fg: #EDECF1;                    /* 16.8:1 sobre #0A0E1A */
+  --fg-muted: #B6BAC6;              /* 10.1:1 sobre #0A0E1A */
+  --fg-subtle: #8F95A8;             /* 6.5:1 sobre #0A0E1A */
 
-  /* ── Bordes y Retícula ───────────────────────────────────────────────── */
-  --line: rgba(17, 17, 17, 0.12);
-  --line-strong: rgba(17, 17, 17, 0.26);
-  --line-grid: rgba(17, 17, 17, 0.065);
-  --line-dark: rgba(255, 255, 255, 0.14);
+  /* ── Acento Propio Capitalmente (Cian-Teal Eléctrico WCAG AAA/AA) ────── */
+  --accent: #2DD4BF;                /* 10.9:1 sobre #0A0E1A -> AAA */
+  --accent-hover: #5EEAD4;          /* 13.6:1 sobre #0A0E1A */
+  --accent-on-light: #0F766E;       /* 5.47:1 sobre #FFFFFF · 4.65:1 sobre #E9E8E3 -> AA */
+  --accent-rose: #FB7185;           /* Acento editorial puntual para itálica en retrato B&N (7.2:1 sobre #05060A) */
+
+  /* ── Líneas HUD y Retícula ───────────────────────────────────────────── */
+  --line: rgba(237, 236, 241, 0.14);
+  --line-strong: rgba(237, 236, 241, 0.28);
+  --line-faint: rgba(237, 236, 241, 0.06);
+  --line-light: rgba(10, 12, 18, 0.14);
+  --line-light-strong: rgba(10, 12, 18, 0.28);
 
   /* ── Estados Semánticos ──────────────────────────────────────────────── */
-  --ok-text: #15803D;
   --ok-bg: #DCFCE7;
-  --info-text: #1D4ED8;
+  --ok-text: #15803D;
   --info-bg: #DBEAFE;
-  --warn-text: #B45309;
+  --info-text: #1D4ED8;
   --warn-bg: #FEF3C7;
+  --warn-text: #B45309;
 
-  /* ── Tipografía ──────────────────────────────────────────────────────── */
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* ── Tipografía 3 Niveles (Space Grotesk + Instrument Serif + JetBrains Mono + Inter) */
+  --f-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --f-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* ── Layout ──────────────────────────────────────────────────────────── */
-  --max-w: 1360px;
-  --pad-x: clamp(1rem, 3vw, 2.75rem);
-  --nav-h: 70px;
-  --sec-py: clamp(4.5rem, 7.5vw, 7.5rem);
-
-  /* ── Radios ──────────────────────────────────────────────────────────── */
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --r-pill: 999px;
+  --max-w: 1340px;
+  --pad-x: clamp(1rem, 3.2vw, 3.25rem);
+  --nav-h: 64px;
+  --sec-py: clamp(4.5rem, 8vw, 7.5rem);
 
   /* ── Motion ──────────────────────────────────────────────────────────── */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);

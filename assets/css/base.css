@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Capitalmente — Reset Semántico y Tipografía Editorial
+   Capitalmente — Reset Semántico, Retícula 3D y HUD Perimetral
    ========================================================================== */
 
 *,
@@ -17,11 +17,11 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--f-body);
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--ink);
-  background: var(--bg-cream);
+  color: var(--fg);
+  background: var(--void);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -30,6 +30,7 @@ body {
 img,
 picture,
 svg,
+canvas,
 video {
   display: block;
   max-width: 100%;
@@ -69,12 +70,17 @@ button {
 }
 
 code {
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  padding: 0.1em 0.35em;
-  border-radius: 4px;
-  background: var(--bg-stone);
-  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.38em;
+  border-radius: 3px;
+  background: rgba(237, 236, 241, 0.08);
+  border: 1px solid var(--line);
+}
+
+.is-light code {
+  background: rgba(10, 12, 18, 0.07);
+  border-color: var(--line-light);
 }
 
 h1,
@@ -82,9 +88,9 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--f-display);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   color: inherit;
 }
 
@@ -93,8 +99,8 @@ h4 {
   outline-offset: 3px;
 }
 
-.is-dark :focus-visible {
-  outline-color: var(--accent-on-dark);
+.is-light :focus-visible {
+  outline-color: var(--accent-on-light);
 }
 
 .skip-link {
@@ -103,11 +109,11 @@ h4 {
   left: 1rem;
   z-index: 300;
   padding: 0.7rem 1.2rem;
-  background: var(--ink);
-  color: var(--bg-white);
-  border-radius: var(--r-xs);
-  font-size: 0.875rem;
-  font-weight: 600;
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .skip-link:focus {
@@ -121,56 +127,111 @@ h4 {
   padding-inline: var(--pad-x);
 }
 
-.band-cream {
-  background: var(--bg-cream);
-  color: var(--ink);
+/* Punto cuadrado característico (estilo diegogomes.nl) */
+.sq-dot {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  background: var(--accent);
+  margin-left: 0.08em;
+  vertical-align: baseline;
 }
 
-.band-stone {
-  background: var(--bg-stone);
-  color: var(--ink);
+.is-light .sq-dot {
+  background: var(--accent-on-light);
 }
 
-.band-dark {
-  background: var(--bg-dark);
-  color: var(--ink-light);
+/* Etiqueta HUD de capítulo [ 04 ] SERVICIOS */
+.hud-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
 }
 
-.muted {
+.hud-tag__box {
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+}
+
+.is-light .hud-tag {
   color: var(--ink-muted);
 }
 
-.is-dark .muted {
-  color: var(--ink-light-muted);
-}
-
-/* Badge píldora monoespaciada (estilo shortscut OUR • REEL / STORYTELLING) */
-.pill-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.24rem 0.7rem;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  line-height: 1.2;
+.is-light .hud-tag__box {
+  border-color: var(--line-light-strong);
   color: var(--ink);
-  white-space: nowrap;
 }
 
-.pill-tag__dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
+/* Fondo con retícula arquitectónica 3D sutil (diegogomes.nl) */
+.bg-hud-grid {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(60% 50% at 50% 30%, rgba(45, 212, 191, 0.08), transparent 70%),
+    linear-gradient(var(--line-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-faint) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px, 72px 72px;
 }
 
-.accent-text {
-  color: var(--accent);
+/* Marco perimetral HUD con crucetas + en las 4 esquinas (solo escritorio) */
+.hud-frame {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hud-frame {
+    display: block;
+    position: fixed;
+    inset: 14px;
+    border: 1px solid rgba(237, 236, 241, 0.07);
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  .hud-cross {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+  }
+
+  .hud-cross::before,
+  .hud-cross::after {
+    content: "";
+    position: absolute;
+    background: rgba(237, 236, 241, 0.35);
+  }
+
+  .hud-cross::before {
+    left: 5px;
+    top: 0;
+    width: 1px;
+    height: 11px;
+  }
+
+  .hud-cross::after {
+    top: 5px;
+    left: 0;
+    width: 11px;
+    height: 1px;
+  }
+
+  .hud-cross--tl { top: -6px; left: -6px; }
+  .hud-cross--tr { top: -6px; right: -6px; }
+  .hud-cross--bl { bottom: -6px; left: -6px; }
+  .hud-cross--br { bottom: -6px; right: -6px; }
+}
+
+.muted {
+  color: var(--fg-muted);
+}
+
+.is-light .muted {
+  color: var(--ink-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

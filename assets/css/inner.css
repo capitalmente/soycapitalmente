@@ -5,7 +5,6 @@
 .inner-hero {
   padding-top: calc(var(--nav-h) + clamp(2.5rem, 5vw, 4rem));
   padding-bottom: clamp(3rem, 5vw, 4.5rem);
-  background: var(--bg-cream);
   border-bottom: 1px solid var(--line);
 }
 
@@ -13,10 +12,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
+  gap: 0.5rem;
+  font-family: var(--f-mono);
   font-size: 0.74rem;
-  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
   margin-bottom: 1.25rem;
 }
 
@@ -30,16 +31,16 @@
 }
 
 .inner-hero h1 {
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
-  line-height: 1.02;
-  margin-top: 0.75rem;
+  font-size: clamp(2.4rem, 5.8vw, 4.8rem);
+  line-height: 0.98;
+  margin-top: 0.85rem;
 }
 
 .inner-hero__lead {
   margin-top: 1rem;
   max-width: 58ch;
-  font-size: 1.1rem;
-  color: var(--ink-muted);
+  font-size: 1.08rem;
+  color: var(--fg-muted);
 }
 
 .inner-facts {
@@ -58,23 +59,30 @@
 }
 
 .inner-facts dt {
-  font-family: var(--font-mono);
+  font-family: var(--f-mono);
   font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  color: var(--fg-subtle);
 }
 
 .inner-facts dd {
   margin-top: 0.25rem;
-  font-family: var(--font-display);
+  font-family: var(--f-display);
   font-weight: 700;
   font-size: 1rem;
+  color: var(--fg);
 }
 
 .case-block {
-  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
   border-bottom: 1px solid var(--line);
+}
+
+.case-block--stone {
+  background: var(--stone);
+  color: var(--ink);
+  border-bottom-color: var(--line-light);
 }
 
 .case-grid {
@@ -93,7 +101,7 @@
 .case-grid h2 {
   font-size: clamp(1.5rem, 2.5vw, 2.2rem);
   line-height: 1.1;
-  margin-top: 0.5rem;
+  margin-top: 0.65rem;
 }
 
 .case-prose {
@@ -101,10 +109,18 @@
   flex-direction: column;
   gap: 1rem;
   max-width: 66ch;
+  color: var(--fg-muted);
+}
+
+.is-light .case-prose {
   color: var(--ink-muted);
 }
 
 .case-prose strong {
+  color: var(--fg);
+}
+
+.is-light .case-prose strong {
   color: var(--ink);
 }
 
@@ -126,13 +142,20 @@
   top: 0.65rem;
   width: 6px;
   height: 6px;
-  border-radius: 50%;
   background: var(--accent);
 }
 
+.is-light .case-prose li::before {
+  background: var(--accent-on-light);
+}
+
 .status-table {
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line);
   margin-top: 0.5rem;
+}
+
+.is-light .status-table {
+  border-top-color: var(--line-light-strong);
 }
 
 .status-table__row {
@@ -144,6 +167,10 @@
   align-items: baseline;
 }
 
+.is-light .status-table__row {
+  border-bottom-color: var(--line-light);
+}
+
 @media (min-width: 720px) {
   .status-table__row {
     grid-template-columns: 13rem 9.5rem 1fr;
@@ -152,22 +179,27 @@
 }
 
 .status-table__area {
-  font-family: var(--font-display);
+  font-family: var(--f-display);
   font-weight: 700;
+  color: var(--fg);
+}
+
+.is-light .status-table__area {
   color: var(--ink);
 }
 
 .notice-box {
   padding: 1.25rem 1.5rem;
-  border-radius: var(--r-sm);
-  background: var(--bg-stone);
+  border: 1px solid var(--line-strong);
   border-left: 3px solid var(--accent);
+  background: rgba(237, 236, 241, 0.04);
   font-size: 0.92rem;
-  color: var(--ink-muted);
 }
 
-.notice-box strong {
-  color: var(--ink);
+.is-light .notice-box {
+  border-color: var(--line-light-strong);
+  border-left-color: var(--accent-on-light);
+  background: var(--canvas);
 }
 
 .virumi-gallery {
@@ -184,10 +216,9 @@
 }
 
 .virumi-fig {
-  border-radius: var(--r-md);
-  overflow: hidden;
   border: 1px solid var(--line);
-  background: var(--bg-white);
+  background: var(--night-elevated);
+  overflow: hidden;
 }
 
 .virumi-fig__stage {
@@ -207,8 +238,9 @@
 
 .virumi-fig figcaption {
   padding: 0.75rem 1rem;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  color: var(--fg-muted);
   border-top: 1px solid var(--line);
 }
 
@@ -218,12 +250,12 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  color: var(--ink-muted);
+  color: var(--fg-muted);
 }
 
 .legal-body h2 {
   font-size: 1.35rem;
-  color: var(--ink);
+  color: var(--fg);
   margin-top: 1.5rem;
 }
 
