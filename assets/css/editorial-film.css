@@ -116,18 +116,25 @@
  .film-flow .film-flow-item:nth-child(n){grid-column:auto;grid-row:auto}
 }
 
-/* A human whorl opens into five paths across the hero. */
-.film-hero{position:relative;isolation:isolate;overflow:hidden}
+
+/* The fixed square marks the intervention; nine planes open around it. */
+.film-hero{--ink:#161414;--paper:#f5f2eb;--lime:#ff573d;position:relative;isolation:isolate;overflow:hidden}
 .film-hero .film-hero-inner{position:static;isolation:auto}
-.film-hero .film-hero-image{position:absolute;z-index:-1;inset:0 0 0 auto;width:63%;display:flex;align-items:center;overflow:hidden;pointer-events:none}
-.film-hero .film-hero-image img{width:110%;max-width:none;height:auto;aspect-ratio:1120/744;object-fit:contain;margin-left:-4%}
-.film-hero .film-eyebrow,.film-hero .film-signature{position:relative}
+.film-hero .film-eyebrow{color:var(--paper);border-color:#57514c}
+.film-hero .film-signature{border-color:#57514c}
+.breakpoint-art{position:absolute;inset:8% 0 8% auto;width:50%;display:grid;place-items:center;perspective:1100px;pointer-events:none}
+.breakpoint-stack{width:min(28vw,40vh,25rem);aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(9deg) rotateY(-16deg) rotateZ(-7deg)}
+.breakpoint-stack i{position:absolute;inset:0;border:clamp(2px,.24vw,4px) solid #ff573d;transform-origin:6% 94%;transform:translateZ(calc(var(--layer) * 5px)) rotateZ(calc(var(--layer) * 2.25deg)) skewY(calc(var(--layer) * -.65deg))}
+.breakpoint-stack b{position:absolute;bottom:10%;right:11%;width:13%;aspect-ratio:1;background:#ff573d;transform:translateZ(42px)}
 @media(min-width:801px){
  .film-hero-inner{min-height:clamp(36rem,75svh,52rem);align-content:space-between}
  .film-hero .film-hero-copy{grid-row:3;max-width:42ch}
- .film-hero .film-hero-image{mask-image:linear-gradient(90deg,transparent,#000 19%)}
+}
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+ .breakpoint-stack i{animation:open-frames 1.55s cubic-bezier(.18,.72,.17,1) both}
+ @keyframes open-frames{from{transform:translateZ(0) rotateZ(0) skewY(0)}}
 }
 @media(max-width:800px){
- .film-hero .film-hero-image{position:relative;inset:auto;grid-row:3;width:calc(100% + var(--pad-x));height:clamp(11rem,56vw,20rem);z-index:0;justify-self:start}
- .film-hero .film-hero-image img{width:100%;margin:0}
+ .breakpoint-art{position:relative;grid-column:1;grid-row:3;inset:auto;width:100%;height:clamp(12rem,52vw,18rem)}
+ .breakpoint-stack{width:clamp(7rem,30vw,11rem);margin-right:5%}
 }
