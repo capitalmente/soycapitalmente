@@ -54,6 +54,17 @@ const fs = require('node:fs');
         await page.locator('#capacidad-4').scrollIntoViewIfNeeded();
         await page.waitForFunction(()=>document.querySelector('#capacidad-4 .xp-art').classList.contains('motion-enter'));
       }
+      if(await page.locator('.studio-lab').count()){
+        await page.locator('.lab-choice').nth(3).click();
+        if(await page.locator('.lab-choice').nth(3).getAttribute('aria-pressed')!=='true') errors.push('Lab selection failed');
+        if(await page.locator('.lab-panel a').getAttribute('href')!=='#capacidad-4') errors.push('Lab link failed');
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await page.waitForFunction(()=>document.querySelector('#studio-pause').disabled);
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.waitForFunction(()=>!document.querySelector('#studio-pause').disabled);
+        await page.locator('#studio-pause').click();
+        if(await page.locator('#studio-pause').getAttribute('aria-pressed')!=='true') errors.push('Hero pause failed');
+      }
       reports.push({width,checks,errors,violations});
       failed ||= checks.scrollWidth > width || checks.h1 !== 1 || checks.brokenImages.length > 0 || checks.missingAnchors.length > 0 || errors.length > 0 || violations.some(v=>['critical','serious'].includes(v.impact));
       console.log(JSON.stringify(reports[reports.length-1]));

@@ -1,7 +1,7 @@
 name: Editorial preview QA
 on:
   push:
-    branches: ['redesign/editorial-home', 'redesign/expressive-studio', 'redesign/motion-ux']
+    branches: ['redesign/editorial-home', 'redesign/expressive-studio', 'redesign/motion-ux', 'redesign/studio-lab']
   pull_request:
     branches: [main]
 permissions:
