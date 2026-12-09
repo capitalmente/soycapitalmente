@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Capitalmente — Base, Reset Semántico y Tipografía Editorial
+   Capitalmente — Base, Reset Semántico y Tipografía de 3 Niveles
    ========================================================================== */
 
 *,
@@ -70,13 +70,26 @@ button {
 }
 
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.875em;
-  padding: 0.1em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.12em 0.38em;
   border-radius: var(--r-xs);
   background: var(--surface);
   border: 1px solid var(--border-light);
   color: var(--text-primary);
+}
+
+/* ── Barra de progreso superior (2px, sin scroll hijacking) ────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--accent-on-dark);
+  z-index: 120;
+  pointer-events: none;
+  transition: width 60ms linear;
 }
 
 /* ── Jerarquía Tipográfica ─────────────────────────────────────────────── */
@@ -93,26 +106,34 @@ h4 {
 
 h1 {
   font-size: var(--fs-h1);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 h2 {
   font-size: var(--fs-h2);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.07;
+  letter-spacing: -0.028em;
 }
 
 h3 {
   font-size: var(--fs-h3);
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
 }
 
 h4 {
   font-size: var(--fs-h4);
   line-height: 1.3;
   letter-spacing: -0.01em;
+}
+
+.h2-muted {
+  color: var(--text-headline-muted);
+}
+
+.is-dark .h2-muted {
+  color: var(--text-on-dark-subtle);
 }
 
 .lead {
@@ -131,14 +152,25 @@ h4 {
   color: var(--text-on-dark-muted);
 }
 
+/* Etiqueta técnica entre paréntesis en JetBrains Mono */
 .eyebrow {
   display: inline-block;
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+.eyebrow::before {
+  content: "( ";
+  opacity: 0.65;
+}
+
+.eyebrow::after {
+  content: " )";
+  opacity: 0.65;
 }
 
 .is-dark .eyebrow {
@@ -164,7 +196,7 @@ h4 {
   background: var(--brand-primary);
   color: var(--canvas);
   border: 2px solid var(--accent-on-dark);
-  border-radius: var(--r-xs);
+  border-radius: var(--r-pill);
   font-weight: 600;
   font-size: var(--fs-sm);
 }
@@ -213,6 +245,11 @@ h4 {
   color: var(--text-on-dark);
 }
 
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(11, 18, 32, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
 /* ── Retícula Base de 12 / 8 / 4 Columnas ──────────────────────────────── */
 .grid-12 {
   display: grid;
@@ -243,7 +280,6 @@ h4 {
   min-width: 0;
 }
 
-/* ── Respeto Estricto a Movimiento Reducido ────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

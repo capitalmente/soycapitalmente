@@ -1,45 +1,50 @@
 /* ==========================================================================
-   Capitalmente — Design System Tokens
-   Dirección: Arquitectura Modular Humana — El Taller de Crecimiento Real
-   Base: #0B1220 · #FFFFFF · #F3F4F6 · Acento Teal verificado WCAG 2.2 AA
-   Tipografía: Space Grotesk + Inter · Escala de espaciado base 4px/8px
+   Capitalmente — Design System Moderno (Fusión Editorial + Producto Vivo)
+   Identidad propia: #0B1220 · #FFFFFF · #F5F5F3 · Teal WCAG AA (#0F766E / #2DD4BF)
+   Tipografía 3 niveles: Space Grotesk + Inter + JetBrains Mono
    ========================================================================== */
 
 :root {
   /* ── Identidad y Superficies ─────────────────────────────────────────── */
   --brand-primary: #0B1220;
-  --brand-primary-elevated: #131D31;
-  --brand-primary-subtle: #1B2740;
+  --brand-primary-elevated: #111A2E;
+  --brand-primary-subtle: #19253F;
 
   --canvas: #FFFFFF;
-  --surface: #F3F4F6;
-  --surface-subtle: #F8FAFC;
+  --surface: #F5F5F3;
+  --surface-subtle: #FAFAF9;
 
   /* ── Tintas (Contrastes verificados WCAG 2.2 AA / AAA) ───────────────── */
-  --text-primary: #0B1220;          /* 18.6:1 sobre #FFFFFF · 16.9:1 sobre #F3F4F6 */
-  --text-secondary: #475569;        /* 7.58:1 sobre #FFFFFF · 6.87:1 sobre #F3F4F6 (ajustado desde #64748B que fallaba 4.31:1 en #F3F4F6) */
-  --text-tertiary: #526075;         /* 6.18:1 sobre #FFFFFF · 5.60:1 sobre #F3F4F6 */
+  --text-primary: #0B1220;          /* 18.72:1 sobre #FFFFFF */
+  --text-secondary: #475569;        /* 7.58:1 sobre #FFFFFF · 6.95:1 sobre #F5F5F3 */
+  --text-tertiary: #526075;         /* 6.18:1 sobre #FFFFFF */
+  --text-headline-muted: #5C6678;   /* 5.65:1 sobre #FFFFFF (bicromático accesible) */
 
-  --text-on-dark: #F8FAFC;          /* 18.1:1 sobre #0B1220 */
-  --text-on-dark-muted: #CBD5E1;    /* 12.6:1 sobre #0B1220 */
-  --text-on-dark-subtle: #94A3B8;   /* 7.12:1 sobre #0B1220 */
+  --text-on-dark: #F8FAFC;          /* 17.89:1 sobre #0B1220 */
+  --text-on-dark-muted: #CBD5E1;    /* 12.61:1 sobre #0B1220 */
+  --text-on-dark-subtle: #94A3B8;   /* 7.30:1 sobre #0B1220 */
 
-  /* ── Acento Funcional (Teal ajustado de #0D9488 -> #0F766E para >=4.5:1) */
-  --accent: #0F766E;                /* 5.44:1 con texto #FFFFFF y sobre #FFFFFF · 4.93:1 sobre #F3F4F6 */
-  --accent-hover: #115E59;          /* 7.39:1 con texto #FFFFFF */
-  --accent-active: #134E4A;         /* 9.21:1 con texto #FFFFFF */
-  --accent-soft: #CCFBF1;           /* Fondo suave decorativo/estado con texto #134E4A */
-  --accent-soft-ink: #115E59;       /* 6.64:1 sobre #CCFBF1 */
-  --accent-on-dark: #2DD4BF;        /* 10.8:1 sobre #0B1220 -> AAA */
+  /* ── Acento Funcional Capitalmente (Teal WCAG AA/AAA) ────────────────── */
+  --accent: #0F766E;                /* 5.47:1 con #FFFFFF · 5.02:1 sobre #F5F5F3 */
+  --accent-hover: #115E59;          /* 7.39:1 con #FFFFFF */
+  --accent-active: #134E4A;         /* 9.21:1 con #FFFFFF */
+  --accent-soft: #CCFBF1;
+  --accent-soft-ink: #115E59;
+  --accent-on-dark: #2DD4BF;        /* 10.06:1 sobre #0B1220 -> AAA */
   --accent-on-dark-hover: #5EEAD4;  /* 13.4:1 sobre #0B1220 */
 
-  /* ── Bordes y Divisores ──────────────────────────────────────────────── */
-  --border-light: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --border-dark: rgba(248, 250, 252, 0.14);
-  --border-dark-strong: rgba(248, 250, 252, 0.28);
+  /* ── Bloques editoriales suaves (tarjetas bicolores con tinta #0B1220) ─ */
+  --card-mint: #CCFBF1;             /* #0B1220 sobre #CCFBF1 = 16.4:1 AAA */
+  --card-slate: #E2E8F0;            /* #0B1220 sobre #E2E8F0 = 15.2:1 AAA */
+  --card-sand: #FEF3C7;             /* #0B1220 sobre #FEF3C7 = 16.9:1 AAA */
 
-  /* ── Estados Semánticos (No decorativos) ─────────────────────────────── */
+  /* ── Bordes y Divisores ──────────────────────────────────────────────── */
+  --border-light: #E6E6E1;
+  --border-strong: #D4D4CE;
+  --border-dark: rgba(248, 250, 252, 0.13);
+  --border-dark-strong: rgba(248, 250, 252, 0.26);
+
+  /* ── Estados Semánticos ──────────────────────────────────────────────── */
   --state-success: #15803D;
   --state-success-bg: #DCFCE7;
   --state-success-dark: #4ADE80;
@@ -63,49 +68,52 @@
   --focus-light: #0F766E;
   --focus-dark: #2DD4BF;
 
-  /* ── Tipografía (Space Grotesk + Inter) ──────────────────────────────── */
+  /* ── Tipografía de 3 Niveles (Space Grotesk + Inter + JetBrains Mono) ── */
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --fs-h1: clamp(2.25rem, 1.35rem + 2.8vw, 4.125rem);      /* 36px -> 66px */
-  --fs-h2: clamp(1.75rem, 1.15rem + 1.9vw, 3rem);          /* 28px -> 48px */
-  --fs-h3: clamp(1.375rem, 1.15rem + 0.65vw, 1.75rem);     /* 22px -> 28px */
-  --fs-h4: clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem);     /* 18px -> 22px */
-  --fs-lead: clamp(1.0625rem, 1rem + 0.28vw, 1.25rem);     /* 17px -> 20px */
-  --fs-body: 1rem;                                         /* 16px */
-  --fs-sm: 0.9375rem;                                      /* 15px */
-  --fs-xs: 0.8125rem;                                      /* 13px */
+  --fs-h1: clamp(2.45rem, 1.35rem + 3.8vw, 4.9rem);         /* 39px -> 78px */
+  --fs-h2: clamp(1.85rem, 1.15rem + 2.2vw, 3.25rem);        /* 30px -> 52px */
+  --fs-h3: clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem);       /* 22px -> 28px */
+  --fs-h4: clamp(1.125rem, 1.05rem + 0.3vw, 1.375rem);      /* 18px -> 22px */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.28vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.9375rem;
+  --fs-xs: 0.8125rem;
 
-  /* ── Escala de Espaciado (4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 128) */
-  --sp-1: 0.25rem;   /* 4px */
-  --sp-2: 0.5rem;    /* 8px */
-  --sp-3: 0.75rem;   /* 12px */
-  --sp-4: 1rem;      /* 16px */
-  --sp-6: 1.5rem;    /* 24px */
-  --sp-8: 2rem;      /* 32px */
-  --sp-10: 2.5rem;   /* 40px */
-  --sp-12: 3rem;     /* 48px */
-  --sp-16: 4rem;     /* 64px */
-  --sp-20: 5rem;     /* 80px */
-  --sp-24: 6rem;     /* 96px */
-  --sp-32: 8rem;     /* 128px */
+  /* ── Escala de Espaciado ─────────────────────────────────────────────── */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
 
   /* ── Retícula y Layout ───────────────────────────────────────────────── */
   --container-max: 1320px;
   --reading-max: 68ch;
   --pad-x: clamp(1rem, 3vw, 3rem);
-  --header-h: 72px;
-  --sec-py: clamp(3.5rem, 6.5vw, 7rem);
+  --header-h: 76px;
+  --sec-py: clamp(4rem, 7vw, 7.5rem);
 
-  /* ── Radios Arquitectónicos (Moderados, no redondeo indiscriminado) ───── */
-  --r-xs: 4px;
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
+  /* ── Radios Modernos ─────────────────────────────────────────────────── */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
 
-  /* ── Motion Funcional (150-300ms UI, sin scroll hijacking) ───────────── */
+  /* ── Motion Funcional ────────────────────────────────────────────────── */
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --dur-fast: 150ms;
-  --dur-base: 220ms;
-  --dur-editorial: 360ms;
+  --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-editorial: 380ms;
 }

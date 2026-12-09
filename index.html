@@ -25,12 +25,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./assets/css/tokens.css?v=20261207a">
-  <link rel="stylesheet" href="./assets/css/base.css?v=20261207a">
-  <link rel="stylesheet" href="./assets/css/components.css?v=20261207a">
-  <link rel="stylesheet" href="./assets/css/sections.css?v=20261207a">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=20261208a">
+  <link rel="stylesheet" href="./assets/css/base.css?v=20261208a">
+  <link rel="stylesheet" href="./assets/css/components.css?v=20261208a">
+  <link rel="stylesheet" href="./assets/css/sections.css?v=20261208a">
 
   <script type="application/ld+json">
   {
@@ -66,11 +66,12 @@
 <body data-page-type="home">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K8K9L62M" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- HEADER Y NAVEGACIÓN PRINCIPAL -->
+  <!-- HEADER FLOTANTE PÍLDORA -->
   <header class="site-header">
-    <div class="wrap header-bar">
+    <div class="header-bar is-dark">
       <a href="./" class="brand-lockup" aria-label="Capitalmente — Volver al inicio">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>Capitalmente</span>
@@ -87,7 +88,7 @@
       <div class="header-actions">
         <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
            target="_blank" rel="noopener noreferrer"
-           class="btn btn--primary btn--sm header-cta"
+           class="btn btn--primary-on-dark btn--sm header-cta"
            data-wa-commercial
            data-section-id="header"
            data-cta-id="header_whatsapp_commercial"
@@ -147,146 +148,198 @@
 
   <main id="contenido">
 
-    <!-- SECCIÓN 01 — HERO -->
-    <section class="hero band-canvas" id="inicio" aria-labelledby="hero-title">
-      <div class="wrap grid-12">
-        <div class="hero__copy">
-          <span class="eyebrow">Estrategia · Diseño · Tecnología · Datos</span>
+    <!-- SECCIÓN 01 — HERO MODERNO (CONSTELACIÓN + TITULAR BICROMÁTICO + DUAL-WINDOW PEEK) -->
+    <section class="hero is-dark" id="inicio" aria-labelledby="hero-title">
+      <canvas class="hero__canvas" id="hero-constellation" aria-hidden="true"></canvas>
 
-          <h1 id="hero-title">Tu negocio ya funciona. Hagamos que funcione mejor.</h1>
+      <div class="wrap hero__inner">
+        <span class="eyebrow">Estrategia · Diseño · Tecnología · Datos</span>
 
-          <p class="hero__desc">
-            Identificamos qué limita el crecimiento de tu empresa y diseñamos los sistemas, estrategias y soluciones digitales que necesita para avanzar.
-          </p>
+        <h1 class="hero__title" id="hero-title">
+          Tu negocio ya funciona.
+          <span class="hero__title-muted">Hagamos que <span class="hero__title-accent">funcione mejor.</span></span>
+        </h1>
 
-          <div class="hero__actions">
-            <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn--primary"
-               data-wa-commercial
-               data-section-id="hero"
-               data-cta-id="hero_whatsapp_commercial"
-               data-cta-position="hero_primary">
-              Hablemos de tu negocio
-            </a>
+        <p class="hero__desc">
+          Identificamos qué limita el crecimiento de tu empresa y diseñamos los sistemas, estrategias y soluciones digitales que necesita para avanzar.
+        </p>
 
-            <a href="#proyectos" class="btn btn--secondary">
-              Ver nuestro trabajo
-            </a>
-          </div>
+        <div class="hero__actions">
+          <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn--primary-on-dark btn--xl"
+             data-wa-commercial
+             data-section-id="hero"
+             data-cta-id="hero_whatsapp_commercial"
+             data-cta-position="hero_primary">
+            <span class="btn__dot" aria-hidden="true"></span>
+            <span>Hablemos de tu negocio →</span>
+          </a>
 
-          <div class="hero__slogan">
-            <strong>Datos para decidir. Sistemas para crecer.</strong>
-            <span>No empezamos vendiendo herramientas: empezamos entendiendo qué necesita resolver tu empresa.</span>
-          </div>
+          <a href="#proyectos" class="btn btn--secondary-on-dark btn--xl">
+            Ver nuestro trabajo
+          </a>
         </div>
 
-        <!-- Evidencia tangible en el Hero: trabajo real en lugar de escultura abstracta -->
-        <aside class="hero__evidence is-dark" aria-label="Evidencia de proyectos en curso y desarrollados">
-          <div class="hero__evidence-head">
-            <span>Evidencia verificable</span>
-            <span>2 proyectos documentados</span>
-          </div>
-
-          <div class="hero__evidence-media">
-            <img src="./assets/img/virumi-feature.png"
-                 alt="Virumi, producto digital propio de Capitalmente para la organización de hogares compartidos: tareas, gastos divididos y acuerdos"
-                 width="1024" height="500"
-                 fetchpriority="high" decoding="async">
-          </div>
-
-          <div class="hero__evidence-list">
-            <a href="./proyectos/steffshopper/" class="hero__evidence-row">
-              <div>
-                <p class="hero__evidence-title">SteffShopper</p>
-                <p class="hero__evidence-meta">Caso de transformación comercial y sistemas · Investigación, diseño e implementación por etapas</p>
+        <!-- Dual-Window Peek con evidencia real de Capitalmente -->
+        <div class="hero__windows" aria-label="Vista previa de proyectos reales de Capitalmente">
+          <a href="./proyectos/steffshopper/" class="peek-window peek-window--left">
+            <div class="peek-window__bar">
+              <span class="peek-window__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>steffshopper · caso empresarial</span>
+              <span class="peek-window__tag">En ejecución</span>
+            </div>
+            <div class="peek-window__body">
+              <div class="peek-tracks">
+                <div class="peek-track">
+                  <strong>01 · Investigación del consumidor y JTBD</strong>
+                  <span class="status-badge status-badge--done">Investigado</span>
+                </div>
+                <div class="peek-track">
+                  <strong>02 · Arquitectura comercial y UX/UI</strong>
+                  <span class="status-badge status-badge--progress">En evolución</span>
+                </div>
+                <div class="peek-track">
+                  <strong>03 · App shoppers, sistema admin y datos</strong>
+                  <span class="status-badge status-badge--validation">Validación</span>
+                </div>
               </div>
-              <span class="hero__evidence-arrow" aria-hidden="true">Explorar →</span>
-            </a>
-
-            <a href="./proyectos/virumi/" class="hero__evidence-row">
-              <div>
-                <p class="hero__evidence-title">Virumi (Producto propio)</p>
-                <p class="hero__evidence-meta">App móvil Android/iOS en Flutter y Supabase · v1.2.0+5 en iteración</p>
+              <div class="peek-window__foot">
+                <span>Comercio internacional y compras asistidas</span>
+                <span class="peek-window__go">Explorar caso →</span>
               </div>
-              <span class="hero__evidence-arrow" aria-hidden="true">Explorar →</span>
-            </a>
-          </div>
-        </aside>
+            </div>
+          </a>
+
+          <a href="./proyectos/virumi/" class="peek-window peek-window--right">
+            <div class="peek-window__bar">
+              <span class="peek-window__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>virumi · producto digital propio</span>
+              <span class="peek-window__tag">v1.2.0+5</span>
+            </div>
+            <div class="peek-window__body">
+              <div class="peek-window__visual">
+                <img src="./assets/img/virumi-feature.png"
+                     alt="Virumi, producto digital propio de Capitalmente para la organización de hogares compartidos: tareas, gastos divididos y acuerdos"
+                     width="1024" height="500"
+                     fetchpriority="high" decoding="async">
+              </div>
+              <div class="peek-window__foot">
+                <span>App móvil Flutter + Supabase (Android / iOS)</span>
+                <span class="peek-window__go">Explorar producto →</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="hero__meta-bar">
+          <span><strong>Datos para decidir. Sistemas para crecer.</strong></span>
+          <span>No empezamos vendiendo herramientas: empezamos entendiendo tu negocio.</span>
+          <span>PyMEs México &amp; LATAM</span>
+        </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 02 — PROBLEMAS Y SITUACIONES -->
-    <section class="section band-surface" id="problemas" aria-labelledby="problemas-title">
-      <div class="wrap grid-12">
-        <div class="problems__intro">
+    <!-- SECCIÓN 02 — PROBLEMAS Y SITUACIONES (SPLIT INTERACTIVO TIPO GETSPOT + DECKERJ) -->
+    <section class="section band-canvas" id="problemas" aria-labelledby="problemas-title">
+      <div class="wrap">
+        <div class="section-header">
           <span class="eyebrow">Cuándo ayudamos</span>
-          <h2 id="problemas-title">Crecer no siempre significa trabajar más. A veces significa cambiar cómo funciona tu negocio.</h2>
+          <h2 id="problemas-title">
+            Crecer no siempre significa trabajar más.
+            <span class="h2-muted">A veces significa cambiar cómo funciona tu negocio.</span>
+          </h2>
           <p class="lead">
-            Cuando una empresa empieza a crecer, aparecen problemas que no siempre se resuelven con más publicidad, más personal o más herramientas.
+            Cuando una empresa empieza a crecer, aparecen problemas que no siempre se resuelven con más publicidad, más personal o más herramientas. Selecciona la situación que mejor describe hoy a tu empresa:
           </p>
         </div>
 
-        <ol class="problems__list">
-          <li class="problems__row">
-            <span class="problems__group">Estabilidad comercial</span>
-            <div>
-              <p class="problems__statement">Vendes, pero no puedes predecir cuánto venderás.</p>
-              <p class="problems__progress">Se necesita comprender qué motiva la compra, afinar la propuesta de valor y estructurar un proceso comercial medible.</p>
+        <div class="situations-split">
+          <!-- Escenario visual dinámico (micro-diagramas conceptuales honestos) -->
+          <div class="situation-stage" aria-live="polite">
+            <div class="situation-stage__card" id="situation-visual">
+              <span class="situation-stage__eyebrow" id="situation-tag">01 · Estabilidad comercial</span>
+              <div id="situation-diagram">
+                <div class="diag-bars" aria-hidden="true">
+                  <div class="diag-bar" style="height: 92%;"></div>
+                  <div class="diag-bar" style="height: 82%;"></div>
+                  <div class="diag-bar diag-bar--alert" style="height: 44%;"></div>
+                  <div class="diag-bar" style="height: 36%;"></div>
+                  <div class="diag-bar" style="height: 28%;"></div>
+                </div>
+              </div>
+              <p class="situation-stage__caption" id="situation-caption">
+                Detectar en qué punto del recorrido comercial se frenan las oportunidades evita gastar más en tráfico antes de corregir la fuga.
+              </p>
             </div>
-          </li>
 
-          <li class="problems__row">
-            <span class="problems__group">Operación y delegación</span>
-            <div>
-              <p class="problems__statement">Tu negocio depende demasiado de ti.</p>
-              <p class="problems__progress">Se necesita documentar decisiones clave, ordenar flujos operativos y reducir errores recurrentes sin frenar el servicio.</p>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <span class="muted" style="font-size: 0.875rem;">¿Te identificas con este escenario?</span>
+              <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn btn--tertiary"
+                 data-wa-commercial
+                 data-section-id="problemas"
+                 data-cta-id="problems_whatsapp_commercial"
+                 data-cta-position="problems_stage">
+                Conversar sobre mi situación →
+              </a>
             </div>
-          </li>
+          </div>
 
-          <li class="problems__row">
-            <span class="problems__group">Control de información</span>
-            <div>
-              <p class="problems__statement">Tu equipo trabaja con herramientas desconectadas.</p>
-              <p class="problems__progress">Cuando el seguimiento vive en archivos dispersos y mensajes sueltos, centralizar la operación devuelve visibilidad real.</p>
-            </div>
-          </li>
+          <!-- Lista vertical con indicador izquierdo activo -->
+          <div class="situation-list" role="tablist" aria-label="Situaciones empresariales frecuentes">
+            <button type="button" class="situation-btn" role="tab" aria-selected="true" data-situation="0">
+              <span class="situation-btn__group">01 · Estabilidad comercial</span>
+              <span class="situation-btn__title">Vendes, pero no puedes predecir cuánto venderás.</span>
+              <span class="situation-btn__desc">Comprender qué motiva la compra, afinar tu oferta y ordenar el seguimiento comercial con datos.</span>
+            </button>
 
-          <li class="problems__row">
-            <span class="problems__group">Inversión y datos</span>
-            <div>
-              <p class="problems__statement">Inviertes en marketing sin saber qué está funcionando.</p>
-              <p class="problems__progress">Antes de aumentar presupuesto, conviene medir qué atrae prospectos reales y dónde se pierden las oportunidades.</p>
-            </div>
-          </li>
+            <button type="button" class="situation-btn" role="tab" aria-selected="false" data-situation="1">
+              <span class="situation-btn__group">02 · Operación y delegación</span>
+              <span class="situation-btn__title">Tu negocio depende demasiado de ti.</span>
+              <span class="situation-btn__desc">Documentar criterios clave, ordenar flujos operativos y reducir errores repetitivos para poder delegar.</span>
+            </button>
 
-          <li class="problems__row">
-            <span class="problems__group">Digitalización práctica</span>
-            <div>
-              <p class="problems__statement">Necesitas digitalizar un proceso, pero no sabes por dónde empezar.</p>
-              <p class="problems__progress">No todos los problemas requieren software complejo ni inteligencia artificial: primero se define qué conviene sistematizar.</p>
-            </div>
-          </li>
+            <button type="button" class="situation-btn" role="tab" aria-selected="false" data-situation="2">
+              <span class="situation-btn__group">03 · Control de información</span>
+              <span class="situation-btn__title">Tu equipo trabaja con herramientas desconectadas.</span>
+              <span class="situation-btn__desc">Centralizar pedidos, clientes y operación cuando el negocio ya superó archivos dispersos y chats sueltos.</span>
+            </button>
 
-          <li class="problems__row">
-            <span class="problems__group">Validación de oferta</span>
-            <div>
-              <p class="problems__statement">Quieres lanzar algo nuevo sin invertir a ciegas.</p>
-              <p class="problems__progress">Investigar necesidades, prototipar y probar hipótesis antes de construir reduce riesgo y protege tu caja.</p>
-            </div>
-          </li>
-        </ol>
+            <button type="button" class="situation-btn" role="tab" aria-selected="false" data-situation="3">
+              <span class="situation-btn__group">04 · Inversión y datos</span>
+              <span class="situation-btn__title">Inviertes en marketing sin saber qué está funcionando.</span>
+              <span class="situation-btn__desc">Medir qué canales e interacciones generan prospectos reales antes de seguir subiendo presupuesto.</span>
+            </button>
+
+            <button type="button" class="situation-btn" role="tab" aria-selected="false" data-situation="4">
+              <span class="situation-btn__group">05 · Digitalización práctica</span>
+              <span class="situation-btn__title">Necesitas digitalizar un proceso, pero no sabes por dónde empezar.</span>
+              <span class="situation-btn__desc">Definir qué conviene sistematizar o automatizar por fases reales, sin comprar software innecesario.</span>
+            </button>
+
+            <button type="button" class="situation-btn" role="tab" aria-selected="false" data-situation="5">
+              <span class="situation-btn__group">06 · Validación de oferta</span>
+              <span class="situation-btn__title">Quieres lanzar algo nuevo sin invertir a ciegas.</span>
+              <span class="situation-btn__desc">Investigar necesidades, prototipar y probar hipótesis concretas antes de comprometer tu caja.</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 03 — PROYECTOS Y EVIDENCIA -->
+    <!-- SECCIÓN 03 — PROYECTOS Y EVIDENCIA (MÓDULO OSCURO #0B1220) -->
     <section class="section band-dark is-dark" id="proyectos" aria-labelledby="proyectos-title">
       <div class="wrap">
         <div class="section-header">
           <span class="eyebrow">Proyectos y evidencia</span>
-          <h2 id="proyectos-title">Problemas reales. Soluciones construidas.</h2>
+          <h2 id="proyectos-title">
+            Problemas reales.
+            <span class="h2-muted">Soluciones construidas.</span>
+          </h2>
           <p class="lead">
-            Nuestro trabajo conecta la investigación, la estrategia y el desarrollo para convertir problemas empresariales en soluciones concretas. En cada proyecto distinguimos con claridad qué se ha investigado, diseñado, desarrollado y qué sigue en validación.
+            Nuestro trabajo conecta investigación, estrategia y desarrollo. En cada caso distinguimos con transparencia qué está investigado, diseñado, construido y qué continúa en validación.
           </p>
         </div>
 
@@ -297,7 +350,7 @@
               <div class="steff-blueprint" aria-label="Mapa de frentes y estados reales del proyecto SteffShopper">
                 <div class="steff-blueprint__head">
                   <span>SteffShopper · Arquitectura del caso</span>
-                  <span>Sin métricas ficticias ni capturas simuladas</span>
+                  <span>Sin métricas ficticias ni pantallas simuladas</span>
                 </div>
 
                 <div class="steff-blueprint__tracks">
@@ -306,7 +359,7 @@
                       <span class="steff-track__name">Investigación del consumidor y JTBD</span>
                       <span class="status-badge status-badge--done">Investigado</span>
                     </div>
-                    <p class="steff-track__detail">Entrevistas, análisis de segmentos, motivaciones, fricciones de compra internacional y propuesta de valor.</p>
+                    <p class="steff-track__detail">Entrevistas, identificación de segmentos, motivaciones, fricciones de compra internacional y propuesta de valor.</p>
                   </div>
 
                   <div class="steff-track">
@@ -332,7 +385,7 @@
               <span class="eyebrow">Caso empresarial · Comercio internacional</span>
               <h3>SteffShopper</h3>
               <p class="muted">
-                Transformación y evolución integral de un negocio de compras internacionales asistidas: desde la comprensión profunda del comprador hasta la arquitectura comercial, experiencia digital y sistemas de operación.
+                Transformación y evolución integral de un negocio de compras internacionales asistidas: desde la comprensión del comprador hasta la arquitectura comercial, experiencia digital y sistemas de operación.
               </p>
 
               <div class="project-showcase__badges" aria-label="Estados actuales por frente">
@@ -349,7 +402,7 @@
 
               <div class="project-showcase__actions">
                 <a href="./proyectos/steffshopper/" class="btn btn--primary-on-dark">
-                  Explorar el proyecto
+                  Explorar el proyecto →
                 </a>
                 <a href="https://wa.me/525551396193?text=Hola%2C%20vi%20el%20proyecto%20SteffShopper%20y%20me%20interesa%20conversar%20sobre%20una%20necesidad%20similar%20en%20mi%20negocio."
                    target="_blank" rel="noopener noreferrer"
@@ -359,7 +412,7 @@
                    data-project-id="steffshopper"
                    data-cta-id="project_steffshopper_whatsapp"
                    data-cta-position="projects_section">
-                  Conversar sobre un caso similar →
+                  Conversar sobre un caso similar
                 </a>
               </div>
             </div>
@@ -389,13 +442,13 @@
 
               <ul class="project-showcase__facts">
                 <li>Desarrollado internamente como producto propio (no proyecto de cliente externo).</li>
-                <li>Módulos construidos: acceso con Google/Supabase Auth, hogares con invitación QR, tareas, finanzas con comprobantes, wiki de acuerdos, chat y notificaciones locales.</li>
+                <li>Módulos construidos: acceso Google/Supabase Auth, hogares con invitación QR, tareas, finanzas con comprobantes, wiki de acuerdos, chat y notificaciones locales.</li>
                 <li>Backend verificado sobre Supabase (Auth, PostgreSQL, Realtime y Storage).</li>
               </ul>
 
               <div class="project-showcase__actions">
                 <a href="./proyectos/virumi/" class="btn btn--primary-on-dark">
-                  Explorar el producto
+                  Explorar el producto →
                 </a>
                 <a href="https://wa.me/525551396193?text=Hola%2C%20vi%20Virumi%20y%20me%20interesa%20conversar%20sobre%20dise%C3%B1ar%20o%20construir%20un%20producto%20digital."
                    target="_blank" rel="noopener noreferrer"
@@ -405,7 +458,7 @@
                    data-project-id="virumi"
                    data-cta-id="project_virumi_whatsapp"
                    data-cta-position="projects_section">
-                  Hablar sobre un producto digital →
+                  Hablar sobre un producto digital
                 </a>
               </div>
             </div>
@@ -414,94 +467,103 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 04 — CAPACIDAD INTEGRADA -->
+    <!-- SECCIÓN 04 — CAPACIDAD INTEGRADA (BENTO 2×2 TÁCTIL INSPIRADO EN DECKERJ.COM) -->
     <section class="section band-canvas" id="enfoque" aria-labelledby="enfoque-title">
-      <div class="wrap grid-12">
-        <div class="integrated__intro">
+      <div class="wrap">
+        <div class="section-header section-header--center">
           <span class="eyebrow">Capacidad integrada</span>
-          <h2 id="enfoque-title">Una empresa no funciona por departamentos aislados. Sus soluciones tampoco deberían hacerlo.</h2>
+          <h2 id="enfoque-title">
+            Una empresa no funciona por departamentos aislados.
+            <span class="h2-muted">Sus soluciones tampoco deberían hacerlo.</span>
+          </h2>
           <p class="lead">
-            Nuestras cuatro dimensiones colaboran en un ciclo iterativo. No necesitas contratar todas a la vez: entramos donde tu negocio tiene mayor fricción y conectamos las piezas que realmente aportan valor.
+            Cuatro dimensiones conectadas en un ciclo iterativo. No necesitas contratar todas a la vez: activamos las capacidades que hoy destraban el crecimiento real de tu empresa.
           </p>
-
-          <!-- Diagrama iterativo limpio y accesible (no cascada rígida) -->
-          <div class="integrated__diagram-box">
-            <svg viewBox="0 0 420 220" width="420" height="220" role="img" aria-labelledby="cycle-diagram-title cycle-diagram-desc">
-              <title id="cycle-diagram-title">Ciclo iterativo de cuatro capacidades de Capitalmente</title>
-              <desc id="cycle-diagram-desc">Diagrama de ciclo continuo que conecta Comprender, Decidir, Construir y Mejorar con retroalimentación constante.</desc>
-              <rect x="14" y="18" width="160" height="62" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="1.5"/>
-              <text x="30" y="45" fill="#0F766E" font-family="Inter, sans-serif" font-size="11" font-weight="600">01</text>
-              <text x="30" y="64" fill="#0B1220" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">Comprender</text>
-
-              <rect x="246" y="18" width="160" height="62" rx="6" fill="#FFFFFF" stroke="#0B1220" stroke-width="1.5"/>
-              <text x="262" y="45" fill="#0F766E" font-family="Inter, sans-serif" font-size="11" font-weight="600">02</text>
-              <text x="262" y="64" fill="#0B1220" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">Decidir</text>
-
-              <rect x="246" y="140" width="160" height="62" rx="6" fill="#0B1220" stroke="#0B1220" stroke-width="1.5"/>
-              <text x="262" y="167" fill="#2DD4BF" font-family="Inter, sans-serif" font-size="11" font-weight="600">03</text>
-              <text x="262" y="186" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">Construir</text>
-
-              <rect x="14" y="140" width="160" height="62" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
-              <text x="30" y="167" fill="#0F766E" font-family="Inter, sans-serif" font-size="11" font-weight="600">04</text>
-              <text x="30" y="186" fill="#0B1220" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">Mejorar</text>
-
-              <!-- Flechas iterativas -->
-              <path d="M174 49 H238" stroke="#0F766E" stroke-width="1.8" fill="none"/>
-              <path d="M232 43 L242 49 L232 55" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
-              <path d="M326 80 V132" stroke="#0F766E" stroke-width="1.8" fill="none"/>
-              <path d="M320 126 L326 136 L332 126" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
-              <path d="M246 171 H182" stroke="#0F766E" stroke-width="1.8" fill="none"/>
-              <path d="M188 165 L178 171 L188 177" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
-              <path d="M94 140 V88" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="4 4" fill="none"/>
-              <path d="M88 94 L94 84 L100 94" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-
-              <text x="210" y="114" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="11" font-weight="600">Iteración continua</text>
-            </svg>
-            <p class="integrated__diagram-caption">
-              La línea punteada representa el retorno de evidencia: lo que se mide al operar vuelve a informar nuevas decisiones.
-            </p>
-          </div>
         </div>
 
-        <div class="integrated__dimensions">
-          <div class="dimension-item">
-            <span class="dimension-item__num">01</span>
-            <h3>Comprender</h3>
-            <p class="muted">Investigación empresarial, psicología del consumidor y estudio del comportamiento para detectar qué motiva o frena a tus clientes y equipo.</p>
-          </div>
+        <div class="bento-grid">
+          <!-- 01 Comprender -->
+          <article class="bento-card">
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="bento-pills-stack">
+                <span class="bento-pill bento-pill--tilt-l">Entrevistas con clientes</span>
+                <span class="bento-pill bento-pill--teal bento-pill--tilt-r">Jobs to Be Done · Fricciones</span>
+                <span class="bento-pill">Psicología del consumidor</span>
+              </div>
+            </div>
+            <div>
+              <span class="bento-card__num">01</span>
+              <h3>Comprender</h3>
+              <p>Investigación empresarial, psicología del consumidor y estudio del comportamiento para detectar qué motiva o frena a tus clientes y a tu equipo.</p>
+            </div>
+          </article>
 
-          <div class="dimension-item">
-            <span class="dimension-item__num">02</span>
-            <h3>Decidir</h3>
-            <p class="muted">Estrategia comercial, evaluación económica de oportunidades y definición de prioridades antes de comprometer tiempo o presupuesto.</p>
-          </div>
+          <!-- 02 Decidir -->
+          <article class="bento-card">
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="bento-pills-stack">
+                <span class="bento-pill bento-pill--tilt-l">A · Hipótesis actual</span>
+                <span class="bento-pill bento-pill--dark bento-pill--tilt-r">B · Prioridad de mayor impacto</span>
+              </div>
+            </div>
+            <div>
+              <span class="bento-card__num">02</span>
+              <h3>Decidir</h3>
+              <p>Estrategia comercial, evaluación económica de oportunidades y definición de prioridades antes de comprometer tiempo o presupuesto.</p>
+            </div>
+          </article>
 
-          <div class="dimension-item">
-            <span class="dimension-item__num">03</span>
-            <h3>Construir</h3>
-            <p class="muted">Diseño de servicios, experiencias web, interfaces, productos digitales, sistemas internos y automatizaciones prácticas.</p>
-          </div>
+          <!-- 03 Construir -->
+          <article class="bento-card">
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="diag-nodes" style="justify-content: center;">
+                <span class="bento-pill">UX / UI</span>
+                <span style="font-family: var(--font-mono); color: var(--accent);">→</span>
+                <span class="bento-pill bento-pill--dark">Web &amp; Apps</span>
+                <span style="font-family: var(--font-mono); color: var(--accent);">→</span>
+                <span class="bento-pill bento-pill--teal">Procesos</span>
+              </div>
+            </div>
+            <div>
+              <span class="bento-card__num">03</span>
+              <h3>Construir</h3>
+              <p>Diseño de servicios, experiencias web, interfaces, productos digitales, sistemas internos y automatizaciones prácticas que tu equipo adopta.</p>
+            </div>
+          </article>
 
-          <div class="dimension-item">
-            <span class="dimension-item__num">04</span>
-            <h3>Mejorar</h3>
-            <p class="muted">Analítica digital, instrumentación, experimentación y seguimiento basado en datos reales para sostener el progreso.</p>
-          </div>
+          <!-- 04 Mejorar -->
+          <article class="bento-card">
+            <div class="bento-card__visual" aria-hidden="true">
+              <div class="diag-bars" style="width: 100%; max-width: 240px; height: 90px;">
+                <div class="diag-bar" style="height: 40%;"></div>
+                <div class="diag-bar" style="height: 55%;"></div>
+                <div class="diag-bar" style="height: 70%;"></div>
+                <div class="diag-bar diag-bar--alert" style="height: 92%;"></div>
+              </div>
+            </div>
+            <div>
+              <span class="bento-card__num">04</span>
+              <h3>Mejorar</h3>
+              <p>Analítica digital, instrumentación, experimentación y seguimiento basado en evidencia que retroalimenta nuevas decisiones en las etapas anteriores.</p>
+            </div>
+          </article>
         </div>
+
+        <p class="bento-note">Ciclo iterativo: 04 Mejorar retroalimenta 01 Comprender y 02 Decidir — nunca una cascada rígida.</p>
       </div>
     </section>
 
-    <!-- SECCIÓN 05 — SOLUCIONES EMPRESARIALES -->
-    <section class="section band-surface" id="soluciones" aria-labelledby="soluciones-title">
+    <!-- SECCIÓN 05 — SOLUCIONES EMPRESARIALES (FILAS EDITORIALES TIPO DESIGNWITHBLACK) -->
+    <section class="section band-dark is-dark" id="soluciones" aria-labelledby="soluciones-title">
       <div class="wrap">
         <div class="section-header">
           <span class="eyebrow">Soluciones empresariales</span>
-          <h2 id="soluciones-title">Construimos la solución que tu negocio necesita.</h2>
+          <h2 id="soluciones-title">
+            Construimos la solución
+            <span class="h2-muted">que tu negocio necesita.</span>
+          </h2>
           <p class="lead">
-            Organizamos nuestras capacidades en cuatro líneas. El alcance real se define según tu situación, sin paquetes rígidos ni herramientas innecesarias.
+            Cuatro líneas de capacidad con alcance definido según tu punto de partida, sin paquetes rígidos ni herramientas innecesarias.
           </p>
         </div>
 
@@ -509,8 +571,8 @@
           <!-- Línea 1 -->
           <article class="solution-band" data-solution-id="estrategia_investigacion">
             <div class="solution-band__header">
-              <span class="solution-band__num">Línea 01</span>
-              <h3>Estrategia e investigación</h3>
+              <span class="solution-band__num">01 / LÍNEA DE CAPACIDAD</span>
+              <h3 class="solution-band__title">Estrategia e investigación</h3>
               <p class="muted">
                 Para empresas que necesitan entender mejor a sus clientes, definir su propuesta de valor y ordenar decisiones comerciales antes de invertir.
               </p>
@@ -531,7 +593,7 @@
                 <p class="solution-meta-label">Entregables posibles</p>
                 <ul class="solution-deliverables">
                   <li>Diagnóstico empresarial</li>
-                  <li>Investigación de clientes y JTBD</li>
+                  <li>Investigación y JTBD</li>
                   <li>Segmentación</li>
                   <li>Propuesta de valor y oferta</li>
                   <li>Estrategia comercial</li>
@@ -540,7 +602,7 @@
               <div>
                 <p class="solution-meta-label">Qué aporta tu empresa</p>
                 <p class="solution-client-role">
-                  Contexto comercial actual, acceso a responsables clave y, cuando corresponda, disposición para escuchar directamente a clientes.
+                  Contexto comercial actual, acceso a responsables clave y disposición para escuchar directamente a tus clientes.
                 </p>
               </div>
             </div>
@@ -549,8 +611,8 @@
           <!-- Línea 2 -->
           <article class="solution-band" data-solution-id="diseno_experiencias_productos">
             <div class="solution-band__header">
-              <span class="solution-band__num">Línea 02</span>
-              <h3>Diseño de experiencias y productos</h3>
+              <span class="solution-band__num">02 / LÍNEA DE CAPACIDAD</span>
+              <h3 class="solution-band__title">Diseño de experiencias y productos</h3>
               <p class="muted">
                 Para empresas que necesitan mejorar cómo sus clientes descubren, comprenden, utilizan o contratan sus productos y servicios.
               </p>
@@ -573,14 +635,14 @@
                   <li>Experiencias web estratégicas</li>
                   <li>Arquitectura de información</li>
                   <li>Diseño UX/UI y prototipos</li>
-                  <li>Recorridos de cliente (Customer Journey)</li>
+                  <li>Customer Journey</li>
                   <li>Diseño de servicios</li>
                 </ul>
               </div>
               <div>
                 <p class="solution-meta-label">Qué aporta tu empresa</p>
                 <p class="solution-client-role">
-                  Objetivos comerciales claros, materiales reales de tu oferta y retroalimentación oportuna sobre prototipos y contenidos.
+                  Objetivos comerciales claros, materiales reales de tu oferta y retroalimentación oportuna sobre prototipos.
                 </p>
               </div>
             </div>
@@ -589,8 +651,8 @@
           <!-- Línea 3 -->
           <article class="solution-band" data-solution-id="sistemas_tecnologia">
             <div class="solution-band__header">
-              <span class="solution-band__num">Línea 03</span>
-              <h3>Sistemas y tecnología</h3>
+              <span class="solution-band__num">03 / LÍNEA DE CAPACIDAD</span>
+              <h3 class="solution-band__title">Sistemas y tecnología</h3>
               <p class="muted">
                 Para empresas que necesitan organizar información, digitalizar procesos manuales o construir herramientas digitales propias.
               </p>
@@ -620,7 +682,7 @@
               <div>
                 <p class="solution-meta-label">Qué aporta tu empresa</p>
                 <p class="solution-client-role">
-                  Reglas operativas reales, claridad sobre quién usará la herramienta y participación de tu equipo en las pruebas de adopción.
+                  Reglas operativas reales, claridad sobre quién usará el sistema y participación en pruebas de adopción.
                 </p>
               </div>
             </div>
@@ -629,8 +691,8 @@
           <!-- Línea 4 -->
           <article class="solution-band" data-solution-id="datos_rendimiento">
             <div class="solution-band__header">
-              <span class="solution-band__num">Línea 04</span>
-              <h3>Datos y rendimiento</h3>
+              <span class="solution-band__num">04 / LÍNEA DE CAPACIDAD</span>
+              <h3 class="solution-band__title">Datos y rendimiento</h3>
               <p class="muted">
                 Para empresas que necesitan comprender qué funciona en sus canales, identificar oportunidades y respaldar decisiones comerciales con evidencia.
               </p>
@@ -660,7 +722,7 @@
               <div>
                 <p class="solution-meta-label">Qué aporta tu empresa</p>
                 <p class="solution-client-role">
-                  Acceso a tus propiedades digitales vigentes y definición conjunta de los indicadores comerciales que realmente importan.
+                  Acceso a tus propiedades digitales vigentes y definición conjunta de los indicadores comerciales clave.
                 </p>
               </div>
             </div>
@@ -669,102 +731,100 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 06 — METODOLOGÍA DE TRABAJO -->
-    <section class="section band-canvas" id="metodologia" aria-labelledby="metodologia-title">
+    <!-- SECCIÓN 06 — METODOLOGÍA (5 TARJETAS HAIRLINE + 5.ª INVERTIDA TIPO DESIGNWITHBLACK) -->
+    <section class="section band-dark is-dark" id="metodologia" style="border-top: 1px solid var(--border-dark);" aria-labelledby="metodologia-title">
       <div class="wrap">
         <div class="section-header">
           <span class="eyebrow">Metodología adaptable</span>
-          <h2 id="metodologia-title">Antes de construir, necesitamos entender.</h2>
+          <h2 id="metodologia-title">
+            Antes de construir,
+            <span class="h2-muted">necesitamos entender.</span>
+          </h2>
           <p class="lead">
-            Trabajamos en cinco etapas iterativas que se ajustan al tamaño y momento de cada proyecto. No todas las empresas requieren recorrer todas las fases con la misma profundidad.
+            Cinco etapas iterativas que se ajustan a tu realidad. No todos los proyectos requieren recorrer cada fase con la misma profundidad.
           </p>
         </div>
 
         <p class="method-note">
-          Nota sobre alcances: los entregables mostrados en cada etapa son ejemplos posibles según el tipo de proyecto, no una lista contractual fija.
+          Los entregables listados en cada etapa son ejemplos posibles según el alcance acordado, no una garantía contractual fija.
         </p>
 
         <ol class="method-grid">
           <li class="method-step">
             <div>
-              <span class="method-step__num">01 · Investigar</span>
-              <h3>Contexto real</h3>
-              <p class="method-step__desc">Comprendemos el negocio, las personas, los procesos actuales y las necesidades detrás del problema.</p>
+              <span class="method-step__num">01</span>
+              <h3>Investigar</h3>
+              <p class="method-step__desc">Comprendemos el contexto, las personas, los procesos y las necesidades reales detrás del problema.</p>
             </div>
             <div class="method-step__deliverables">
-              <span class="method-step__deliverables-title">Entregables posibles</span>
-              <span>Investigación inicial</span>
-              <span>Mapa de contexto</span>
-              <span>Identificación de necesidades</span>
+              <span>· Investigación inicial</span>
+              <span>· Mapa de contexto</span>
+              <span>· Necesidades clave</span>
             </div>
           </li>
 
           <li class="method-step">
             <div>
-              <span class="method-step__num">02 · Diagnosticar</span>
-              <h3>Causas y foco</h3>
+              <span class="method-step__num">02</span>
+              <h3>Diagnosticar</h3>
               <p class="method-step__desc">Diferenciamos síntomas de causas raíz, identificamos riesgos y priorizamos oportunidades viables.</p>
             </div>
             <div class="method-step__deliverables">
-              <span class="method-step__deliverables-title">Entregables posibles</span>
-              <span>Diagnóstico estructurado</span>
-              <span>Hipótesis de trabajo</span>
-              <span>Matriz de priorización</span>
+              <span>· Diagnóstico</span>
+              <span>· Hipótesis</span>
+              <span>· Priorización</span>
             </div>
           </li>
 
           <li class="method-step">
             <div>
-              <span class="method-step__num">03 · Diseñar</span>
-              <h3>Solución y alcance</h3>
-              <p class="method-step__desc">Definimos la solución, su experiencia, su arquitectura y los criterios con los que se evaluará.</p>
+              <span class="method-step__num">03</span>
+              <h3>Diseñar</h3>
+              <p class="method-step__desc">Definimos la solución, su alcance, su experiencia y los criterios con los que se evaluará.</p>
             </div>
             <div class="method-step__deliverables">
-              <span class="method-step__deliverables-title">Entregables posibles</span>
-              <span>Estrategia y blueprint</span>
-              <span>Arquitectura y prototipo</span>
-              <span>Roadmap de ejecución</span>
+              <span>· Estrategia y blueprint</span>
+              <span>· Arquitectura y prototipo</span>
+              <span>· Roadmap</span>
             </div>
           </li>
 
           <li class="method-step">
             <div>
-              <span class="method-step__num">04 · Construir</span>
-              <h3>Implementación</h3>
+              <span class="method-step__num">04</span>
+              <h3>Construir</h3>
               <p class="method-step__desc">Desarrollamos e implementamos las soluciones acordadas con foco en adopción y mantenibilidad.</p>
             </div>
             <div class="method-step__deliverables">
-              <span class="method-step__deliverables-title">Entregables posibles</span>
-              <span>Sistemas e interfaces</span>
-              <span>Herramientas y procesos</span>
-              <span>Documentación técnica</span>
+              <span>· Sistemas e interfaces</span>
+              <span>· Herramientas y procesos</span>
+              <span>· Documentación</span>
             </div>
           </li>
 
-          <li class="method-step">
+          <li class="method-step method-step--featured">
             <div>
-              <span class="method-step__num">05 · Optimizar</span>
-              <h3>Medir y aprender</h3>
-              <p class="method-step__desc">Evaluamos comportamiento real, registramos aprendizajes y refinamos con base en evidencia.</p>
+              <span class="method-step__num">05 · CICLO CONTINUO</span>
+              <h3>Optimizar</h3>
+              <p class="method-step__desc">Medimos comportamiento real, registramos aprendizajes y refinamos con base en evidencia verificable.</p>
             </div>
             <div class="method-step__deliverables">
-              <span class="method-step__deliverables-title">Entregables posibles</span>
-              <span>Indicadores y hallazgos</span>
-              <span>Experimentos controlados</span>
-              <span>Plan de mejora continua</span>
+              <span>· Indicadores y hallazgos</span>
+              <span>· Experimentos</span>
+              <span>· Plan de mejora</span>
             </div>
           </li>
         </ol>
 
         <div class="method-loop">
-          <span><strong>Proceso iterativo, no cascada irreversible:</strong> los hallazgos de la etapa 05 retroalimentan nuevas decisiones en las etapas 01 y 02.</span>
+          <span><strong>Iteración continua:</strong> los aprendizajes de 05 Optimizar retroalimentan nuevas decisiones en 01 Investigar y 02 Diagnosticar.</span>
           <a href="#contacto" class="btn btn--tertiary">Consultar cómo aplicaría a tu caso →</a>
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 07 — CONFIANZA HUMANA -->
-    <section class="section band-surface" id="nosotros" aria-labelledby="nosotros-title">
+    <!-- SECCIÓN 07 — CONFIANZA HUMANA (DOT-GRID SUTIL + FOTO REAL) -->
+    <section class="section band-canvas bg-dot-grid" id="nosotros" aria-labelledby="nosotros-title">
       <div class="wrap grid-12">
         <div class="founder__media-col">
           <figure class="founder__media">
@@ -773,19 +833,22 @@
                  width="900" height="1000"
                  loading="lazy" decoding="async">
             <figcaption class="founder__caption">
-              Dirección de proyectos y acompañamiento directo en Capitalmente.
+              Dirección directa de proyectos · Capitalmente
             </figcaption>
           </figure>
         </div>
 
         <div class="founder__copy">
           <span class="eyebrow">Quién está detrás</span>
-          <h2 id="nosotros-title">Entender a las personas. Diseñar mejores sistemas.</h2>
+          <h2 id="nosotros-title">
+            Entender a las personas.
+            <span class="h2-muted">Diseñar mejores sistemas.</span>
+          </h2>
           <p class="lead">
-            Capitalmente nace de una convicción práctica: los problemas de crecimiento rara vez son solo de marketing o solo de software. Suelen estar en el cruce entre cómo deciden las personas y cómo opera la empresa.
+            Capitalmente parte de una convicción práctica: los problemas de crecimiento rara vez son solo de marketing o solo de software. Suelen vivir en el cruce entre cómo deciden las personas y cómo opera la empresa.
           </p>
           <p class="muted">
-            Trabajamos de forma cercana y directa con propietarios y responsables de negocio. No simulamos una estructura corporativa artificial ni delegamos tu proyecto a una cadena impersonal: el análisis estratégico, el diseño y la construcción técnica se coordinan en la misma mesa.
+            Trabajamos directo con propietarios y responsables de negocio. No simulamos una estructura corporativa artificial ni delegamos tu proyecto a una cadena impersonal: estrategia, diseño y desarrollo se coordinan en la misma mesa.
           </p>
 
           <div class="founder__principles">
@@ -795,7 +858,7 @@
             </div>
             <div class="founder__principle">
               <h3>Evidencia sobre suposiciones</h3>
-              <p>Distinguimos hechos verificados, hipótesis y etapas de avance en todo lo que diseñamos y construimos.</p>
+              <p>Distinguimos hechos verificados, hipótesis y etapas reales de avance en todo lo que diseñamos y construimos.</p>
             </div>
           </div>
 
@@ -806,14 +869,17 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 08 — CONOCIMIENTO -->
-    <section class="section band-canvas" id="conocimiento" aria-labelledby="conocimiento-title">
+    <!-- SECCIÓN 08 — CONOCIMIENTO (TARJETAS BICOLORES TIPO GETSPOT JOURNAL) -->
+    <section class="section band-surface" id="conocimiento" aria-labelledby="conocimiento-title">
       <div class="wrap">
         <div class="section-header">
           <span class="eyebrow">Conocimiento y criterio</span>
-          <h2 id="conocimiento-title">Ideas para entender mejor tu negocio.</h2>
+          <h2 id="conocimiento-title">
+            Ideas para entender
+            <span class="h2-muted">mejor tu negocio.</span>
+          </h2>
           <p class="lead">
-            Compartimos análisis prácticos sobre decisiones comerciales, operación y tecnología para empresarios que prefieren explorar nuestro criterio antes de iniciar un proyecto.
+            Análisis prácticos sobre estrategia, ventas, operación y tecnología para empresarios que prefieren conocer nuestro criterio antes de iniciar una colaboración.
           </p>
         </div>
 
@@ -827,61 +893,81 @@
           <span class="topic-tag">Operación empresarial</span>
         </div>
 
-        <div class="knowledge__layout">
-          <div>
-            <ul class="articles-list">
-              <li class="article-row">
-                <span class="article-row__meta">09.07.2026 · Operación empresarial y tecnología</span>
-                <h3 class="article-row__title">Automatizar sin estrategia solo escala el desorden</h3>
-                <p class="article-row__excerpt">Por qué digitalizar un proceso confuso multiplica retrabajos y qué revisar antes de incorporar automatizaciones o inteligencia artificial.</p>
-              </li>
+        <div class="journal-grid">
+          <article class="journal-card journal-card--mint">
+            <div class="journal-card__top">
+              <span>09.07.2026</span>
+              <span>Operación · IA</span>
+            </div>
+            <div class="journal-card__bottom">
+              <div>
+                <span class="journal-card__cat">Artículo publicado</span>
+                <h3 class="journal-card__title">Automatizar sin estrategia solo escala el desorden</h3>
+              </div>
+              <p class="journal-card__excerpt">Por qué digitalizar un proceso confuso multiplica retrabajos y qué revisar antes de incorporar automatizaciones.</p>
+            </div>
+          </article>
 
-              <li class="article-row">
-                <span class="article-row__meta">26.06.2026 · Marketing y ventas · Psicología del consumidor</span>
-                <h3 class="article-row__title">El peor competidor en ventas no siempre es otra empresa: muchas veces es la no decisión</h3>
-                <p class="article-row__excerpt">Cómo la incertidumbre, el riesgo percibido y la falta de claridad en la oferta frenan a clientes que sí tienen la necesidad.</p>
-              </li>
+          <article class="journal-card journal-card--slate">
+            <div class="journal-card__top">
+              <span>26.06.2026</span>
+              <span>Ventas · Consumidor</span>
+            </div>
+            <div class="journal-card__bottom">
+              <div>
+                <span class="journal-card__cat">Artículo publicado</span>
+                <h3 class="journal-card__title">El peor competidor en ventas no siempre es otra empresa: muchas veces es la no decisión</h3>
+              </div>
+              <p class="journal-card__excerpt">Cómo la incertidumbre, el riesgo percibido y la falta de claridad frenan a clientes que sí tienen la necesidad.</p>
+            </div>
+          </article>
 
-              <li class="article-row">
-                <span class="article-row__meta">23.06.2026 · Estrategia y finanzas operativas</span>
-                <h3 class="article-row__title">El crecimiento no solo trae ingresos: también exige caja</h3>
-                <p class="article-row__excerpt">Relación entre ritmo de ventas, capacidad operativa y liquidez al evaluar nuevas inversiones comerciales o tecnológicas.</p>
-              </li>
-            </ul>
-            <p class="muted" style="margin-top: 1.25rem; font-size: 0.875rem;">
-              La biblioteca web de artículos completos se encuentra en proceso de migración editorial progresiva para evitar publicar piezas incompletas.
+          <article class="journal-card journal-card--sand">
+            <div class="journal-card__top">
+              <span>23.06.2026</span>
+              <span>Estrategia · Caja</span>
+            </div>
+            <div class="journal-card__bottom">
+              <div>
+                <span class="journal-card__cat">Artículo publicado</span>
+                <h3 class="journal-card__title">El crecimiento no solo trae ingresos: también exige caja</h3>
+              </div>
+              <p class="journal-card__excerpt">Relación entre ritmo comercial, capacidad operativa y liquidez al evaluar nuevas inversiones.</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="channel-bar" aria-label="Canal informativo de WhatsApp">
+          <div class="channel-bar__copy">
+            <span class="eyebrow" style="align-self: flex-start;">Complemento informativo · Solo lectura</span>
+            <h3>Canal informativo de WhatsApp</h3>
+            <p class="muted" style="font-size: 0.9375rem;">
+              Mientras completamos la migración de la biblioteca web de artículos completos, compartimos notas y herramientas prácticas en nuestro canal. Tu número permanece privado y es independiente del contacto comercial.
             </p>
           </div>
 
-          <aside class="channel-aside" aria-label="Canal informativo de WhatsApp">
-            <div>
-              <span class="channel-aside__badge">Complemento informativo · Solo lectura</span>
-              <h3 style="margin-top: 0.65rem;">Canal informativo de WhatsApp</h3>
-              <p class="muted" style="margin-top: 0.65rem; font-size: 0.9375rem;">
-                Un espacio opcional y complementario donde compartimos notas, artículos y herramientas prácticas conforme se publican. Tu número permanece privado y no sustituye una conversación comercial.
-              </p>
-            </div>
-
-            <a href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn--secondary"
-               data-wa-channel
-               data-section-id="conocimiento"
-               data-cta-id="knowledge_whatsapp_channel"
-               data-cta-position="knowledge_aside">
-              Seguir el canal informativo
-            </a>
-          </aside>
-        </div>
+          <a href="https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn--secondary"
+             data-wa-channel
+             data-section-id="conocimiento"
+             data-cta-id="knowledge_whatsapp_channel"
+             data-cta-position="knowledge_aside">
+            Seguir el canal informativo →
+          </a>
+        </aside>
       </div>
     </section>
 
-    <!-- SECCIÓN 09 — PREGUNTAS FRECUENTES -->
-    <section class="section band-surface" id="faq" aria-labelledby="faq-title">
+    <!-- SECCIÓN 09 — PREGUNTAS FRECUENTES (HAIRLINE LIMPIO) -->
+    <section class="section band-canvas" id="faq" aria-labelledby="faq-title">
       <div class="wrap grid-12">
         <div class="faq__intro">
           <span class="eyebrow">Preguntas frecuentes</span>
-          <h2 id="faq-title">Claridad antes de empezar.</h2>
+          <h2 id="faq-title">
+            Claridad antes
+            <span class="h2-muted">de empezar.</span>
+          </h2>
           <p class="lead">
             Respuestas directas sobre cómo colaboramos, qué alcances manejamos y qué puedes esperar desde la primera conversación.
           </p>
@@ -904,7 +990,7 @@
               <span class="faq-item__icon" aria-hidden="true">+</span>
             </summary>
             <p class="faq-item__answer">
-              No. De hecho, muchas empresas llegan con un síntoma comercial u operativo sin saber si necesitan rediseñar su oferta, mejorar su experiencia web, automatizar un proceso o implementar medición. Empezamos entendiendo la situación antes de proponer herramientas.
+              No. Muchas empresas llegan con un síntoma comercial u operativo sin saber si necesitan rediseñar su oferta, mejorar su experiencia web, automatizar un proceso o implementar medición. Empezamos entendiendo la situación antes de proponer herramientas.
             </p>
           </details>
 
@@ -981,7 +1067,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 10 — CIERRE Y CONVERSIÓN -->
+    <!-- SECCIÓN 10 — CIERRE Y CONVERSIÓN MONUMENTAL (#0B1220) -->
     <section class="closing-cta is-dark" id="contacto" aria-labelledby="closing-title">
       <div class="wrap">
         <div class="closing-cta__inner">
@@ -994,12 +1080,13 @@
           <div class="closing-cta__actions">
             <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
                target="_blank" rel="noopener noreferrer"
-               class="btn btn--primary-on-dark"
+               class="btn btn--primary-on-dark btn--xl"
                data-wa-commercial
                data-section-id="contacto"
                data-cta-id="closing_whatsapp_commercial"
                data-cta-position="closing_primary">
-              Hablemos de tu negocio
+              <span class="btn__dot" aria-hidden="true"></span>
+              <span>Hablemos de tu negocio →</span>
             </a>
 
             <p class="closing-cta__note">
@@ -1013,7 +1100,7 @@
                data-section-id="contacto"
                data-cta-id="closing_whatsapp_channel"
                data-cta-position="closing_secondary">
-              ¿Solo quieres seguir nuestras publicaciones? Ir al canal informativo de WhatsApp →
+              ¿Prefieres seguir nuestras publicaciones primero? Ir al canal informativo de WhatsApp →
             </a>
           </div>
         </div>
@@ -1022,7 +1109,7 @@
 
   </main>
 
-  <!-- FOOTER INSTITUCIONAL -->
+  <!-- FOOTER INSTITUCIONAL MODERNO CON RELOJ CDMX Y WORDMARK ARQUITECTÓNICO -->
   <footer class="site-footer is-dark">
     <div class="wrap">
       <div class="footer__grid">
@@ -1035,6 +1122,10 @@
           <p class="footer__desc">
             Diseño e implementación de soluciones empresariales integrando estrategia, investigación, diseño, tecnología y datos.
           </p>
+          <div class="footer__clock" aria-label="Hora local en Ciudad de México">
+            <span class="footer__clock-dot" aria-hidden="true"></span>
+            <span>CDMX · <time id="cdmx-clock">--:--</time> (GMT-6)</span>
+          </div>
         </div>
 
         <div>
@@ -1091,9 +1182,11 @@
         <span>&copy; 2026 Capitalmente. Todos los derechos reservados.</span>
         <a href="./aviso-de-privacidad/">Aviso de privacidad</a>
       </div>
+
+      <p class="footer__wordmark" aria-hidden="true">CAPITALMENTE</p>
     </div>
   </footer>
 
-  <script defer src="./assets/js/main.js?v=20261207a"></script>
+  <script defer src="./assets/js/main.js?v=20261208a"></script>
 </body>
 </html>
