@@ -88,11 +88,32 @@
  .founder-portrait figcaption{grid-row:1;font-size:.54rem;padding:0 0 .45rem}
 }
 @media(forced-colors:active){.founder-poster h2 em{color:CanvasText;background:Canvas}}
-.film-contact{background:var(--lime);padding-block:clamp(60px,10vw,140px)}
-.film-home .film-contact h2{font-size:clamp(3rem,8vw,8.5rem);max-width:14ch;margin:30px 0}
-.film-contact p:not(.film-label){font-size:1.2rem;margin:24px 0}
-.film-contact a{display:inline-flex;align-items:center;gap:20px;background:var(--ink);color:white;padding:16px 28px;text-decoration:none;min-height:48px;font-weight:600}
-.film-contact a:hover{background:#263746}
+/* The square from the first scene becomes the point of the closing question. */
+.film-contact{background:#161414;color:#f5f2eb;padding-block:clamp(3rem,6vw,6rem)}
+.conversation>.film-label{border-top:1px solid #675d55;padding-top:1rem}
+.conversation-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:4%;padding-block:clamp(2rem,4vw,4rem)}
+.film-home .conversation h2{font-size:clamp(3.2rem,6.5vw,7.2rem);line-height:.99;letter-spacing:-.065em;max-width:16ch}
+.conversation h2 em{font:italic 1.04em/.97 Georgia,serif;color:#ff8061;letter-spacing:-.065em}
+.conversation-copy p{font-size:clamp(1.05rem,1.5vw,1.4rem);line-height:1.4;margin-top:1.6rem}
+.question-object{display:block;width:min(75%,21rem);justify-self:center;transform:rotate(7deg);overflow:visible}
+.conversation-link{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;border-block:1px solid #81736b;color:#f5f2eb;text-decoration:none;font-size:clamp(2.1rem,5vw,5rem);font-weight:600;letter-spacing:-.055em;line-height:1.1;padding-block:.25em}
+.conversation-link small{display:inline-block;margin-left:.65em;color:#f3c5b4;font-size:clamp(.85rem,1.3vw,1.2rem);letter-spacing:0;font-weight:400}
+.conversation-arrow{color:#ff805e;line-height:1}
+.conversation-link:is(:hover,:focus-visible){color:#ff896a}
+@media(prefers-reduced-motion:no-preference){
+ .conversation-arrow{transition:transform .22s ease}
+ .conversation-link:is(:hover,:focus-visible) .conversation-arrow{transform:translate(3px,-3px)}
+ @supports(animation-timeline:view()){
+  .conversation-layout{view-timeline-name:--question}
+  .question-point{animation:question-settle linear both;animation-timeline:--question;animation-range:entry 15% cover 50%}
+  @keyframes question-settle{from{transform:translate(18px,30px) rotate(9deg);transform-origin:100px 260px}to{transform:none;transform-origin:100px 260px}}
+ }
+}
+@media(max-width:700px){
+ .conversation-layout{grid-template-columns:minmax(0,1fr) 24%;gap:2%}
+ .film-home .conversation h2{font-size:clamp(2.35rem,8.6vw,3.8rem)}
+ .question-object{width:100%}
+}
 .film-home a:focus-visible,.film-home summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
 .film-hero a:focus-visible{outline-color:var(--lime)}
 .film-home .ed-library{padding-block:60px}
@@ -122,15 +143,12 @@
 .film-chapter-4 .film-art img{aspect-ratio:9/7}
 .film-home [data-art] img{transform:none}
 }
-@media(max-width:360px){.film-home .film-hero h1{font-size:2.65rem}.film-home .film-contact h2{font-size:2.65rem}.film-home .film-connection h2{font-size:3.1rem}}
+@media(max-width:360px){.film-home .film-hero h1{font-size:2.65rem}.film-home .film-connection h2{font-size:3.1rem}}
 @media(prefers-reduced-motion:reduce){.film-home *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .film-hero-image img{object-fit:cover;object-position:center 43%}
-.film-home .film-contact{background:var(--paper);border-top:1px solid #c6b9ab}
-.film-contact .wrap{padding-left:calc(var(--pad-x) + min(25vw,23rem))}
 .film-home .ed-library{padding-block:3rem}
 @media(max-width:800px){
- .film-contact .wrap{padding-left:var(--pad-x)}
 }
 
 
