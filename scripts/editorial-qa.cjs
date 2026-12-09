@@ -41,7 +41,13 @@ const fs = require('node:fs');
         if (await page.locator('.ed-capability-list details').first().getAttribute('open') === null) errors.push('Capability accordion did not open');
       } else if (await page.locator('main.studio').count()) {
         if (await page.locator('#proyectos article a').count() !== 2) errors.push('Missing case links');
-        if (await page.locator('#soluciones ol li').count() !== 4) errors.push('Missing method steps');
+        if (await page.locator('.method ol li').count() !== 4) errors.push('Missing method steps');
+        if (await page.locator('#soluciones article').count() !== 4) errors.push('Missing studio services');
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.locator('#inicio').scrollIntoViewIfNeeded();
+        await page.evaluate(() => window.scrollTo({top: 240, behavior:'instant'}));
+        await page.waitForFunction(() => Number(document.querySelector('.opening').style.getPropertyValue('--progress')) > 0);
+        await page.emulateMedia({reducedMotion:'reduce'});
       } else {
         if (await page.locator('.xp-service').count() !== 5) errors.push('Expected five capability chapters');
         await page.locator('#metodologia summary').click();

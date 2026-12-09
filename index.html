@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="./assets/css/base.css?v=20261208d">
   <link rel="stylesheet" href="./assets/css/components.css?v=20261208d">
   <link rel="stylesheet" href="./assets/css/sections.css?v=20261208d">
-  <link rel="stylesheet" href="./assets/css/studio.css?v=1">
+  <link rel="stylesheet" href="./assets/css/studio.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -77,7 +77,7 @@
         <span>SoyCapitalmente</span>
       </a>
 
-      <nav class="main-nav" aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#metodologia">Cómo trabajamos</a><a href="#nosotros">Nosotros</a></nav>
+      <nav class="main-nav" aria-label="Navegación principal"><a href="#soluciones">Qué hacemos</a><a href="#proyectos">Trabajo</a><a href="#metodologia">Cómo trabajamos</a><a href="#nosotros">Nosotros</a></nav>
 
       <div class="header-actions">
         <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20SoyCapitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
@@ -106,7 +106,7 @@
   <div class="mobile-menu is-dark" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú móvil" hidden>
     <nav aria-label="Navegación móvil">
       <ul class="mobile-menu__list">
-        <li><a href="#proyectos" class="mobile-menu__link" data-menu-close><span>Proyectos</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="#soluciones" class="mobile-menu__link" data-menu-close>Qué hacemos</a></li><li><a href="#proyectos" class="mobile-menu__link" data-menu-close><span>Proyectos</span><span aria-hidden="true">→</span></a></li>
         <li><a href="#metodologia" class="mobile-menu__link" data-menu-close><span>Cómo trabajamos</span><span aria-hidden="true">→</span></a></li>
         
         <li><a href="#conocimiento" class="mobile-menu__link" data-menu-close><span>Conocimiento</span><span aria-hidden="true">→</span></a></li>
@@ -141,32 +141,29 @@
   </div>
 
   <main id="contenido" class="studio">
-    <section class="cover wrap" id="inicio">
-      <div>
-        <p class="eyeline">Estrategia, diseño y tecnología · México</p>
-        <h1>Tu negocio ya funciona.<br><em>¿Dónde se está atorando?</em></h1>
-        <p class="intro" id="problemas">En SoyCapitalmente investigamos qué frena tus ventas o complica tu operación. A partir de ahí diseñamos el proceso, la estrategia o el sistema que necesitas.</p>
-        <a class="story-link" href="#proyectos">Ver proyectos ↓</a>
+    <section class="opening" id="inicio">
+      <div class="cover wrap">
+        <p class="eyeline">SoyCapitalmente · Estudio de estrategia, diseño y tecnología</p>
+        <div class="optics" aria-hidden="true"><img src="/assets/img/apertura.webp" width="1250" height="1250" alt="" fetchpriority="high"></div>
+        <h1>¿Qué mueve<br><em>tu negocio?</em></h1>
+        <div class="opening-foot" id="problemas"><p>Investigamos cómo deciden tus clientes y cómo trabaja tu equipo. Con esa evidencia diseñamos ofertas, servicios y sistemas que puedes llevar a la práctica.</p><a class="story-link" href="#soluciones">Qué hacemos ↓</a></div>
       </div>
-      <figure class="route" aria-label="Recorrido de un pedido de SteffShopper">
-        <figcaption>SteffShopper <span>Recorrido de un pedido</span></figcaption>
-        <ol><li>Compra en tienda</li><li class="marked">Recepción en bodega<small>¿De quién es esta bolsa?</small></li><li>Armado de caja</li><li>Envío</li></ol>
-      </figure>
     </section>
-    <section id="proyectos" class="projects wrap">
-      <p class="eyeline">Proyectos</p>
-      <article class="commerce">
-        <div><h2>SteffShopper</h2><p class="lead">Dos bolsas iguales. Dos compradoras distintas.</p></div>
-        <div><p>Una compra en vivo pasa por varias manos antes del envío. Estudiamos dónde se pierde el rastro y propusimos identificar cada artículo desde su llegada a bodega.</p>
-        <a class="story-link" href="/proyectos/steffshopper/">Ver el caso SteffShopper ↗</a></div>
-      </article>
-      <article class="product">
-        <img src="/assets/img/virumi-feature.png" alt="Presentación de Virumi para organizar gastos, tareas y acuerdos entre roomies" loading="lazy">
-        <div><p class="eyeline">Producto propio</p><h2>Virumi</h2><p class="lead">¿Quién pagó el internet?</p><p>Diseñamos una app para que quienes comparten casa puedan repartir gastos, registrar pagos y consultar sus acuerdos.</p><a class="story-link" href="/proyectos/virumi/">Explorar Virumi ↗</a></div>
-      </article>
+    <section id="soluciones" class="practice wrap">
+      <div class="practice-heading"><p class="eyeline">Qué hacemos</p><h2>Las preguntas que guían nuestro trabajo.</h2></div>
+      <div class="questions">
+        <article id="estrategia_investigacion"><p class="eyeline">Estrategia e investigación</p><h3>¿Por qué te eligen?</h3><p>Entrevistamos a tus clientes y reconstruimos su decisión de compra. Con lo que aprendemos definimos a quién atender y qué ofrecerle.</p></article>
+        <article id="diseno_experiencias_productos"><p class="eyeline">Diseño de servicios y productos</p><h3>¿Dónde se complica la experiencia?</h3><p>Seguimos el recorrido de una persona al conocer, contratar y usar tu servicio. Diseñamos y probamos cambios en los puntos donde aparecen dudas.</p></article>
+        <article id="sistemas_tecnologia"><p class="eyeline">Sistemas y tecnología</p><h3>¿Qué sigue dependiendo de ti?</h3><p>Observamos las tareas que el equipo repite y dónde se pierde información. Diseñamos herramientas internas, aplicaciones y automatizaciones para ese trabajo.</p></article>
+        <article id="datos_rendimiento"><p class="eyeline">Datos y rendimiento</p><h3>¿Cómo sabrás si funcionó?</h3><p>Elegimos qué decisión necesitas tomar, qué señal observar y cómo medirla. Así damos forma a los indicadores y experimentos del negocio.</p></article>
+      </div>
     </section>
-    <section id="soluciones" class="method"><div class="wrap" id="laboratorio">
-      <div><p class="eyeline">Cómo trabajamos</p><h2 id="metodologia">Del problema a la decisión.</h2></div>
+    <section id="proyectos" class="projects wrap"><p class="eyeline">Trabajo documentado</p><h2>Del estudio a la práctica.</h2>
+      <article class="case-line"><div><p class="eyeline">Investigación y estrategia comercial</p><h3>SteffShopper</h3></div><div><p>Entrevistamos a compradoras, identificamos segmentos y documentamos las dudas que aparecen antes de comprar. El caso muestra cómo esos hallazgos orientaron el diseño de la oferta y qué hipótesis siguen en validación.</p><a class="story-link" href="/proyectos/steffshopper/">Leer la investigación ↗</a></div></article>
+      <article class="case-line"><div><p class="eyeline">Diseño y desarrollo de producto propio</p><h3>Virumi</h3></div><div><p>Diseñamos y construimos una aplicación para organizar gastos, tareas y acuerdos en una casa compartida. Documentamos las funciones implementadas y las preguntas de uso que seguimos evaluando.</p><a class="story-link" href="/proyectos/virumi/">Ver qué construimos ↗</a></div></article>
+    </section>
+    <section class="method" id="laboratorio"><div class="wrap">
+      <div><p class="eyeline">Cómo trabajamos</p><h2 id="metodologia">Datos para decidir.<br>Sistemas para crecer.</h2></div>
       <ol><li id="capacidad-1"><strong>Entender</strong><p>Escuchamos a tus clientes y seguimos el trabajo de tu equipo.</p></li><li id="capacidad-2"><strong>Decidir</strong><p>Elegimos contigo qué cambio vale la pena probar primero.</p></li><li id="capacidad-3"><strong>Construir</strong><p id="capacidad-4">Diseñamos la oferta, el servicio o el sistema que el equipo va a usar.</p></li><li id="capacidad-5"><strong>Medir</strong><p>Acordamos qué observar para saber si el cambio funciona.</p></li></ol>
     </div></section>
     <section id="nosotros" class="founder wrap">
@@ -314,7 +311,7 @@
   </footer>
 
   <script defer src="./assets/js/main.js?v=20261208d"></script>
-  <script defer src="./assets/js/studio.js?v=1"></script>
+  <script defer src="./assets/js/studio.js?v=2"></script>
 <script>
 (function(){
   function reveal(){var id=location.hash.slice(1);var target=document.getElementById(id);if(target&&target.tagName==="DETAILS"){target.open=true;}}
