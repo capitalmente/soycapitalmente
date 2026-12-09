@@ -65,6 +65,15 @@ const fs = require('node:fs');
         await page.locator('#studio-pause').click();
         if(await page.locator('#studio-pause').getAttribute('aria-pressed')!=='true') errors.push('Hero pause failed');
       }
+      if(await page.locator('.film-home').count()){
+        if(await page.locator('main button').count()) errors.push('Unexpected application controls');
+        if(await page.locator('.film-chapter').count()!==5) errors.push('Missing editorial chapter');
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.locator('#capacidad-3 [data-reveal]').scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>document.querySelector('#capacidad-3 [data-reveal]').classList.contains('film-arrive'));
+        await page.emulateMedia({reducedMotion:'reduce'});
+        if(await page.locator('#capacidad-3 [data-reveal]').evaluate(el=>getComputedStyle(el).animationName)!=='none') errors.push('Reduced motion not respected');
+      }
       reports.push({width,checks,errors,violations});
       failed ||= checks.scrollWidth > width || checks.h1 !== 1 || checks.brokenImages.length > 0 || checks.missingAnchors.length > 0 || errors.length > 0 || violations.some(v=>['critical','serious'].includes(v.impact));
       console.log(JSON.stringify(reports[reports.length-1]));
