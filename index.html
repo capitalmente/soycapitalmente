@@ -300,5 +300,12 @@
   </footer>
 
   <script defer src="./assets/js/main.js?v=20261208d"></script>
+<script>
+(function(){
+  function reveal(){var id=location.hash.slice(1);var target=document.getElementById(id);if(target&&target.tagName==="DETAILS"){target.open=true;}}
+  window.addEventListener("hashchange",reveal);reveal();
+  document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(a){var target=document.getElementById(a.getAttribute("href").slice(1));if(target&&target.tagName==="DETAILS")target.open=true;}});
+})();
+</script>
 </body>
 </html>
