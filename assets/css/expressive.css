@@ -45,3 +45,38 @@
 @media(max-width:800px){.expressive-home .ed-hero>.wrap{grid-template-columns:minmax(0,1fr)}.expressive-home .ed-hero h1{grid-column:1;grid-row:auto;font-size:clamp(3rem,11vw,6rem)}.expressive-home .ed-hero-bottom,.xp-hero-art{grid-column:1;grid-row:auto}.xp-hero-art{aspect-ratio:1.35}.xp-service-grid{gap:12px}.xp-service{grid-column:1/-1;min-height:320px}.xp-service-4 .xp-art{height:55%;width:55%}}
 @media(max-width:360px){.expressive-home .ed-hero h1{font-size:2.7rem}.expressive-home .xp-service h3{font-size:2.4rem}.xp-service{min-height:280px}}
 @media(prefers-reduced-motion:reduce){.xp-orbit{animation:none}.xp-art svg{transition:none}}
+
+/* Narrative edition: full-width chapters, not service cards. */
+.expressive-home .ed-hero>.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.expressive-home .xp-hero-art{aspect-ratio:9/7;background:#0b1220;overflow:hidden}
+.xp-hero-art img{width:100%;height:auto;animation:studio-arrive 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes studio-arrive{from{transform:scale(.94) rotate(-3deg);opacity:.25}to{transform:scale(1) rotate(0);opacity:1}}
+.expressive-home .xp-manifesto .wrap{display:block}
+.expressive-home .xp-manifesto h2{max-width:23ch;font-size:clamp(2.4rem,5.3vw,5.6rem);line-height:1.05;padding-block:clamp(24px,4vw,60px);border-bottom:1px solid #0b1220}
+.expressive-home .xp-manifesto h2:last-child{border:0;padding-bottom:0}
+.expressive-home .xp-services{padding-bottom:0}
+.xp-service-grid{display:block}
+.xp-service{display:block;padding:0;min-height:0}
+.xp-chapter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(28px,6vw,100px);padding-block:clamp(56px,8vw,110px)}
+.xp-service:nth-child(even) .xp-chapter{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.xp-service:nth-child(even) .xp-art{order:-1}
+.xp-chapter-copy{min-width:0}
+.xp-chapter .xp-index{position:static;display:block;margin-bottom:24px}
+.xp-chapter h3{font-size:clamp(2.6rem,5vw,5.6rem);line-height:1.02;max-width:14ch;text-wrap:balance}
+.expressive-home .xp-chapter p{margin-top:22px;max-width:32ch}
+.xp-chapter .xp-art{position:relative;inset:auto;width:100%;height:auto;z-index:auto;display:block;overflow:hidden;aspect-ratio:9/7}
+.xp-chapter .xp-art img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.xp-chapter .xp-art:hover img{transform:scale(1.035)}}
+.xp-service-0{background:#f8f7f3}
+.xp-service-1{background:#ffb16d}
+.xp-service-2{background:#b7a8ef}
+.xp-service-3{background:#0b1220;color:#f8f7f3}
+.xp-service-3 .xp-index{color:#b8f45b}
+.xp-service-4{background:#b8f45b}
+.expressive-home .ed-founder{background:#0b1220;color:#f8f7f3}
+.expressive-home .ed-contact{background:#b8f45b;color:#0b1220}
+.expressive-home .ed-contact .ed-link{background:#0b1220;border-color:#0b1220;color:#fff}
+.expressive-home .ed-contact .ed-link:hover{background:#fff;color:#0b1220}
+.expressive-home .ed-contact a:focus-visible{outline-color:#0b1220}
+@media(max-width:800px){.expressive-home .ed-hero>.wrap,.xp-chapter,.xp-service:nth-child(even) .xp-chapter{grid-template-columns:minmax(0,1fr)}.xp-service:nth-child(even) .xp-art{order:0}.xp-chapter .xp-index{margin-bottom:14px}.xp-chapter h3{font-size:clamp(2.4rem,9vw,4rem)}.xp-chapter{gap:26px}.expressive-home .xp-manifesto h2{font-size:clamp(2.2rem,8vw,4.4rem)}}
+@media(prefers-reduced-motion:reduce){.xp-hero-art img{animation:none}.xp-chapter .xp-art img{transition:none}}
