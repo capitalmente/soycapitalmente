@@ -53,3 +53,19 @@
 .ed-projects a:focus-visible,.ed-contact a:focus-visible{outline-color:#5eead4}
 @media(max-width:720px){.ed-hero-bottom,.ed-manifesto .wrap,.ed-split,.ed-project-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}.ed-hero-image{aspect-ratio:1.4}.ed-project-grid article:nth-child(2){margin-top:28px}.ed-projects h2{margin-bottom:32px}.ed-founder figure{max-width:500px}.editorial-home h1{font-size:clamp(2.85rem,10vw,5rem)}}
 @media(prefers-reduced-motion:reduce){.editorial-page *, .editorial-page *::before,.editorial-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Refinements: clear commercial hierarchy, robust grid and secondary content. */
+.editorial-home h1,.editorial-home h2{overflow-wrap:normal;hyphens:auto}
+.editorial-home h1{line-height:1.02}
+.editorial-home h2{line-height:1.07}
+.ed-split,.ed-manifesto .wrap,.ed-project-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ed-manifesto .wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.ed-project-grid article{min-width:0}
+.ed-reading{list-style:disc;padding-left:1.25rem;margin:0 0 24px;color:#475569}
+.ed-reading li+li{margin-top:8px}
+.ed-library .faq-item{background:transparent;border-radius:0;border-top:0;border-left:0;border-right:0}
+.ed-library .faq-item summary{font-family:var(--font-body);font-size:1rem;line-height:1.5}
+.ed-library .faq-item p{font-size:1rem;max-width:65ch}
+.ed-library details{scroll-margin-top:100px}
+.editorial-page .main-nav{gap:clamp(16px,3vw,48px)}
+@media(max-width:720px){.ed-split,.ed-manifesto .wrap,.ed-project-grid{grid-template-columns:minmax(0,1fr)}.editorial-home h1{max-width:none;font-size:clamp(2.65rem,9.8vw,5rem)}.ed-library details details{margin-inline-start:8px}}
