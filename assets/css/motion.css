@@ -1,0 +1,24 @@
+/* Motion and navigation: progressive enhancement, native scroll. */
+.editorial-page .motion-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1000;background:#0f766e;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.expressive-home .motion-chapter-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.expressive-home .motion-chapter-nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid #64736d;padding:8px 14px;color:#0b1220;text-decoration:none;font-size:.86rem;transition:background .2s,color .2s}
+.expressive-home .motion-chapter-nav a:hover,.expressive-home .motion-chapter-nav a[aria-current]{background:#0b1220;color:#f8f7f3}
+.expressive-home .motion-chapter-nav a:focus-visible{outline:2px solid #0f766e;outline-offset:3px}
+.expressive-home .xp-service{scroll-margin-top:100px}
+.expressive-home .xp-chapter .xp-art img{transform:translateY(var(--motion-offset,0px)) scale(1.065);transition:none}
+.expressive-home .ed-link span{display:inline-block;transition:transform .22s ease}
+@media(hover:hover){.expressive-home .ed-link:hover span{transform:translate(4px,-3px)}}
+.expressive-home .ed-link:active{scale:.98}
+.expressive-home .ed-library summary{min-height:44px;cursor:pointer}
+.expressive-home .ed-library details[open]>summary{border-bottom-color:#0f766e}
+@keyframes motion-copy{from{transform:translateY(18px)}to{transform:translateY(0)}}
+@keyframes motion-art{from{clip-path:inset(5% 5% 5% 5%);transform:scale(.97)}to{clip-path:inset(0);transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+  .expressive-home .motion-enter{animation:motion-copy .65s cubic-bezier(.2,.75,.25,1) both}
+  .expressive-home .xp-art.motion-enter{animation:motion-art .85s cubic-bezier(.2,.75,.25,1) both}
+  .expressive-home .xp-chapter-copy.motion-enter h3{animation:motion-copy .7s .08s cubic-bezier(.2,.75,.25,1) both}
+  .expressive-home .xp-chapter-copy.motion-enter p{animation:motion-copy .7s .15s cubic-bezier(.2,.75,.25,1) both}
+  .expressive-home .ed-hero h1{animation:motion-copy .8s cubic-bezier(.2,.75,.25,1) both}
+}
+@media(max-width:800px){.expressive-home .xp-chapter .xp-art img{transform:none}.expressive-home .motion-chapter-nav{gap:6px}.expressive-home .motion-chapter-nav a{font-size:.8rem;padding-inline:10px}.expressive-home .xp-service{scroll-margin-top:80px}}
+@media(prefers-reduced-motion:reduce){.expressive-home .motion-enter,.expressive-home .motion-enter *{animation:none!important;transition:none!important}.expressive-home .xp-chapter .xp-art img{transform:none}.expressive-home .ed-link:active{scale:1}}
