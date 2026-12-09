@@ -59,29 +59,35 @@
  }
 }
 @media(max-width:760px){.focus-layout{grid-template-columns:1fr;gap:2rem}.focus-map{max-width:35rem;justify-self:center}.focus-copy p{max-width:42ch}}
-.film-founder{background:#f5f2eb;color:#161414;padding-block:clamp(3rem,7vw,7rem)}
-.founder-spread{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr);column-gap:clamp(2rem,7vw,8rem);align-items:center}
-.founder-spread>.film-label{grid-column:1/-1;border-top:1px solid #aaa095;padding-top:1rem;margin-bottom:clamp(2rem,4vw,4rem)}
-.film-home .founder-spread h2{grid-column:1;grid-row:2;align-self:end;font-size:clamp(2.9rem,5.9vw,6.8rem);line-height:.99;letter-spacing:-.067em;text-wrap:pretty}
-.founder-spread h2 em{font:italic 1.12em/.86 Georgia,serif;color:#aa3822;letter-spacing:-.07em}
-.founder-portrait{grid-column:2;grid-row:2/4;perspective:1000px}
-.portrait-print{position:relative;background:#ff573d}
-.portrait-print img{aspect-ratio:4/4.6;object-fit:cover;object-position:50% 38%;transform-origin:bottom left}
-.founder-portrait figcaption{border-bottom:1px solid #aaa095;padding:.9em 0;color:#4c443f;letter-spacing:.075em}
-.founder-note{grid-column:1;grid-row:3;align-self:start;max-width:32ch;border-left:3px solid #ff573d;padding-left:1rem;margin-top:clamp(1.5rem,3vw,3rem)!important;font-size:clamp(1.1rem,1.6vw,1.45rem);line-height:1.4}
+.film-founder{background:#ff573d;color:#161414;padding-block:clamp(2rem,4vw,4.5rem)}
+.founder-spread>.film-label{border-top:1px solid #702b20;padding-top:.8rem;margin-bottom:clamp(1.6rem,3vw,3rem)}
+.founder-poster{position:relative;isolation:isolate;container-type:inline-size;display:grid;align-items:center;min-height:clamp(22rem,46vw,48rem)}
+.founder-portrait{position:absolute;inset:0 0 0 53%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.portrait-print{overflow:hidden;background:#342e29}
+.portrait-print img{height:100%;width:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1)}
+.founder-portrait figcaption{padding-top:.5rem;text-align:right;font-size:clamp(.6rem,.8vw,.78rem);letter-spacing:.07em}
+.film-home .founder-poster h2{position:relative;pointer-events:none;line-height:1;letter-spacing:-.055em;font-size:clamp(1.45rem,3.2vw,3.4rem)}
+.founder-poster h2 span{display:block;max-width:18ch;text-wrap:balance}
+.founder-poster h2 em{display:block;width:100%;font:italic 24cqw/.88 Georgia,serif;letter-spacing:-.095em;padding:.025em 0 .12em;margin-left:-.045em;
+ background:linear-gradient(90deg,#161414 0 54%,#f5f2eb 54%);color:transparent;background-clip:text}
+.founder-note{max-width:48ch;border-top:1px solid #702b20;margin-top:clamp(1.6rem,3vw,3rem)!important;padding-top:1rem;font-size:clamp(1.05rem,1.65vw,1.45rem);line-height:1.4}
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
-  .founder-portrait{view-timeline-name:--portrait}
-  .portrait-print img{animation:portrait-settle linear both;animation-timeline:--portrait;animation-range:entry 0% cover 45%}
-  @keyframes portrait-settle{from{transform:perspective(1000px) rotateY(-6deg) rotateZ(-1.6deg);filter:grayscale(1)}to{transform:none;filter:grayscale(0)}}
+  .founder-poster{view-timeline-name:--portrait}
+  .portrait-print img{animation:portrait-focus linear both;animation-timeline:--portrait;animation-range:entry 5% cover 54%}
+  @keyframes portrait-focus{from{transform:scale(1.13) translateY(2%)}to{transform:none}}
  }
 }
 @media(max-width:700px){
- .founder-spread{grid-template-columns:minmax(0,1fr)}
- .film-home .founder-spread h2{grid-area:auto;font-size:clamp(2.65rem,9.8vw,4.3rem)}
- .founder-portrait{grid-column:1;grid-row:3;justify-self:end;width:77%;margin-top:2rem!important}
- .founder-note{grid-column:1;grid-row:4}
+ .founder-poster{display:block;min-height:0;padding-top:36cqw;container-type:normal}
+ .founder-spread{container-type:inline-size}
+ .founder-portrait{inset:0 0 auto 38%;height:72cqw;grid-template-rows:auto minmax(0,1fr)}
+ .founder-poster h2 span:first-child{max-width:10ch;font-size:.78em}
+ .founder-poster h2 em{font-size:26cqw;background-image:linear-gradient(90deg,#161414 0 39%,#f5f2eb 39%);padding-bottom:.19em}
+ .founder-poster h2 span:last-child{margin-top:.35em;max-width:17ch}
+ .founder-portrait figcaption{grid-row:1;font-size:.54rem;padding:0 0 .45rem}
 }
+@media(forced-colors:active){.founder-poster h2 em{color:CanvasText;background:Canvas}}
 .film-contact{background:var(--lime);padding-block:clamp(60px,10vw,140px)}
 .film-home .film-contact h2{font-size:clamp(3rem,8vw,8.5rem);max-width:14ch;margin:30px 0}
 .film-contact p:not(.film-label){font-size:1.2rem;margin:24px 0}
