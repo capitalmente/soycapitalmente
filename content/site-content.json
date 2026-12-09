@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "brand": "Capitalmente",
+    "domain": "https://soycapitalmente.com/",
+    "slogan": "Datos para decidir. Sistemas para crecer.",
+    "positioning": "Capitalmente diseña e implementa soluciones empresariales integrando estrategia, investigación, diseño, tecnología y datos.",
+    "centralIdea": "Capitalmente no empieza vendiendo herramientas. Empieza entendiendo qué necesita resolver tu negocio y construye la solución adecuada.",
+    "gtmId": "GTM-K8K9L62M",
+    "facebookDomainVerification": "3tw7wj05ieqg1iot8c7wy5cft0pyy4",
+    "lastUpdated": "2026-12-08"
+  },
+  "channels": {
+    "whatsappCommercial": {
+      "status": "confirmado",
+      "phoneDisplay": "+52 55 5139 6193",
+      "defaultMessage": "Hola, me interesa conocer cómo Capitalmente podría ayudarme a resolver una necesidad de mi negocio.",
+      "url": "https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
+    },
+    "whatsappInformativeChannel": {
+      "status": "confirmado",
+      "url": "https://whatsapp.com/channel/0029Vb9878Q89inkoKxi5h0y",
+      "role": "Complemento informativo de solo lectura; no sustituye el contacto comercial ni el blog web."
+    },
+    "socialProfiles": {
+      "status": "no_disponible",
+      "note": "No se publican enlaces sociales hasta confirmar cuentas oficiales verificadas."
+    }
+  },
+  "navigation": [
+    { "label": "Soluciones", "href": "/#soluciones" },
+    { "label": "Proyectos", "href": "/#proyectos" },
+    { "label": "Metodología", "href": "/#metodologia" },
+    { "label": "Conocimiento", "href": "/#conocimiento" },
+    { "label": "Sobre nosotros", "href": "/#nosotros" }
+  ],
+  "solutions": [
+    {
+      "id": "estrategia_investigacion",
+      "title": "Estrategia e investigación",
+      "summary": "Para empresas que necesitan entender mejor a sus clientes, definir su propuesta de valor y ordenar decisiones comerciales antes de invertir.",
+      "deliverables": ["Diagnóstico empresarial", "Investigación de clientes y JTBD", "Segmentación", "Propuesta de valor y oferta", "Estrategia comercial"]
+    },
+    {
+      "id": "diseno_experiencias_productos",
+      "title": "Diseño de experiencias y productos",
+      "summary": "Para empresas que necesitan mejorar cómo sus clientes descubren, comprenden, utilizan o contratan sus productos y servicios.",
+      "deliverables": ["Experiencias web estratégicas", "Arquitectura de información", "Diseño UX/UI y prototipos", "Recorridos de cliente (Customer Journey)", "Diseño de servicios"]
+    },
+    {
+      "id": "sistemas_tecnologia",
+      "title": "Sistemas y tecnología",
+      "summary": "Para empresas que necesitan organizar información, digitalizar procesos manuales o construir herramientas digitales propias.",
+      "deliverables": ["Aplicaciones web y móviles", "Sistemas administrativos", "Herramientas internas", "Automatizaciones justificadas", "Integraciones e IA aplicada"]
+    },
+    {
+      "id": "datos_rendimiento",
+      "title": "Datos y rendimiento",
+      "summary": "Para empresas que necesitan comprender qué funciona en sus canales, identificar oportunidades y respaldar decisiones comerciales con evidencia.",
+      "deliverables": ["Planes de medición", "Instrumentación de eventos", "Tableros de indicadores", "Evaluación de rendimiento", "Planes de experimentación"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "steffshopper",
+      "name": "SteffShopper",
+      "type": "Caso empresarial · Comercio internacional",
+      "url": "/proyectos/steffshopper/",
+      "stages": {
+        "investigacion_jtbd": "investigacion",
+        "estrategia_oferta": "diseno",
+        "marca_ux_web": "implementacion",
+        "app_shoppers_admin": "desarrollo",
+        "analitica_experimentos": "validacion"
+      },
+      "pendingMaterials": "Capturas autorizadas y anonimizadas; resultados cuantitativos comprobados."
+    },
+    {
+      "id": "virumi",
+      "name": "Virumi",
+      "type": "Producto digital propio · App móvil",
+      "url": "/proyectos/virumi/",
+      "verifiedVersion": "1.2.0+5",
+      "verifiedStack": ["Flutter >=3.19.0", "Riverpod", "GoRouter", "Supabase (Auth, PostgreSQL, Realtime, Storage)", "Google Sign-In", "QR", "Notificaciones locales"],
+      "stages": {
+        "auth_home_tasks_finances_wiki_chat": "desarrollo_construido",
+        "retencion_publicacion_fase2": "validacion"
+      }
+    }
+  ],
+  "articles": [
+    {
+      "date": "2026-07-09",
+      "category": "Operación empresarial y tecnología",
+      "title": "Automatizar sin estrategia solo escala el desorden",
+      "fullTextStatus": "pendiente_migracion_web"
+    },
+    {
+      "date": "2026-06-26",
+      "category": "Marketing y ventas · Psicología del consumidor",
+      "title": "El peor competidor en ventas no siempre es otra empresa: muchas veces es la no decisión",
+      "fullTextStatus": "pendiente_migracion_web"
+    },
+    {
+      "date": "2026-06-23",
+      "category": "Estrategia y finanzas operativas",
+      "title": "El crecimiento no solo trae ingresos: también exige caja",
+      "fullTextStatus": "pendiente_migracion_web"
+    }
+  ]
+}

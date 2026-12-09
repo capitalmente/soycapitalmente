@@ -5,44 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Página no encontrada (404) — Capitalmente</title>
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#05060A">
+  <meta name="theme-color" content="#0B1220">
 
   <link rel="icon" href="/assets/img/favicon.png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261208c">
-  <link rel="stylesheet" href="/assets/css/base.css?v=20261208c">
-  <link rel="stylesheet" href="/assets/css/components.css?v=20261208c">
-  <link rel="stylesheet" href="/assets/css/inner.css?v=20261208c">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261208d">
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261208d">
+  <link rel="stylesheet" href="/assets/css/components.css?v=20261208d">
+  <link rel="stylesheet" href="/assets/css/case-study.css?v=20261208d">
 </head>
-<body class="bg-hud-grid" data-page-type="error_404">
-  <header class="hud-nav">
-    <div class="wrap hud-nav__inner">
-      <a href="/" class="hud-brand" aria-label="Capitalmente — Inicio">
-        <span>CM</span><span class="hud-brand__dot" aria-hidden="true"></span>
+<body class="band-canvas" data-page-type="error_404">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a href="/" class="brand-lockup" aria-label="Capitalmente — Volver al inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Capitalmente</span>
       </a>
-      <a href="/" class="btn btn--ghost btn--sm">Ir al inicio</a>
+      <a href="/" class="btn btn--secondary btn--sm">Ir al inicio</a>
     </div>
   </header>
 
-  <main class="inner-hero" style="min-height: 78svh; display: flex; align-items: center;">
-    <div class="wrap">
-      <span class="hud-tag"><span class="hud-tag__box">404</span><span>Ruta no encontrada</span></span>
-      <h1>NO ENCONTRAMOS ESTA PÁGINA<span class="sq-dot" aria-hidden="true"></span></h1>
-      <p class="inner-hero__lead">Es posible que el enlace haya cambiado de dirección. Puedes regresar al inicio, explorar nuestros proyectos o escribirnos directamente.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem;">
-        <a href="/" class="btn btn--accent">Volver al inicio →</a>
-        <a href="/#proyectos" class="btn btn--ghost">Ver proyectos</a>
-        <a href="/#soluciones" class="btn btn--ghost">Ver soluciones</a>
+  <main id="contenido" class="wrap error-page">
+    <div class="error-page__inner">
+      <span class="eyebrow">Error 404</span>
+      <h1>No encontramos la página que buscas.</h1>
+      <p class="lead">
+        Es posible que el enlace haya cambiado de dirección o ya no esté publicado. Puedes volver a nuestras secciones principales o escribirnos directamente si buscabas información específica.
+      </p>
+
+      <div class="error-page__links">
+        <a href="/" class="btn btn--primary">Volver al inicio</a>
+        <a href="/#proyectos" class="btn btn--secondary">Ver proyectos</a>
+        <a href="/#soluciones" class="btn btn--secondary">Ver soluciones</a>
+        <a href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20conocer%20c%C3%B3mo%20Capitalmente%20podr%C3%ADa%20ayudarme%20a%20resolver%20una%20necesidad%20de%20mi%20negocio."
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn--tertiary"
+           data-wa-commercial
+           data-section-id="error_404"
+           data-cta-id="error_404_whatsapp"
+           data-cta-position="error_404">
+          Hablemos de tu negocio por WhatsApp →
+        </a>
       </div>
     </div>
   </main>
 
-  <footer class="wrap" style="padding-block: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-family: var(--f-mono); font-size: 0.74rem; color: var(--fg-subtle);">
-    <span>&copy; 2026 CAPITALMENTE — DATOS PARA DECIDIR. SISTEMAS PARA CRECER.</span>
-    <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
+  <footer class="site-footer is-dark">
+    <div class="wrap">
+      <div class="footer__bottom" style="margin-top: 0; padding-top: 0; border-top: 0;">
+        <span>&copy; 2026 Capitalmente — Datos para decidir. Sistemas para crecer.</span>
+        <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
+      </div>
+    </div>
   </footer>
+
+  <script defer src="/assets/js/main.js?v=20261208d"></script>
 </body>
 </html>
