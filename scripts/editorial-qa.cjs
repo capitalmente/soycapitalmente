@@ -1,0 +1,48 @@
+const { chromium } = require('playwright');
+const { default: AxeBuilder } = require('@axe-core/playwright');
+const fs = require('node:fs');
+(async () => {
+  fs.mkdirSync('qa-output', { recursive: true });
+  const browser = await chromium.launch();
+  const reports = [];
+  let failed = false;
+  try {
+    for (const width of [320, 390, 768, 1440]) {
+      const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url());
+        return url.hostname === '127.0.0.1' ? route.continue() : route.abort();
+      });
+      await page.goto('http://127.0.0.1:8080/', {waitUntil:'networkidle'});
+      await page.evaluate(() => document.fonts.ready);
+      const checks = await page.evaluate(() => ({
+        width: innerWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        h1: document.querySelectorAll('h1').length,
+        brokenImages: Array.from(document.images).filter(i => i.complete && !i.naturalWidth).map(i => i.src),
+        missingAnchors: Array.from(document.querySelectorAll('a[href^="#"]')).map(a => a.hash.slice(1)).filter(id => id && !document.getElementById(id))
+      }));
+      await page.screenshot({path:'qa-output/home-'+width+'.png',fullPage:true,animations:'disabled'});
+      const axe = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+      const violations = axe.violations.map(v => ({id:v.id,impact:v.impact,nodes:v.nodes.map(n => n.target)}));
+      const menu = page.locator('#menu-toggle');
+      if (await menu.isVisible()) {
+        await menu.click();
+        if (await menu.getAttribute('aria-expanded') !== 'true') errors.push('Mobile menu did not open');
+        await page.keyboard.press('Escape');
+        if (await menu.getAttribute('aria-expanded') !== 'false') errors.push('Mobile menu did not close');
+      }
+      await page.locator('.ed-capability-list summary').first().click();
+      if (!(await page.locator('.ed-capability-list details').first().getAttribute('open') !== null)) errors.push('Capability accordion did not open');
+      reports.push({width,checks,errors,violations});
+      failed ||= checks.scrollWidth > width || checks.h1 !== 1 || checks.brokenImages.length > 0 || checks.missingAnchors.length > 0 || errors.length > 0 || violations.some(v=>['critical','serious'].includes(v.impact));
+      await page.close();
+    }
+  } finally {
+    fs.writeFileSync('qa-output/report.json',JSON.stringify(reports,null,2));
+    await browser.close();
+  }
+  if(failed) process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1});
