@@ -3,6 +3,11 @@
  const mq=matchMedia('(prefers-reduced-motion: reduce)');
  const targets=[...root.querySelectorAll('[data-reveal],[data-art]')];
  const art=[...root.querySelectorAll('[data-art] img,.film-hero-image img')];
+ const chapters = [...root.querySelectorAll('.film-chapter')];
+ const poses = [...root.querySelectorAll('.copper-stage .plate')];
+ const desktop = matchMedia('(min-width:801px) and (min-height:610px) and (prefers-reduced-motion:no-preference)');
+ let active = 0;
+ root.classList.add('enhanced');
  let observer,frame=0;
  function configure(){
   observer?.disconnect();
@@ -14,6 +19,15 @@
  }
  function paint(){
   frame=0;
+  if (desktop.matches) {
+   const focus = innerHeight * .51;
+   const next = chapters.reduce((index, chapter, i) => chapter.getBoundingClientRect().top <= focus ? i : index, 0);
+   if (next !== active) {
+    poses[active].classList.remove('current');
+    poses[next].classList.add('current');
+    active = next;
+   }
+  }
   for(const img of art){
    if(mq.matches||innerWidth<=800){img.style.removeProperty('--film-offset');continue;}
    const rect=img.parentElement.getBoundingClientRect();
