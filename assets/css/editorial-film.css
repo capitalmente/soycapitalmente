@@ -200,19 +200,19 @@
  border-top:1px solid #b6ada1;padding-top:1rem;margin-bottom:clamp(2.5rem,5vw,5rem);
 }
 .manifesto-premises{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8%;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(.8rem,5vw,5rem);text-align:center;
 }
 .film-home .manifesto-premises h2{
- max-width:19ch;font-size:clamp(1.65rem,3.45vw,3.75rem);line-height:1.08;
- letter-spacing:-.055em;text-wrap:balance;
+ display:grid;grid-template-rows:subgrid;grid-row:span 3;margin:0;
+ font-size:clamp(1.2rem,3.1vw,3.5rem);line-height:1.12;letter-spacing:-.045em;text-wrap:balance;
 }
-.manifesto-premises h2:last-child{justify-self:end}
+.manifesto-premises h2 span{display:block}
 .manifesto-premises em,.manifesto-resolution em{
  display:block;font-family:Georgia,serif;font-weight:400;font-style:italic;
 }
 .manifesto-fold{position:relative;margin:clamp(1.5rem,3vw,3rem) 0 1rem}
 .manifesto-fold svg{display:block;width:100%;height:clamp(3rem,8vw,8rem)}
-.manifesto-fold path{fill:none;stroke:#bc442a;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.manifesto-fold path{fill:none;stroke:#dc4b30;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .manifesto-fold span{
  position:absolute;top:89.1%;left:50%;width:.8rem;aspect-ratio:1;
  background:#ff573d;transform:translate(-50%,-50%);border-radius:2px;
@@ -220,7 +220,7 @@
 .film-home .manifesto-resolution{
  text-align:center;font-size:clamp(2.4rem,6.25vw,7rem);line-height:1.03;letter-spacing:-.065em;
 }
-.manifesto-resolution em{color:#a83a25;letter-spacing:-.055em}
+.manifesto-resolution em{color:#9d3825;letter-spacing:-.055em}
 @supports (animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
   .manifesto-fold svg{animation:manifesto-focus linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
@@ -228,9 +228,11 @@
  }
 }
 @media(max-width:640px){
- .manifesto-premises{grid-template-columns:1fr;gap:1.5rem}
- .film-home .manifesto-premises h2{max-width:18ch;font-size:clamp(1.55rem,6.4vw,2.25rem)}
- .manifesto-premises h2:last-child{text-align:right}
+ .film-manifesto .film-label{margin-bottom:2rem}
+ .film-home .manifesto-premises h2{font-size:clamp(1.1rem,4.5vw,1.75rem);line-height:1.16}
+ .manifesto-fold{margin:1.25rem 0}
+ .manifesto-fold svg{height:clamp(3.3rem,12vw,4.8rem)}
+ .film-home .manifesto-resolution{font-size:clamp(2rem,8.2vw,3.1rem)}
  .manifesto-resolution em{text-wrap:balance}
 }
 
