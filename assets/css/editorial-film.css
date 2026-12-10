@@ -60,35 +60,21 @@
 }
 @media(max-width:760px){.focus-layout{grid-template-columns:1fr;gap:2rem}.focus-map{max-width:35rem;justify-self:center}.focus-copy p{max-width:42ch}}
 .film-founder{background:#ff573d;color:#161414;padding-block:clamp(2rem,4vw,4.5rem)}
-.founder-spread>.film-label{border-top:1px solid #702b20;padding-top:.8rem;margin-bottom:clamp(1.6rem,3vw,3rem)}
-.founder-poster{position:relative;isolation:isolate;container-type:inline-size;display:grid;align-items:center;min-height:clamp(22rem,46vw,48rem)}
-.founder-portrait{position:absolute;inset:0 0 0 53%;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.portrait-print{overflow:hidden;background:#342e29}
-.portrait-print img{height:100%;width:100%;object-fit:cover;object-position:50% 35%;filter:grayscale(1)}
-.founder-portrait figcaption{padding-top:.5rem;text-align:right;font-size:clamp(.6rem,.8vw,.78rem);letter-spacing:.07em}
-.film-home .founder-poster h2{position:relative;pointer-events:none;line-height:1;letter-spacing:-.055em;font-size:clamp(1.45rem,3.2vw,3.4rem)}
-.founder-poster h2 span{display:block;max-width:18ch;text-wrap:balance}
-.founder-poster h2 em{display:block;width:100%;font:italic 24cqw/.88 Georgia,serif;letter-spacing:-.095em;padding:.025em 0 .12em;margin-left:-.045em;
- background:linear-gradient(90deg,#161414 0 54%,#f5f2eb 54%);color:transparent;background-clip:text}
-.founder-note{max-width:48ch;border-top:1px solid #702b20;margin-top:clamp(1.6rem,3vw,3rem)!important;padding-top:1rem;font-size:clamp(1.05rem,1.65vw,1.45rem);line-height:1.4}
+.team-spread>.film-label{border-top:1px solid #702b20;padding-top:.8rem;margin-bottom:clamp(1.6rem,3vw,3rem)}
+.team-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.film-home .team-copy h2{font-size:clamp(2.65rem,4.6vw,5.5rem);line-height:1;letter-spacing:-.065em}
+.team-copy h2 em{display:block;font:italic 1.96em/.99 Georgia,serif;letter-spacing:-.09em;margin-left:-.035em}
+.team-copy p{border-top:1px solid #813622;padding-top:1em;margin-top:1.6rem;max-width:42ch;font-size:clamp(1rem,1.4vw,1.28rem);line-height:1.45}
+.team-portrait img{width:100%;height:auto;display:block}
+.film-home .team-portrait figcaption{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #702b20;padding-top:.7rem;color:#161414;font-size:clamp(.8rem,1.1vw,1.08rem);letter-spacing:0;text-transform:none}
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
-  .founder-poster{view-timeline-name:--portrait}
-  .portrait-print img{animation:portrait-focus linear both;animation-timeline:--portrait;animation-range:entry 5% cover 54%}
-  @keyframes portrait-focus{from{transform:scale(1.13) translateY(2%)}to{transform:none}}
+  .team-portrait{view-timeline-name:--team}
+  .team-portrait img{animation:team-arrive linear both;animation-timeline:--team;animation-range:entry 0% cover 40%}
+  @keyframes team-arrive{from{transform:translateY(.65rem) scale(.98);transform-origin:bottom}to{transform:none;transform-origin:bottom}}
  }
 }
-@media(max-width:700px){
- .founder-poster{display:block;min-height:0;padding-top:36cqw;container-type:normal}
- .founder-spread{container-type:inline-size}
- .founder-portrait{inset:0 0 auto 38%;height:72cqw;grid-template-rows:auto minmax(0,1fr)}
- .founder-poster h2 span:first-child{max-width:10ch;font-size:.78em}
- .founder-poster h2 em{font-size:26cqw;background-image:linear-gradient(90deg,#161414 0 39%,#f5f2eb 39%);padding-bottom:.19em}
- .founder-poster h2 span:last-child{margin-top:.35em;max-width:17ch}
- .founder-portrait figcaption{grid-row:1;font-size:.54rem;padding:0 0 .45rem}
-}
-@media(forced-colors:active){.founder-poster h2 em{color:CanvasText;background:Canvas}}
-/* The square from the first scene becomes the point of the closing question. */
+@media(max-width:720px){.team-editorial{grid-template-columns:1fr}.team-portrait{width:min(100%,28rem);justify-self:center}.film-home .team-copy h2{font-size:clamp(2.25rem,7.8vw,3.4rem)}}
 .film-contact{background:#161414;color:#f5f2eb;padding-block:clamp(3rem,6vw,6rem)}
 .conversation>.film-label{border-top:1px solid #675d55;padding-top:1rem}
 .conversation-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:4%;padding-block:clamp(2rem,4vw,4rem)}
