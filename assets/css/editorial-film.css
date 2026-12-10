@@ -59,19 +59,32 @@
  }
 }
 @media(max-width:760px){.focus-layout{grid-template-columns:1fr;gap:2rem}.focus-map{max-width:35rem;justify-self:center}.focus-copy p{max-width:42ch}}
-.film-founder{background:#ff573d;color:#161414;padding-block:clamp(2rem,4vw,4.5rem)}
+.film-founder{background:radial-gradient(ellipse at 66% 27%,#ffb28a 0,transparent 49%),linear-gradient(158deg,#ff714d 8%,#ff573d 64%,#db482e);color:#161414;padding-block:clamp(2rem,4vw,4.5rem);overflow:clip}
 .team-spread>.film-label{border-top:1px solid #702b20;padding-top:.8rem;margin-bottom:clamp(1.6rem,3vw,3rem)}
 .team-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
 .film-home .team-copy h2{font-size:clamp(2.65rem,4.6vw,5.5rem);line-height:1;letter-spacing:-.065em}
 .team-copy h2 em{display:block;font:italic 1.96em/.99 Georgia,serif;letter-spacing:-.09em;margin-left:-.035em}
 .team-copy p{border-top:1px solid #813622;padding-top:1em;margin-top:1.6rem;max-width:42ch;font-size:clamp(1rem,1.4vw,1.28rem);line-height:1.45}
-.team-portrait img{width:100%;height:auto;display:block}
-.film-home .team-portrait figcaption{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #702b20;padding-top:.7rem;color:#161414;font-size:clamp(.8rem,1.1vw,1.08rem);letter-spacing:0;text-transform:none}
+.team-studio{position:relative;isolation:isolate}
+.team-studio::before,.team-studio::after{content:"";position:absolute;pointer-events:none}
+.team-studio::before{
+ inset:0;background:url("../img/manuel-jorge.webp") center bottom/contain no-repeat;
+ transform-origin:50% 100%;transform:translateX(4%) skewX(-6deg) scaleY(.94);
+ filter:brightness(0) blur(10px);opacity:.24;
+}
+.team-studio::after{
+ left:0;right:-5%;bottom:-3%;height:15%;
+ background:radial-gradient(ellipse 24% 15% at 30% 79%,#432014a3,transparent),
+ radial-gradient(ellipse 17% 15% at 81% 80%,#432014ab,transparent),
+ radial-gradient(ellipse 50% 37% at 56% 68%,#6a2a1a85,transparent);
+}
+.team-studio img{position:relative;z-index:1;width:100%;height:auto;display:block}
+.film-home .team-portrait figcaption{position:relative;display:flex;justify-content:space-between;gap:1rem;margin-top:1.4rem;border-top:1px solid #702b20;padding-top:.7rem;color:#161414;font-size:clamp(.8rem,1.1vw,1.08rem);letter-spacing:0;text-transform:none}
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
-  .team-portrait{view-timeline-name:--team}
-  .team-portrait img{animation:team-arrive linear both;animation-timeline:--team;animation-range:entry 0% cover 40%}
-  @keyframes team-arrive{from{transform:translateY(.65rem) scale(.98);transform-origin:bottom}to{transform:none;transform-origin:bottom}}
+  .team-studio{view-timeline-name:--team}
+  .team-studio::before{animation:studio-shadow linear both;animation-timeline:--team;animation-range:entry 10% cover 60%}
+  @keyframes studio-shadow{from{transform:translateX(2%) skewX(-3deg) scaleY(.97)}to{transform:translateX(4%) skewX(-6deg) scaleY(.94)}}
  }
 }
 @media(max-width:720px){.team-editorial{grid-template-columns:1fr}.team-portrait{width:min(100%,28rem);justify-self:center}.film-home .team-copy h2{font-size:clamp(2.25rem,7.8vw,3.4rem)}}
