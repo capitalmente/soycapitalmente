@@ -41,7 +41,7 @@
   width: 2.1rem;
   height: 2.1rem;
   flex: none;
-  background: url("../img/soycapitalmente-mark.svg") center / contain no-repeat;
+  background: url("../img/soycapitalmente-mark.svg?v=2") center / contain no-repeat;
 }
 .brand-lockup {
   gap: .3rem;
