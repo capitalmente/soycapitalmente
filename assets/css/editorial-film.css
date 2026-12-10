@@ -250,3 +250,30 @@
  .film-services-intro{grid-template-columns:1fr;gap:1.4rem;padding-block:3.5rem 2rem}
  .services-assembly{width:min(100%,24rem);justify-self:center}
 }
+
+/* A visible question index leads into the closing signature. */
+.closing-faq{background:#f5f2eb;color:#161414;padding-block:clamp(3.5rem,7vw,7rem)}
+.faq-spread{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:6%}
+.film-home .closing-faq h2{align-self:start;position:sticky;top:calc(var(--header-h) + 1.5rem);font-size:clamp(2.75rem,5.6vw,6rem);line-height:.95}
+.closing-faq h2 em{display:block;color:#a83a25;font:italic 1em/1 Georgia,serif}
+.faq-questions{border-top:1px solid #867b71}
+.closing-faq .faq-item{border-color:#b4a99d}
+.closing-faq summary{color:#161414;font-size:clamp(1.05rem,1.55vw,1.45rem);line-height:1.25;min-height:54px;padding:.95em .25em}
+.closing-faq summary::after{content:"";width:1.05rem;height:1.05rem;flex:none;background:linear-gradient(#a23820,#a23820) center/100% 2px no-repeat,linear-gradient(#a23820,#a23820) center/2px 100% no-repeat}
+.closing-faq [open]>summary::after{background-size:100% 2px,2px 0}
+.closing-faq .faq-item[open]{border-left:3px solid #ff573d;padding-left:1rem}
+.closing-faq .faq-item[open] summary{color:#953623}
+.closing-faq .faq-item__answer{font-size:1rem;line-height:1.55;padding:.25rem .5rem 1.5rem .25rem;max-width:62ch}
+.film-home .ed-library{background:#ece7df;border-top:1px solid #bbafa1}
+.closing-footer{background:#161414;color:#f5f2eb}
+.closing-signature{border-block:1px solid #655c54;padding-block:clamp(1rem,2.6vw,3rem);margin-bottom:2.5rem;container-type:inline-size}
+.closing-signature a{display:inline-block;color:#f5f2eb;font:700 13.1cqw/.98 var(--font-display);letter-spacing:-.084em;text-decoration:none}
+.closing-signature a span{font-weight:400}
+.closing-signature i{display:inline-block;width:.13em;height:.13em;margin-left:.04em;background:#ff573d}
+.closing-signature p{margin-top:.7rem;color:#e0d8ce;font-size:clamp(.95rem,1.5vw,1.35rem)}
+.closing-footer .footer__grid{grid-template-columns:1fr 1fr 1.3fr;gap:clamp(1rem,4vw,4rem)}
+.closing-footer .footer__heading{color:#ff8c70}
+.closing-footer .footer__list a{color:#f5f2eb;min-height:44px;font-size:clamp(.98rem,1.25vw,1.15rem)}
+.closing-footer a:focus-visible{outline:2px solid #ff876b;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.closing-faq summary::after{transition:background-size .18s ease}.closing-signature i{transition:transform .2s ease}.closing-signature a:is(:hover,:focus-visible) i{transform:translateY(-.1em)}}
+@media(max-width:760px){.faq-spread{grid-template-columns:1fr;gap:2rem}.film-home .closing-faq h2{position:static}.closing-footer .footer__grid{grid-template-columns:1fr 1fr}.closing-footer .footer__grid>div:last-child{grid-column:1/-1}}
