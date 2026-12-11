@@ -313,9 +313,26 @@
 @media(max-width:760px){.atlas-cover{grid-template-columns:1fr;gap:1.5rem}.atlas-cover nav{gap:0 1rem}}
 @media(prefers-reduced-motion:no-preference){.work-stage .sample-page{animation:sample-settle .28s ease-out both}@keyframes sample-settle{from{transform:translateY(.5rem) rotate(-.9deg)}to{transform:none}}}
 
-.strategy-pillars{list-style:none;counter-reset:pillar;margin:0;padding:0;border-top:2px solid #161414}
-.strategy-pillars li{counter-increment:pillar;border-bottom:1px solid #afa598;padding:1rem 0 1rem 2.6rem;position:relative}
-.strategy-pillars li::before{content:counter(pillar,decimal-leading-zero);position:absolute;left:0;top:1.1rem;color:#963720;font:.85rem monospace}
-.film-home .strategy-pillars h3{font-size:clamp(1.35rem,2.1vw,2rem);margin-bottom:.3rem}
-.strategy-pillars p{line-height:1.45;max-width:55ch}
+.strategy-model {min-width:0}
+.strategy-pillars {
+  display:grid; gap:.8rem; list-style:none; padding:0; margin:0;
+  background:linear-gradient(#ff573d,#ff573d) center / 2px 100% no-repeat;
+}
+.strategy-pillars li {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(2.5rem,5vw,4rem);
+  align-items:center; gap:1rem; padding:clamp(1rem,2vw,1.6rem);
+  background:#161414; color:#f5f2eb; border-radius:.55rem;
+}
+.film-home .strategy-pillars h3 {
+  color:#ff785e; font:600 .8rem/1.25 monospace; letter-spacing:.08em;
+  text-transform:uppercase; margin:0 0 .4rem;
+}
+.atlas-cover .strategy-pillars p {
+  margin:0; color:#f5f2eb; font-size:clamp(1.12rem,1.8vw,1.65rem); line-height:1.18;
+}
+.strategy-pillars svg {width:100%; color:#ff785e}
+.atlas-cover .strategy-base {
+  padding-top:1rem; margin:1rem 0 0; border-top:1px solid #aa9c8e;
+  color:#443b35; text-align:center; line-height:1.45;
+}
 .atlas-cover nav{grid-column:1/-1;margin-top:clamp(1.5rem,3vw,3rem)}
