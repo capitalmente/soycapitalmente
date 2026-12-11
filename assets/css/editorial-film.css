@@ -292,7 +292,7 @@
 
 .worktable{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:7%;padding-bottom:clamp(3rem,6vw,7rem)}
 .work-stream article{border-top:1px solid #ad9e90;padding:2rem 0;scroll-margin-top:calc(var(--header-h) + 1rem)}
-.film-home .work-stream h3{font-size:clamp(1.8rem,3vw,3.3rem);margin-bottom:.4em}
+.film-home .work-stream article>h4{font-size:clamp(1.8rem,3vw,3.3rem);margin-bottom:.4em}
 .work-stream article>p{font-size:clamp(1rem,1.2vw,1.17rem);line-height:1.5;max-width:49ch}
 .work-stream article>.atlas-tools{font-size:.95rem;color:#963720;margin:.9rem 0}
 .work-sample{color:#f5f2eb;background:#211e1c;padding:clamp(1.2rem,3vw,3rem)}
@@ -313,26 +313,12 @@
 @media(max-width:760px){.atlas-cover{grid-template-columns:1fr;gap:1.5rem}.atlas-cover nav{gap:0 1rem}}
 @media(prefers-reduced-motion:no-preference){.work-stage .sample-page{animation:sample-settle .28s ease-out both}@keyframes sample-settle{from{transform:translateY(.5rem) rotate(-.9deg)}to{transform:none}}}
 
-.strategy-model {min-width:0}
-.strategy-pillars {
-  display:grid; gap:.8rem; list-style:none; padding:0; margin:0;
-  background:linear-gradient(#ff573d,#ff573d) center / 2px 100% no-repeat;
+.work-chapter {scroll-margin-top:calc(var(--header-h) + 1rem)}
+.work-chapter + .work-chapter {margin-top:clamp(2.8rem,6vw,6rem)}
+.film-home .work-chapter > h3 {
+  border-top:4px solid #161414; padding-top:.3em; margin:0;
+  color:#161414; font-size:clamp(2.7rem,5vw,5rem); line-height:1.02;
 }
-.strategy-pillars li {
-  display:grid; grid-template-columns:minmax(0,1fr) clamp(2.5rem,5vw,4rem);
-  align-items:center; gap:1rem; padding:clamp(1rem,2vw,1.6rem);
-  background:#161414; color:#f5f2eb; border-radius:.55rem;
+.work-chapter > p {
+  margin:.4rem 0 1.3rem; font:italic clamp(1.25rem,2.4vw,2rem)/1.2 Georgia,serif; color:#a83a25;
 }
-.film-home .strategy-pillars h3 {
-  color:#ff785e; font:600 .8rem/1.25 monospace; letter-spacing:.08em;
-  text-transform:uppercase; margin:0 0 .4rem;
-}
-.atlas-cover .strategy-pillars p {
-  margin:0; color:#f5f2eb; font-size:clamp(1.12rem,1.8vw,1.65rem); line-height:1.18;
-}
-.strategy-pillars svg {width:100%; color:#ff785e}
-.atlas-cover .strategy-base {
-  padding-top:1rem; margin:1rem 0 0; border-top:1px solid #aa9c8e;
-  color:#443b35; text-align:center; line-height:1.45;
-}
-.atlas-cover nav{grid-column:1/-1;margin-top:clamp(1.5rem,3vw,3rem)}
