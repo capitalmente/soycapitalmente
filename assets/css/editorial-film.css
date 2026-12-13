@@ -45,34 +45,37 @@
 .film-home .focus-copy h2{font-size:clamp(3.6rem,7.8vw,8.6rem);line-height:.94;letter-spacing:-.07em}
 .focus-copy h2 em,.film-services-intro h2 em{font:italic 1em/.97 Georgia,serif;letter-spacing:-.06em}
 .focus-copy h2 em{color:#ff7659}
-.focus-copy p{max-width:35ch;margin-top:1.7rem;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.55}
+.focus-copy p{text-wrap:balance;max-width:35ch;margin-top:1.7rem;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.55}
 .focus-map{display:block;width:100%;overflow:visible}
-.focus-route path{fill:none;stroke-linecap:round}
-.focus-name{font:500 20px "Space Grotesk",sans-serif;fill:#f5f2eb;letter-spacing:-.04em}
-.focus-index{font:12px monospace;fill:#ff886c}
-.focus-current,.focus-halo{opacity:0}
-.focus-current{stroke:#ff6840;stroke-width:5;--pulse:32;stroke-dasharray:var(--pulse) 115}
-.focus-output .focus-current{stroke-width:10;--pulse:52}
+.focus-route text{dominant-baseline:central}
+.focus-name{font:500 23px "Space Grotesk",sans-serif;fill:#f5f2eb;letter-spacing:-.035em}
+.focus-index{font:14px monospace;fill:#ff886c}
+.focus-route path{fill:none;stroke:url(#focus-line);stroke-width:2;stroke-linecap:round}
+.focus-output path{stroke:#ff6546;stroke-width:4}
+.focus-route .focus-current{stroke:#ff704d;stroke-width:3;stroke-dasharray:34 120;opacity:0}
+.focus-output .focus-current{stroke:#ffdfc2;stroke-width:4}
 @media(prefers-reduced-motion:no-preference){
-  .focus-joint.film-arrive use[style]{animation:focus-stack .72s .52s cubic-bezier(.3,0,.2,1) both}
-  @keyframes focus-stack{from{transform:translate(var(--offset),calc(var(--offset) * .5))}to{transform:none}}
-  .film-home .focus-joint.film-arrive{animation:focus-integrate .95s .78s ease-in-out}
+  .film-home .focus-joint.film-arrive{animation:focus-integrate .9s .76s ease-in-out}
   .focus-map:has(.film-arrive) .focus-current{
-    animation:focus-travel 1.16s calc(var(--step) * 95ms) ease-in-out both;
+    animation:focus-travel 1.16s calc(var(--step,0) * 95ms) ease-in-out both;
   }
   .focus-map:has(.film-arrive) .focus-output .focus-current{
-    animation:focus-travel 1.05s 1.29s ease-in-out both;
+    animation-duration:.86s;animation-delay:1.29s;
   }
-  .focus-map:has(.film-arrive) .focus-halo{animation:focus-glow 1s .76s ease-in-out}
   @keyframes focus-travel{
-    0%{stroke-dashoffset:var(--pulse);opacity:0}
+    0%{stroke-dashoffset:35;opacity:0}
     15%,85%{opacity:1}
     100%{stroke-dashoffset:-102;opacity:0}
   }
-  @keyframes focus-integrate{0%,100%{filter:brightness(1)}50%{filter:brightness(1.32)}}
-  @keyframes focus-glow{0%,100%{opacity:0}50%{opacity:.55}}
+  @keyframes focus-integrate{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
 }
-@media(max-width:760px){.focus-layout{grid-template-columns:1fr;gap:2rem}.focus-map{max-width:35rem;justify-self:center}.focus-copy p{max-width:42ch}}
+@media(max-width:900px){
+  .focus-layout{grid-template-columns:1fr;gap:2rem}
+  .focus-map{max-width:35rem;justify-self:center}
+  .focus-copy p{max-width:42ch;text-wrap:pretty}
+  .focus-name{font-size:26px}
+  .focus-index{font-size:18px}
+}
 .film-founder{background:radial-gradient(ellipse at 66% 27%,#ffb28a 0,transparent 49%),linear-gradient(158deg,#ff714d 8%,#ff573d 64%,#db482e);color:#161414;padding-block:clamp(2rem,4vw,4.5rem);overflow:clip}
 .team-spread>.film-label{border-top:1px solid #702b20;padding-top:.8rem;margin-bottom:clamp(1.6rem,3vw,3rem)}
 .team-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
