@@ -29,10 +29,10 @@ const examples = [
     "Preguntar cómo eligieron la tienda y calcular el costo de confirmar cada entrega.",
   ],
 ];
-chooser.addEventListener("change", (event) => {
-  const example = examples[event.target.value];
+function showExample(animate) {
+  const example = examples[chooser.querySelector(":checked").value];
   fields.forEach((field, index) => (field.textContent = example[index]));
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.querySelector(".sheet dl").animate(
       [
         { opacity: 0.55, transform: "translateY(5px)" },
@@ -41,5 +41,7 @@ chooser.addEventListener("change", (event) => {
       { duration: 240 },
     );
   }
-});
+}
+chooser.addEventListener("change", () => showExample(true));
+window.addEventListener("pageshow", () => showExample(false));
 chooser.hidden = false;
