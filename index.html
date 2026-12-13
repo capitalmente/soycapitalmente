@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="./assets/css/base.css?v=20261208d">
   <link rel="stylesheet" href="./assets/css/components.css?v=brand2">
   <link rel="stylesheet" href="./assets/css/sections.css?v=20261208d">
-  <link rel="stylesheet" href="./assets/css/editorial-film.css?v=29">
+  <link rel="stylesheet" href="./assets/css/editorial-film.css?v=30">
 
   <script type="application/ld+json">
   {
@@ -228,45 +228,54 @@
     <p class="film-label">03 / Nuestro enfoque</p>
     <div class="focus-copy">
       <h2 id="focus-title">Todo está<br><em>conectado.</em></h2>
-      <p>Un problema de negocio rara vez pertenece a una sola disciplina. Conectamos capacidades para resolverlo desde su origen.</p>
+      <p>Lo que vendes, cómo atraes clientes, cómo les vendes y cuánto ganas no son decisiones aisladas.</p>
     </div>
     <svg class="focus-map" viewBox="0 15 494 355" role="img" aria-labelledby="focus-art-title focus-art-desc">
       <title id="focus-art-title">Cinco disciplinas conectadas</title>
-      <desc id="focus-art-desc">Investigar, vender, diseñar, construir y medir convergen en una pieza naranja y siguen un trayecto común.</desc>
+      <desc id="focus-art-desc">Investigar, definir, diseñar, construir y medir convergen en una pieza naranja y siguen un trayecto común.</desc>
       <defs>
+        <radialGradient id="focus-light">
+          <stop stop-color="#ffb686"/>
+          <stop offset="1" stop-color="#ff573d" stop-opacity="0"/>
+        </radialGradient>
         <linearGradient id="focus-metal"><stop stop-color="#67605a"/><stop offset=".38" stop-color="#f5f2eb"/><stop offset=".7" stop-color="#9c8b7b"/><stop offset="1" stop-color="#f5f2eb"/></linearGradient>
       </defs>
-          <g class="focus-route">
-            <text x="6" y="70" class="focus-index">01</text>
-            <text x="38" y="72" class="focus-name">Investigar</text>
-            <path d="M 156 66 H 183 C 255 66 245 181 315 181 H 351 C 409 181 400 122 481 122" stroke="url(#focus-metal)" stroke-width="5"/>
-            <path class="focus-current" pathLength="100" d="M 156 66 H 183 C 255 66 245 181 315 181 H 351 C 409 181 400 122 481 122" stroke="#ff795c" stroke-width="3"/>
-          </g>
-          <g class="focus-route">
-            <text x="6" y="134" class="focus-index">02</text>
-            <text x="38" y="136" class="focus-name">Vender</text>
-            <path d="M 156 130 H 183 C 255 130 245 186 315 186 H 351 C 409 186 400 127 481 127" stroke="url(#focus-metal)" stroke-width="5"/>
-            <path class="focus-current" pathLength="100" d="M 156 130 H 183 C 255 130 245 186 315 186 H 351 C 409 186 400 127 481 127" stroke="#ff795c" stroke-width="3"/>
-          </g>
-          <g class="focus-route">
-            <text x="6" y="198" class="focus-index">03</text>
-            <text x="38" y="200" class="focus-name">Diseñar</text>
-            <path d="M 156 194 H 183 C 255 194 245 191 315 191 H 351 C 409 191 400 132 481 132" stroke="url(#focus-metal)" stroke-width="5"/>
-            <path class="focus-current" pathLength="100" d="M 156 194 H 183 C 255 194 245 191 315 191 H 351 C 409 191 400 132 481 132" stroke="#ff795c" stroke-width="3"/>
-          </g>
-          <g class="focus-route">
-            <text x="6" y="262" class="focus-index">04</text>
-            <text x="38" y="264" class="focus-name">Construir</text>
-            <path d="M 156 258 H 183 C 255 258 245 196 315 196 H 351 C 409 196 400 137 481 137" stroke="url(#focus-metal)" stroke-width="5"/>
-            <path class="focus-current" pathLength="100" d="M 156 258 H 183 C 255 258 245 196 315 196 H 351 C 409 196 400 137 481 137" stroke="#ff795c" stroke-width="3"/>
-          </g>
-          <g class="focus-route">
-            <text x="6" y="326" class="focus-index">05</text>
-            <text x="38" y="328" class="focus-name">Medir</text>
-            <path d="M 156 322 H 183 C 255 322 245 201 315 201 H 351 C 409 201 400 142 481 142" stroke="url(#focus-metal)" stroke-width="5"/>
-            <path class="focus-current" pathLength="100" d="M 156 322 H 183 C 255 322 245 201 315 201 H 351 C 409 201 400 142 481 142" stroke="#ff795c" stroke-width="3"/>
-          </g>
-      <g class="focus-joint">
+      <g class="focus-route" style="--step:0">
+        <text x="6" y="71" class="focus-index">01 /</text>
+        <text x="43" y="72" class="focus-name">Investigar</text>
+        <path d="M156 66 H182 C245 66 248 176 312 176" stroke="url(#focus-metal)" stroke-width="4"/>
+        <path class="focus-current" pathLength="100" d="M156 66 H182 C245 66 248 176 312 176"/>
+      </g>
+      <g class="focus-route" style="--step:1">
+        <text x="6" y="135" class="focus-index">02 /</text>
+        <text x="43" y="136" class="focus-name">Definir</text>
+        <path d="M156 130 H182 C245 130 248 183 312 183" stroke="url(#focus-metal)" stroke-width="4"/>
+        <path class="focus-current" pathLength="100" d="M156 130 H182 C245 130 248 183 312 183"/>
+      </g>
+      <g class="focus-route" style="--step:2">
+        <text x="6" y="199" class="focus-index">03 /</text>
+        <text x="43" y="200" class="focus-name">Diseñar</text>
+        <path d="M156 194 H182 C245 194 248 190 312 190" stroke="url(#focus-metal)" stroke-width="4"/>
+        <path class="focus-current" pathLength="100" d="M156 194 H182 C245 194 248 190 312 190"/>
+      </g>
+      <g class="focus-route" style="--step:3">
+        <text x="6" y="263" class="focus-index">04 /</text>
+        <text x="43" y="264" class="focus-name">Construir</text>
+        <path d="M156 258 H182 C245 258 248 197 312 197" stroke="url(#focus-metal)" stroke-width="4"/>
+        <path class="focus-current" pathLength="100" d="M156 258 H182 C245 258 248 197 312 197"/>
+      </g>
+      <g class="focus-route" style="--step:4">
+        <text x="6" y="327" class="focus-index">05 /</text>
+        <text x="43" y="328" class="focus-name">Medir</text>
+        <path d="M156 322 H182 C245 322 248 204 312 204" stroke="url(#focus-metal)" stroke-width="4"/>
+        <path class="focus-current" pathLength="100" d="M156 322 H182 C245 322 248 204 312 204"/>
+      </g>
+      <g class="focus-route focus-output">
+        <path d="M340 190 H370 C421 190 419 132 481 132" stroke="url(#focus-metal)" stroke-width="8"/>
+        <path class="focus-current" pathLength="100" d="M340 190 H370 C421 190 419 132 481 132"/>
+      </g>
+      <circle class="focus-halo" cx="328" cy="189" r="55" fill="url(#focus-light)"/>
+      <g class="focus-joint" data-reveal>
         <path fill="#923522" d="m307 166 13 8v42l-13-8z"/>
         <path fill="#ff936e" d="m307 166 28-7 13 8-28 7z"/>
         <path fill="#ff573d" d="m320 174 28-7v42l-28 7z"/>

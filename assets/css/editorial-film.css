@@ -50,13 +50,25 @@
 .focus-route path{fill:none;stroke-linecap:round}
 .focus-name{font:500 20px "Space Grotesk",sans-serif;fill:#f5f2eb;letter-spacing:-.04em}
 .focus-index{font:12px monospace;fill:#ff886c}
-.focus-current{opacity:0}
-@supports(animation-timeline:view()){
- @media(prefers-reduced-motion:no-preference){
-  .film-connection{view-timeline-name:--focus}
-  .focus-current{stroke-dasharray:15 110;animation:focus-travel linear both;animation-timeline:--focus;animation-range:entry 15% exit 45%}
-  @keyframes focus-travel{0%{stroke-dashoffset:16;opacity:0}15%,82%{opacity:1}100%{stroke-dashoffset:-101;opacity:0}}
- }
+.focus-current,.focus-halo{opacity:0}
+.focus-current{stroke:#ff795c;stroke-width:4;--pulse:32;stroke-dasharray:var(--pulse) 115}
+.focus-output .focus-current{stroke-width:8;--pulse:52}
+@media(prefers-reduced-motion:no-preference){
+  .film-home .focus-joint.film-arrive{animation:focus-integrate .95s .78s ease-in-out}
+  .focus-map:has(.film-arrive) .focus-current{
+    animation:focus-travel 1.16s calc(var(--step) * 95ms) ease-in-out both;
+  }
+  .focus-map:has(.film-arrive) .focus-output .focus-current{
+    animation:focus-travel 1.05s 1.29s ease-in-out both;
+  }
+  .focus-map:has(.film-arrive) .focus-halo{animation:focus-glow 1s .76s ease-in-out}
+  @keyframes focus-travel{
+    0%{stroke-dashoffset:var(--pulse);opacity:0}
+    15%,85%{opacity:1}
+    100%{stroke-dashoffset:-102;opacity:0}
+  }
+  @keyframes focus-integrate{0%,100%{filter:brightness(1)}50%{filter:brightness(1.32)}}
+  @keyframes focus-glow{0%,100%{opacity:0}50%{opacity:.55}}
 }
 @media(max-width:760px){.focus-layout{grid-template-columns:1fr;gap:2rem}.focus-map{max-width:35rem;justify-self:center}.focus-copy p{max-width:42ch}}
 .film-founder{background:radial-gradient(ellipse at 66% 27%,#ffb28a 0,transparent 49%),linear-gradient(158deg,#ff714d 8%,#ff573d 64%,#db482e);color:#161414;padding-block:clamp(2rem,4vw,4.5rem);overflow:clip}
