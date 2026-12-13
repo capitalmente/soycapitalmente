@@ -50,6 +50,8 @@
 .focus-route text{dominant-baseline:central}
 .focus-name{font:500 23px "Space Grotesk",sans-serif;fill:#f5f2eb;letter-spacing:-.035em}
 .focus-index{font:14px monospace;fill:#ff886c}
+.focus-copy p + p{margin-top:.85rem}
+.focus-result{font:600 30px "Space Grotesk",sans-serif;letter-spacing:-.045em;fill:#ff805f}
 .focus-sweep{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
   .film-home .focus-map.film-arrive{animation:none}
@@ -59,6 +61,7 @@
   .focus-map.film-arrive .focus-sweep{
     animation:focus-reflection 1.85s .42s cubic-bezier(.4,0,.28,1);
   }
+  .focus-map.film-arrive .focus-result{animation:focus-activate .8s 1.68s ease-in-out}
   @keyframes focus-activate{50%{fill:#fff2db}}
   @keyframes focus-reflection{
     from{visibility:visible;transform:translateX(0)}
