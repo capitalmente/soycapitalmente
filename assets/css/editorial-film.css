@@ -51,9 +51,11 @@
 .focus-name{font:500 20px "Space Grotesk",sans-serif;fill:#f5f2eb;letter-spacing:-.04em}
 .focus-index{font:12px monospace;fill:#ff886c}
 .focus-current,.focus-halo{opacity:0}
-.focus-current{stroke:#ff795c;stroke-width:4;--pulse:32;stroke-dasharray:var(--pulse) 115}
-.focus-output .focus-current{stroke-width:8;--pulse:52}
+.focus-current{stroke:#ff6840;stroke-width:5;--pulse:32;stroke-dasharray:var(--pulse) 115}
+.focus-output .focus-current{stroke-width:10;--pulse:52}
 @media(prefers-reduced-motion:no-preference){
+  .focus-joint.film-arrive use[style]{animation:focus-stack .72s .52s cubic-bezier(.3,0,.2,1) both}
+  @keyframes focus-stack{from{transform:translate(var(--offset),calc(var(--offset) * .5))}to{transform:none}}
   .film-home .focus-joint.film-arrive{animation:focus-integrate .95s .78s ease-in-out}
   .focus-map:has(.film-arrive) .focus-current{
     animation:focus-travel 1.16s calc(var(--step) * 95ms) ease-in-out both;
