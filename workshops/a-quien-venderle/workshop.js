@@ -6,27 +6,30 @@ for (let i = 0; i < 3; i++) {
   market.append(cluster);
 }
 
-const comparison = document.querySelector(".comparison");
-for (const label of ["Compra única", "Compra recurrente", "Busca descuentos"]) {
-  const segment = document.createElement("div");
-  segment.className = "segment";
-  segment.textContent = label;
-  comparison.append(segment);
-}
-const buttons = document.querySelectorAll(".demo-tabs button");
-for (const button of buttons) {
-  button.setAttribute("aria-controls", "comparacion");
-  button.addEventListener("click", () => {
-    const focused = button.dataset.mode === "after";
-    for (const choice of buttons) choice.setAttribute("aria-pressed", String(button === choice));
-    comparison.children[1].classList.toggle("selected", focused);
-    document.querySelector("#demo-title").textContent = focused
-      ? "Sabes qué oportunidad investigar primero."
-      : "Intentas venderle a todo el mundo.";
-    document.querySelector("#demo-copy").textContent = focused
-      ? "Empiezas por quienes regresan. Averiguas por qué vuelven y cuánto deja cada compra antes de invertir en atraer a más clientes como ellos."
-      : "Distribuyes tiempo y publicidad sin saber qué grupos merecen mayor atención.";
-  });
+if (document.querySelector(".comparison")) {
+  const comparison = document.querySelector(".comparison");
+  for (const label of ["Compra única", "Compra recurrente", "Busca descuentos"]) {
+    const segment = document.createElement("div");
+    segment.className = "segment";
+    segment.textContent = label;
+    comparison.append(segment);
+  }
+  const buttons = document.querySelectorAll(".demo-tabs button");
+  for (const button of buttons) {
+    button.setAttribute("aria-controls", "comparacion");
+    button.addEventListener("click", () => {
+      const focused = button.dataset.mode === "after";
+      for (const choice of buttons) choice.setAttribute("aria-pressed", String(button === choice));
+      comparison.children[1].classList.toggle("selected", focused);
+      document.querySelector("#demo-title").textContent = focused
+        ? "Sabes qué oportunidad investigar primero."
+        : "Intentas venderle a todo el mundo.";
+      document.querySelector("#demo-copy").textContent = focused
+        ? "Empiezas por quienes regresan. Averiguas por qué vuelven y cuánto deja cada compra antes de invertir en atraer a más clientes como ellos."
+        : "Distribuyes tiempo y publicidad sin saber qué grupos merecen mayor atención.";
+    });
+  }
+
 }
 
 if ("IntersectionObserver" in window) {
