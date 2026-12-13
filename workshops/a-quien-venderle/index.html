@@ -25,7 +25,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./workshop.css" />
+    <link rel="stylesheet" href="./workshop.css?v=plan7" />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -44,22 +44,44 @@
               la pena <em>venderle?</em>
             </h1>
             <p class="lead">
-              Vamos a revisar tus últimas ventas para entender por qué te eligieron y decidir a qué
-              clientes conviene dedicar más tiempo y presupuesto.
+              Revisaremos tus últimas ventas para elegir a qué clientes dar prioridad. Saldrás con un
+              plan de siete días para comprobar si acertaste.
             </p>
-            <div class="meta"><strong>$27 USD</strong> · 2 horas · Online en vivo</div>
-            <a class="cta" href="#inscripcion">Ver qué me llevo <span aria-hidden="true">↘</span></a>
-            <span class="status">Fecha por confirmar</span>
+            <div class="meta"><strong>$27 USD</strong> · Pago único · 2 horas en vivo</div>
+            <a
+              class="cta"
+              href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20el%20workshop%20%C2%BFA%20qui%C3%A9n%20vale%20la%20pena%20venderle%3F%20%C2%BFMe%20pueden%20avisar%20por%20aqu%C3%AD%20cuando%20confirmen%20la%20fecha%3F"
+              >Avísenme por WhatsApp <span aria-hidden="true">↗</span></a
+            >
+            <span class="status">En línea · Fecha por confirmar</span>
+            <a class="peek" href="#canvas"
+              >Ver el ejercicio del taller <span aria-hidden="true">↓</span></a
+            >
           </div>
           <figure class="scene">
-            <img
-              src="/assets/img/founder.jpg"
-              width="1024"
-              height="1024"
-              alt="Manuel De Dios"
-              fetchpriority="high"
-            />
+            <div class="portrait-print">
+              <img
+                src="/assets/img/founder.jpg"
+                width="1024"
+                height="1024"
+                alt="Manuel De Dios"
+                fetchpriority="high"
+              />
+            </div>
             <figcaption>Manuel De Dios<small>Investigación de clientes</small></figcaption>
+            <div class="notebook" aria-hidden="true">
+              <b>Workshop 001</b>
+              <strong>Mi plan de<br />7 días</strong>
+              <svg viewBox="0 0 170 50" fill="none">
+                <path
+                  d="M91 6C37 -1 5 10 6 26S82 49 105 33 86 0 31 9"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <i></i><i></i><i></i>
+            </div>
           </figure>
         </div>
       </section>
@@ -119,48 +141,47 @@
           </div>
         </div>
       </section>
-      <section class="dark">
+      <section class="dark" id="canvas">
         <div class="wrap split">
           <div>
-            <div class="eyebrow accent">04 / Resultado tangible</div>
-            <h2>Dos horas de trabajo. <em>Un plan para siete días.</em></h2>
-            <p>Construye tu Canvas de Oportunidad Comercial durante la sesión. Te llevarás:</p>
-            <ul class="outcomes">
-              <li>Una hipótesis sobre qué clientes conviene priorizar.</li>
-              <li>Criterios para evaluar su potencial comercial.</li>
-              <li>Preguntas para contrastar tu idea con compradores reales.</li>
-            </ul>
-            <details class="canvas-example">
-              <summary>Ver un ejemplo del Canvas</summary>
-              <dl>
-                <dt>Negocio ilustrativo</dt>
-                <dd>Repostería por encargo.</dd>
-                <dt>Cliente a investigar</dt>
-                <dd>Personas que organizan eventos de empresa.</dd>
-                <dt>Motivo de compra por comprobar</dt>
-                <dd>Evitar retrasos antes de una reunión.</dd>
-                <dt>Hipótesis</dt>
-                <dd>¿Elegirían una entrega con horario garantizado aunque costara más?</dd>
-                <dt>Próximo paso</dt>
-                <dd>
-                  Entrevistar a compradores recientes durante siete días y contrastar sus decisiones con
-                  la hipótesis.
-                </dd>
-              </dl>
-            </details>
-            <a class="cta" href="#inscripcion">Ver qué me llevo <span aria-hidden="true">↘</span></a>
+            <div class="eyebrow accent">04 / Tu material de trabajo</div>
+            <h2>Dos horas de taller. <em>Un plan para siete días.</em></h2>
+            <p>
+              En tu Canvas de Oportunidad Comercial anotarás a quién entrevistar, qué preguntar y qué
+              costos revisar.
+            </p>
+            <fieldset class="chooser" hidden>
+              <legend>Elige un pedido y mira cómo cambia el plan.</legend>
+              <label><input type="radio" name="cliente" value="0" checked />Pastel de cumpleaños</label>
+              <label><input type="radio" name="cliente" value="1" />Evento de empresa</label>
+              <label><input type="radio" name="cliente" value="2" />Regalo a distancia</label>
+            </fieldset>
           </div>
           <div class="sheet-stage">
-            <div class="sheet">
-              <span class="eyebrow">SoyCapitalmente / Material de trabajo</span>
+            <article class="sheet">
+              <span class="eyebrow">SoyCapitalmente / Ejemplo</span>
               <h3>Canvas de Oportunidad Comercial</h3>
-              <div>01 / Segmento prioritario</div>
-              <div>02 / Motivaciones de compra</div>
-              <div>03 / Potencial económico e hipótesis</div>
-              <div>04 / Plan de validación</div>
+              <dl aria-live="polite" aria-atomic="true">
+                <dt>01 / Cliente</dt>
+                <dd>Familias que preparan un cumpleaños.</dd>
+                <dt>02 / Qué quiero comprobar</dt>
+                <dd>El diseño personalizado pesa más que el precio.</dd>
+                <dt>03 / Qué preguntaría</dt>
+                <dd>¿Qué te hizo elegir el último pastel que compraste?</dd>
+                <dt>04 / Esta semana</dt>
+                <dd>
+                  Hablar con familias y comparar el precio que pagaron con el costo de personalizar el
+                  pastel.
+                </dd>
+              </dl>
               <small>Vista conceptual del material</small>
-            </div>
+            </article>
           </div>
+        </div>
+        <div class="wrap next">
+          <a class="cta" href="#inscripcion"
+            >Ver todo lo que incluye <span aria-hidden="true">↘</span></a
+          >
         </div>
       </section>
       <section id="publico">
@@ -253,7 +274,7 @@
             <a
               class="cta"
               href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20el%20workshop%20%C2%BFA%20qui%C3%A9n%20vale%20la%20pena%20venderle%3F%20%C2%BFMe%20pueden%20avisar%20por%20aqu%C3%AD%20cuando%20confirmen%20la%20fecha%3F"
-              >Pedir aviso por WhatsApp <span aria-hidden="true">↗</span></a
+              >Avísenme por WhatsApp <span aria-hidden="true">↗</span></a
             >
             <p>
               <small
@@ -306,7 +327,11 @@
       <section class="closing dark">
         <div class="wrap">
           <h2>Crecer también implica decidir <em>dónde no invertir.</em></h2>
-          <a class="cta" href="#inscripcion">Ver qué me llevo <span aria-hidden="true">↖</span></a>
+          <a
+            class="cta"
+            href="https://wa.me/525551396193?text=Hola%2C%20me%20interesa%20el%20workshop%20%C2%BFA%20qui%C3%A9n%20vale%20la%20pena%20venderle%3F%20%C2%BFMe%20pueden%20avisar%20por%20aqu%C3%AD%20cuando%20confirmen%20la%20fecha%3F"
+            >Avísenme por WhatsApp <span aria-hidden="true">↗</span></a
+          ><span class="status">Fecha por confirmar</span>
         </div>
       </section>
     </main>
@@ -321,6 +346,6 @@
         <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
       </div>
     </footer>
-    <script src="./workshop.js" defer></script>
+    <script src="./workshop.js?v=plan7" defer></script>
   </body>
 </html>

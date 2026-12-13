@@ -223,30 +223,102 @@ p + p {
   margin: 0;
   isolation: isolate;
 }
+.scene {
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.portrait-print {
+  position: absolute;
+  inset: 4% 5% 12% 17%;
+  transform: rotate(4deg);
+  box-shadow: 0 18px 32px #0006;
+}
+.portrait-print:before,
+.portrait-print:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--orange);
+  border-radius: 6%;
+  transform: rotate(-12deg);
+  z-index: -1;
+}
+.portrait-print:after {
+  transform: rotate(-6deg);
+}
 .scene img {
   display: block;
   width: 100%;
-  height: auto;
-  filter: grayscale(1) contrast(1.07);
-  mask-image:
-    radial-gradient(ellipse 50% 50% at center, black 56%, transparent 100%),
-    linear-gradient(transparent, black 7%, black 72%, transparent 99%);
-  mask-composite: intersect;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1);
+  border-radius: 6%;
 }
 .scene figcaption {
   position: absolute;
-  left: 14%;
-  bottom: 10%;
-  font: 700 clamp(18px, 1.65vw, 26px)/1.2 var(--font-display);
-  letter-spacing: -0.04em;
-  border-left: 4px solid var(--orange);
-  padding-left: 14px;
-  text-shadow: 0 1px 6px #000;
+  bottom: 1%;
+  right: 5%;
+  font: 700 clamp(17px, 4cqw, 25px)/1.25 var(--font-display);
+  letter-spacing: -0.045em;
+  text-align: right;
+  text-shadow: 0 2px 5px black;
 }
 .scene small {
   display: block;
-  font: 500 13px/1.6 var(--font-body);
+  font: 500 clamp(12px, 2.5cqw, 14px)/1.5 var(--font-body);
   letter-spacing: 0;
+  color: var(--sun);
+}
+.notebook {
+  position: absolute;
+  left: 6%;
+  bottom: 3%;
+  width: 35%;
+  padding: 4%;
+  background: var(--paper);
+  color: var(--ink);
+  transform: rotate(-10deg);
+  box-shadow:
+    0 3px #c6bfb1,
+    0 7px var(--orange),
+    0 20px 28px #0006;
+}
+.notebook b {
+  display: block;
+  font: 700 1.9cqw var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--rust);
+}
+.notebook strong {
+  display: block;
+  font: 700 5.4cqw/0.99 var(--font-display);
+  letter-spacing: -0.06em;
+  margin-block: 3cqw 4cqw;
+}
+.notebook svg {
+  position: absolute;
+  width: 88%;
+  left: 5%;
+  top: 39%;
+  color: var(--orange);
+}
+.notebook i {
+  display: block;
+  border-top: 1px solid #c5bcb1;
+  margin-top: 2cqw;
+}
+.peek {
+  display: block;
+  width: fit-content;
+  padding: 14px 0;
+  font-size: 15px;
+  color: var(--paper);
+  text-decoration-color: #918981;
+}
+.peek:hover {
+  color: var(--sun);
 }
 h1 {
   font-size: clamp(74px, 6.65vw, 96px);
@@ -348,36 +420,58 @@ summary,
 .step.active span {
   font-weight: 700;
 }
-.outcomes,
 .offer-list {
   list-style: none;
   padding: 0;
 }
-.outcomes {
-  margin-block: 1.5em;
-}
-.outcomes li,
 .offer-list li {
   display: flex;
   align-items: baseline;
   gap: 14px;
 }
-.outcomes li {
-  margin-block: 0.6em;
-}
-.outcomes li:before,
 .offer-list li:before {
   content: "";
   width: 8px;
   height: 8px;
-  background: var(--orange);
   flex: none;
 }
-.canvas-example {
-  margin: 1.5em 0;
-  border-bottom: 1px solid #675e56;
+.chooser {
+  padding: 0;
+  border: 0;
+  margin: 2rem 0 0;
+  min-width: 0;
 }
-.canvas-example summary {
+.chooser legend {
+  padding: 0;
+  font-weight: 700;
+  color: var(--sun);
+  margin-bottom: 1rem;
+}
+.chooser label {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  padding: 0.8em 0;
+  border-top: 1px solid #ffffff40;
+  cursor: pointer;
+  line-height: 1.35;
+  font-size: 0.94em;
+  min-height: 48px;
+}
+.chooser input {
+  accent-color: var(--orange);
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.chooser label:has(:checked) {
+  color: #ff876e;
+}
+.next {
+  margin-top: 2rem;
+}
+summary {
   border-color: #675e56;
 }
 summary {
@@ -400,12 +494,23 @@ summary:after {
 details[open] summary:after {
   content: "−";
 }
-dt {
-  color: #ff876e;
-  font-weight: 600;
+.sheet dt {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--rust);
+  font-weight: 700;
+  border-top: 1px solid #b4ab9f;
+  padding-top: 10px;
+  text-transform: uppercase;
 }
-dd {
-  margin-bottom: 1em;
+.sheet dd {
+  margin: 4px 0 14px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.32;
+  min-height: 2.64em;
+}
+.sheet dd:last-child {
+  min-height: 4em;
 }
 .sheet-stage {
   perspective: 1200px;
@@ -414,8 +519,8 @@ dd {
 .sheet {
   color: var(--ink);
   background: var(--paper);
-  padding: 9%;
-  transform: rotateY(-12deg) rotateZ(6deg);
+  padding: 7%;
+  transform: rotateY(-6deg) rotateZ(3deg);
   box-shadow:
     -6px 7px #ab9f92,
     -18px 23px var(--orange),
@@ -424,12 +529,6 @@ dd {
 .sheet h3 {
   font-size: clamp(30px, 3.15vw, 48px);
   margin: 1.6rem 0;
-}
-.sheet > div {
-  font-size: 0.88em;
-  font-weight: 600;
-  border-top: 1px solid #b4ab9f;
-  padding-block: 4% 7%;
 }
 .sheet small {
   color: #675e56;
@@ -663,13 +762,7 @@ footer p {
     width: min(100%, 370px);
     margin: 0 auto;
   }
-  .scene img {
-    width: 100%;
-    height: auto;
-  }
-  .scene figcaption {
-    left: 4%;
-  }
+
   footer .wrap {
     align-items: flex-start;
     flex-direction: column;
@@ -742,6 +835,18 @@ footer p {
   .closing .cta:is(:hover, :focus-visible) span {
     translate: -3px -3px;
   }
+  .notebook path {
+    stroke-dasharray: 300;
+    animation: mark 0.65s 0.35s both;
+  }
+  @keyframes mark {
+    from {
+      stroke-dashoffset: 300;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
   .cta:active {
     transform: scale(0.98);
   }
@@ -755,7 +860,7 @@ footer p {
     animation-delay: 0.28s;
   }
   @supports (animation-timeline: view()) {
-    .scene img,
+    .portrait-print,
     .case img,
     .photo {
       animation: leave linear both;
@@ -815,6 +920,15 @@ footer p {
   scroll-margin-top: 16px;
 }
 @media (max-width: 740px) {
+  .chooser {
+    margin-top: 1.25rem;
+  }
+  .chooser legend {
+    margin-bottom: 0.5rem;
+  }
+  #canvas .split {
+    gap: 14px;
+  }
   .hero .lead {
     max-width: 100%;
   }
@@ -839,7 +953,7 @@ footer p {
     margin-bottom: 0;
   }
   .sheet-stage {
-    width: 92%;
+    width: 100%;
   }
   .step {
     padding-block: 1rem;
