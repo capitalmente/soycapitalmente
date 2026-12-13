@@ -7,7 +7,7 @@
   --orange: #ff573d;
   --sun: #f4da54;
   --rust: #a53d2b;
-  --space: clamp(96px, 8.4vw, 144px);
+  --space: clamp(76px, 7vw, 116px);
 }
 body {
   margin: 0;
@@ -216,7 +216,7 @@ p + p {
   overflow: hidden;
 }
 .hero {
-  min-height: clamp(480px, 62svh, 740px);
+  min-height: clamp(440px, 58svh, 680px);
 }
 .hero > :first-child {
   grid-column: 1/8;
@@ -263,7 +263,7 @@ h1 em {
   color: #d3ccc0;
 }
 .proof-strip .wrap {
-  padding-block: 26px;
+  padding-block: 18px;
   border-bottom: 1px solid #bdb5aa;
   font-size: 15px;
 }
@@ -711,7 +711,7 @@ footer p {
 }
 @media (max-width: 740px) {
   :root {
-    --space: clamp(60px, 10vw, 76px);
+    --space: clamp(48px, 8vw, 68px);
   }
   body {
     font-size: 16.5px;
@@ -732,7 +732,7 @@ footer p {
   .demo-grid,
   #metodo .wrap {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px 12px;
+    gap: 26px 12px;
   }
   :is(.hero, .split, .demo-grid) > :first-child,
   :is(.hero, .split, .demo-grid) > :nth-child(2),
@@ -782,7 +782,7 @@ footer p {
     margin: 0 auto;
   }
   .scene img {
-    max-height: 36svh;
+    max-height: 29svh;
     object-fit: contain;
   }
   .proof-strip .wrap,
@@ -858,7 +858,7 @@ footer p {
   }
 
   .scene img {
-    max-height: 32svh;
+    max-height: 25svh;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -919,4 +919,26 @@ footer p {
       transform: translateY(12px) rotateY(-24deg) rotateZ(1deg);
     }
   }
+}
+
+/* Conversion layout: preserve the editorial grid and prioritize decision content. */
+#publico { padding-block: clamp(42px, 5vw, 76px); }
+#publico h2 { margin-bottom: 0; }
+#publico .split { align-items: end; }
+#caso-real .case p { text-wrap: pretty; }
+#inscripcion { scroll-margin-top: 16px; }
+#inscripcion .pending { margin-top: 12px; }
+#inscripcion .pending + p { line-height: 1.4; }
+@media (max-width: 740px) {
+  .hero .lead { max-width: 100%; }
+  .hero .meta { margin: 16px 0 12px; }
+  .hero .status { display: block; margin: 8px 0 0; }
+  .hero .cta { width: 100%; max-width: 360px; }
+  .hero .scene { margin-top: 8px; }
+  .proof-strip .wrap { padding-block: 14px; }
+  #publico .split { gap: 16px; }
+  #publico h2 { margin-bottom: 0; }
+  .sheet-stage { width: 92%; }
+  .step { padding-block: 1rem; }
+  .faq summary { padding-block: 1rem; }
 }
