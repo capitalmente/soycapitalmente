@@ -44,14 +44,15 @@ summary:focus-visible {
 .skip {
   position: fixed;
   top: 0;
-  transform: translateY(-120%);
+  clip-path: inset(100%);
   left: 12px;
   padding: 12px;
   background: var(--paper);
   z-index: 2;
 }
 .skip:focus {
-  transform: translateY(12px);
+  clip-path: none;
+  top: 12px;
 }
 .wrap {
   width: min(1280px, 100% - 2 * clamp(48px, 5.55vw, 80px));
@@ -350,51 +351,149 @@ h1 em {
 .case-link {
   font-weight: 600;
 }
-.pain p,
-.step,
 summary,
 .offer-list li {
   border-top: 1px solid #bdb5aa;
   padding-block: 1.25rem;
 }
-.pain p {
-  margin: 0;
-  display: flex;
-  gap: 24px;
-  font-size: clamp(20px, 1.65vw, 25px);
-  line-height: 1.32;
-  letter-spacing: -0.035em;
-}
-.pain span,
-.step span {
-  font: 500 14px/1.6 monospace;
-  color: var(--rust);
-}
-.pain p:last-child,
-.faq details:last-child,
-.step:last-child {
+.faq details:last-child {
   border-bottom: 1px solid #bdb5aa;
 }
-.step strong {
+#conversacion {
+  padding-bottom: clamp(64px, 7vw, 106px);
+}
+.chat {
+  position: relative;
+  max-width: 510px;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: end;
+}
+.chat figcaption {
+  font-size: 13px;
+  align-self: center;
+  margin-bottom: 1em;
+  color: #675e56;
+}
+.chat p {
+  position: relative;
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.86em 1.24em;
+  border-radius: 1.6em 1.6em 0.25em 1.6em;
+  box-shadow: 0 12px 22px -14px #16141444;
+  max-width: 82%;
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.chat p:first-of-type {
+  align-self: start;
+  color: var(--ink);
+  background: #fff;
+  border-radius: 1.6em 1.6em 1.6em 0.25em;
+  margin-bottom: 0.6em;
+}
+.chat small {
+  margin-right: 0.6em;
+  color: #675e56;
+  font-size: 14px;
+}
+.chat small span {
+  color: var(--rust);
+  letter-spacing: -0.35em;
+  margin-right: 0.5em;
+}
+.chat svg {
+  position: absolute;
+  right: 19%;
+  top: 99%;
+  width: 21%;
+  stroke: var(--rust);
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.turn {
+  font: 700 clamp(35px, 4.2vw, 70px)/1.04 var(--font-display);
+  letter-spacing: -0.06em;
+  text-align: center;
+  text-wrap: balance;
+  margin-top: clamp(66px, 7vw, 114px);
+  max-width: none;
+}
+#motivos {
+  border-radius: 50% 50% 0 0 / clamp(20px, 4vw, 78px) clamp(20px, 4vw, 78px) 0 0;
+  padding-top: calc(var(--space) + 1vw);
+  text-align: center;
+}
+#motivos .eyebrow {
+  justify-content: center;
+}
+#motivos h2 {
+  margin: 1.5rem auto clamp(40px, 5vw, 88px);
+  max-width: none;
+}
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+  align-items: center;
+}
+.cake {
+  position: relative;
+  isolation: isolate;
+}
+.cake img {
+  width: 83%;
+  height: auto;
   display: block;
-  font-size: clamp(26px, 2.4vw, 38px);
-  letter-spacing: -0.05em;
+  margin: auto;
+  filter: drop-shadow(0 20px 15px #0008);
+}
+.cake:before {
+  content: "";
+  position: absolute;
+  inset: 7% 0 18%;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  rotate: -22deg;
+  z-index: -1;
+}
+.cake figcaption {
+  font: 700 clamp(22px, 2vw, 34px)/1.1 var(--font-display);
+  letter-spacing: -0.04em;
+  margin-top: 1em;
+}
+.voices {
+  text-align: left;
 }
 .voices p {
-  border-top: 1px solid #ffffff40;
-  padding-top: 1rem;
-  margin-top: 1rem;
   font:
-    italic clamp(25px, 2.2vw, 36px)/1.14 Georgia,
+    italic clamp(25px, 2.5vw, 39px)/1.14 Georgia,
     serif;
   letter-spacing: -0.035em;
+  text-wrap: pretty;
 }
 .voices small {
-  display: block;
-  font: 600 13px var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font: 600 14px var(--font-body);
   letter-spacing: 0;
   color: var(--sun);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+.voices svg {
+  width: 28px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
 }
 #metodo .wrap {
   display: grid;
@@ -408,17 +507,55 @@ summary,
 #metodo h2 {
   margin-top: 0;
 }
+.decision svg {
+  width: 85%;
+  margin-top: 1.4em;
+  color: #998e7e;
+}
 .step {
   display: grid;
   grid-template-columns: 3rem 1fr;
-  gap: 0.5rem;
-  align-items: center;
+  gap: 0.45em 1rem;
+  position: relative;
+}
+.step:not(:last-child) {
+  padding-bottom: clamp(26px, 3vw, 54px);
+}
+.step:not(:last-child):before {
+  content: "";
+  position: absolute;
+  top: 2.6rem;
+  bottom: 0;
+  left: 1.3rem;
+  width: 1px;
+  background: #c2b8ac;
+}
+.step span {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  font: 600 14px var(--font-body);
+  color: var(--rust);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.step:last-child span {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+}
+.step strong {
+  display: block;
+  font-size: clamp(23px, 2.18vw, 36px);
+  letter-spacing: -0.05em;
+  align-self: center;
 }
 .step p {
   grid-column: 2;
 }
-.step.active span {
-  font-weight: 700;
+#canvas {
+  border-radius: clamp(28px, 5vw, 90px) clamp(28px, 5vw, 90px) 0 0;
 }
 .offer-list {
   list-style: none;
@@ -687,11 +824,30 @@ footer p {
   .case-name {
     font-size: 38px;
   }
-  .pain p {
-    font-size: 18px;
-  }
 }
 @media (max-width: 740px) {
+  .story {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .cake {
+    width: min(84%, 330px);
+    margin: auto;
+  }
+  .chat {
+    width: 100%;
+    max-width: 420px;
+  }
+  .decision p {
+    margin-top: 1rem;
+  }
+  .decision svg {
+    display: none;
+  }
+  .step {
+    gap: 0.25em 0.55rem;
+  }
+
   :root {
     --space: clamp(48px, 8vw, 68px);
   }
@@ -768,15 +924,9 @@ footer p {
     flex-direction: column;
     gap: 10px;
   }
-  .pain p {
-    gap: 16px;
-  }
   #metodo .eyebrow,
   #metodo h2 {
     margin: 0;
-  }
-  .step {
-    grid-template-columns: 2.3rem 1fr;
   }
   .sheet-stage {
     max-width: 410px;
@@ -853,10 +1003,10 @@ footer p {
   .voices.in-view p {
     animation: enter 0.6s both;
   }
-  .voices.in-view p:nth-child(3) {
+  .voices.in-view p:nth-child(2) {
     animation-delay: 0.14s;
   }
-  .voices.in-view p:nth-child(4) {
+  .voices.in-view p:nth-child(3) {
     animation-delay: 0.28s;
   }
   @supports (animation-timeline: view()) {
@@ -874,18 +1024,71 @@ footer p {
       }
     }
   }
-  .step.in-view,
-  .pain.in-view p {
-    animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .step.in-view {
+    animation: enter 0.6s ease-out both;
   }
-  .pain.in-view p:nth-child(2) {
-    animation-delay: 0.09s;
+  .chat.in-view p,
+  .chat.in-view small {
+    animation: message 0.52s cubic-bezier(0.18, 0.76, 0.28, 1) both;
+    transform-origin: right bottom;
   }
-  .pain.in-view p:nth-child(3) {
-    animation-delay: 0.18s;
+  .chat.in-view p:first-of-type {
+    transform-origin: left bottom;
   }
-  .pain.in-view p:nth-child(4) {
-    animation-delay: 0.27s;
+  .chat.in-view p:nth-of-type(2) {
+    animation-delay: 0.22s;
+  }
+  .chat.in-view p:nth-of-type(3) {
+    animation-delay: 0.45s;
+  }
+  .chat.in-view small {
+    animation-delay: 0.67s;
+  }
+  @keyframes message {
+    from {
+      opacity: 0.2;
+      transform: translateY(10px) scale(0.94);
+    }
+  }
+  .chat.in-view path,
+  .decision.in-view .route {
+    stroke-dasharray: 1;
+    animation: draw 0.7s ease both;
+  }
+  .chat.in-view path {
+    animation-delay: 0.78s;
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .cake.in-view img {
+    animation: serve 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes serve {
+    from {
+      opacity: 0.55;
+      transform: translateY(24px) rotate(-5deg) scale(0.93);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .cake.in-view:before {
+      animation: orbit linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes orbit {
+      from {
+        rotate: -34deg;
+      }
+      to {
+        rotate: 6deg;
+      }
+    }
   }
   @keyframes enter {
     from {
@@ -954,9 +1157,6 @@ footer p {
   }
   .sheet-stage {
     width: 100%;
-  }
-  .step {
-    padding-block: 1rem;
   }
   .faq summary {
     padding-block: 1rem;

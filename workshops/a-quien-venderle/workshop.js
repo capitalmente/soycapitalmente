@@ -9,7 +9,9 @@ if ("IntersectionObserver" in window) {
     },
     { threshold: 0.25 },
   );
-  document.querySelectorAll(".voices,.step,.sheet-stage,.pain").forEach((el) => observer.observe(el));
+  document
+    .querySelectorAll(".voices,.step,.sheet-stage,.chat,.cake,.decision")
+    .forEach((el) => observer.observe(el));
 }
 
 const chooser = document.querySelector(".chooser");
