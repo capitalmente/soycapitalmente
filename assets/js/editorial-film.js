@@ -26,3 +26,67 @@
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
  mq.addEventListener?.('change',()=>{configure();schedule()});configure();schedule();
 })();
+
+(() => {
+  const hero = document.querySelector('.film-hero');
+  const stack = hero?.querySelector('.breakpoint-stack');
+  if (!stack) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
+  let frame = 0;
+
+  function orient(tilt, turn) {
+    stack.style.setProperty('--tilt', tilt + 'deg');
+    stack.style.setProperty('--turn', turn + 'deg');
+  }
+
+  function reset() {
+    stack.style.removeProperty('--tilt');
+    stack.style.removeProperty('--turn');
+  }
+
+  function followPointer(event) {
+    if (event.pointerType === 'touch') return;
+    const rect = hero.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    orient(-10 * y, 16 * x);
+  }
+
+  function followScroll() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= innerHeight) return;
+      const progress = Math.min(1, Math.max(0, -rect.top / (rect.height * .55)));
+      orient(6 * progress, -10 * progress);
+    });
+  }
+
+  function configure() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    reset();
+    hero.removeEventListener('pointermove', followPointer);
+    hero.removeEventListener('pointerleave', reset);
+    window.removeEventListener('blur', reset);
+    window.removeEventListener('scroll', followScroll);
+    window.removeEventListener('resize', followScroll);
+    if (reduced.matches) return;
+    if (desktop.matches) {
+      hero.addEventListener('pointermove', followPointer);
+      hero.addEventListener('pointerleave', reset);
+      window.addEventListener('blur', reset);
+    } else {
+      window.addEventListener('scroll', followScroll, {passive:true});
+      window.addEventListener('resize', followScroll);
+      followScroll();
+    }
+  }
+
+  reduced.addEventListener('change', configure);
+  desktop.addEventListener('change', configure);
+  configure();
+})();

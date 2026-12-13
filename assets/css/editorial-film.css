@@ -160,7 +160,11 @@
 .breakpoint-stack{
  --rail:clamp(2px,.31vw,4.6px);--depth:clamp(2px,.34vw,5px);--pitch:clamp(10px,1.85vw,28px);
  width:min(27vw,40vh,25rem);aspect-ratio:1;position:relative;transform-style:preserve-3d;
- transform:rotateX(22deg) rotateY(-32deg) rotateZ(-9deg)
+ transform:rotateX(calc(18deg + var(--tilt, 0deg))) rotateY(calc(-26deg + var(--turn, 0deg))) rotateZ(-12deg)
+}
+.film-hero-copy p{text-wrap:balance}
+@media (prefers-reduced-motion:no-preference){
+ .breakpoint-stack{transition:transform .38s cubic-bezier(.22,.7,.3,1)}
 }
 .breakpoint-stack i{
  position:absolute;inset:0;transform-style:preserve-3d;transform-origin:7% 93%;
@@ -189,7 +193,7 @@
 }
 @media(max-width:800px){
  .breakpoint-art{position:relative;grid-column:1;grid-row:3;inset:auto;width:100%;height:clamp(12rem,52vw,18rem)}
- .breakpoint-stack{width:clamp(7rem,30vw,11rem);margin-right:5%}
+ .breakpoint-stack{width:clamp(7rem,36vw,12rem);--pitch:clamp(9px,2.65vw,14px)}
 }
 
 /* Two assumptions converge at the intervention point. */
