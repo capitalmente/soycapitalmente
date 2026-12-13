@@ -83,7 +83,6 @@ section {
 :is(.hero, .split, .demo-grid) > :nth-child(2) {
   grid-column: 8/-1;
 }
-header .wrap,
 footer .wrap,
 .proof-strip .wrap,
 .brand {
@@ -92,19 +91,11 @@ footer .wrap,
   justify-content: space-between;
   gap: 24px;
 }
-header .wrap {
-  height: 68px;
-  justify-content: center;
-}
 .brand {
   gap: 10px;
   text-decoration: none;
   font: 400 26px/1 var(--font-display);
   letter-spacing: -0.07em;
-}
-.brand img {
-  width: 32px;
-  height: 32px;
 }
 .brand i {
   display: inline-block;
@@ -200,8 +191,28 @@ p {
 p + p {
   margin-top: 1em;
 }
+.hero-id {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+.workshop-label {
+  color: #d3ccc0;
+  font-size: clamp(10px, .82vw, 12px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  border-left: 1px solid #746c65;
+  padding-left: clamp(14px, 1.6vw, 24px);
+}
+@media (max-width: 1100px) {
+  .workshop-label span {
+    display: none;
+  }
+}
 .hero-section {
-  padding: clamp(56px, 6vw, 100px) 0;
+  padding: clamp(32px, 4vw, 64px) 0;
   overflow: hidden;
 }
 .hero {
@@ -708,16 +719,9 @@ footer p {
   .wrap {
     width: calc(100% - 40px);
   }
-  header .wrap {
-    height: 56px;
-  }
   .brand {
     gap: 7px;
     font-size: 20px;
-  }
-  .brand img {
-    width: 24px;
-    height: 24px;
   }
   .brand i {
     width: 4px;
@@ -742,7 +746,7 @@ footer p {
     min-height: 0;
   }
   .hero-section {
-    padding: 42px 0 18px;
+    padding: 24px 0 18px;
   }
   h1 {
     font-size: clamp(39px, 11.9vw, 56px);
@@ -852,9 +856,7 @@ footer p {
     display: block;
     margin: 9px 0 0;
   }
-  .hero-section {
-    padding-top: 30px;
-  }
+
   .scene img {
     max-height: 32svh;
   }
