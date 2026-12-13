@@ -21,7 +21,7 @@
     return points;
   }
 
-  function model(name, t) {
+  function model(name, t, background = false) {
     const solids = [];
     const ink = [47, 43, 41], white = [255, 249, 235];
     const phase = (start, end) => {
@@ -45,10 +45,12 @@
       for (let row=-2;row<=2;row++) {
         for (let col=-3;col<=3;col++) {
           const selected = (row===0 && (col===0 || col===1)) || (row===-1 && col===1);
+          if (background ? selected : !selected) continue;
           const focus = selected ? phase(.48,.95) : 0;
           disc(col*32-14,row*32,8+3*focus,0,6+12*focus,paper.map((v,i)=>v+(orange[i]-v)*focus));
         }
       }
+      if (background) return solids;
       const x = -65+77*scan, y = 46-19*scan;
       link(x+42,y+14,x+119,y+40,19,36,14,ink);
       link(x+43,y+14,x+57,y+19,20,36,15,orange);
@@ -117,19 +119,49 @@
     return solids;
   }
 
-  function draw(scene, t, yaw) {
-    const {canvas,ctx,el}=scene;
-    const width=el.clientWidth,height=el.clientHeight;
+  function draw(scene, t) {
+    const {canvas, ctx, el} = scene;
+    const width = el.clientWidth, height = el.clientHeight;
     if (!width || !height) return;
-    const ratio=Math.min(devicePixelRatio||1,2);
-    if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){
-      canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.round(width*ratio), h = Math.round(height*ratio);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      scene.background = null;
+    } else if (scene.progress === t) {
+      return;
     }
-    const scale=Math.min(width/345,height/258);
-    const chart = el.dataset.model === 'medir';
-    ctx.setTransform(scale*ratio,0,0,scale*ratio,width*ratio/2,height*ratio*(chart ? .69 : .56));
-    ctx.clearRect(-400,-350,800,700);
-    const c=Math.cos(yaw),s=Math.sin(yaw),pitch=chart ? .38 : .71;
+    const name = el.dataset.model;
+    const scale = Math.min(w/345, h/258);
+    const center = name === 'medir' ? .69 : .56;
+    ctx.resetTransform();
+    ctx.clearRect(0, 0, w, h);
+    // A fixed camera lets the lens move over a single cached field of dots.
+    if (name === 'investigar') {
+      if (!scene.background) {
+        const layer = document.createElement('canvas');
+        layer.width = w;
+        layer.height = h;
+        const base = layer.getContext('2d');
+        base.setTransform(scale,0,0,scale,w/2,h*center);
+        render(base, model(name, 0, true), .36, .71, scale);
+        scene.background = layer;
+      }
+      ctx.drawImage(scene.background, 0, 0);
+    }
+    const yaw = name === 'investigar' ? .36 : .36 + (1-t)*.045;
+    ctx.setTransform(scale,0,0,scale,w/2,h*center);
+    render(ctx, model(name,t), yaw, name === 'medir' ? .38 : .71, scale);
+    scene.progress = t;
+    if (canvas.hidden) {
+      canvas.hidden = false;
+      el.querySelector('svg').style.display = 'none';
+    }
+  }
+
+  function render(ctx, solids, yaw, pitch, scale) {
+    const c=Math.cos(yaw),s=Math.sin(yaw);
     function project([x,y,z]){
       const along=x*s+y*c,depth=along*Math.cos(pitch)+z*Math.sin(pitch);
       const k=650/(650-depth);
@@ -138,7 +170,7 @@
     function path(pts){
       pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
     }
-    const faces=[],solids=model(el.dataset.model,t);
+    const faces=[];
     function face(loops,color,light){
       const projected=loops.map(loop=>loop.map(project));
       const depth=projected[0].reduce((sum,p)=>sum+p[2],0)/projected[0].length;
@@ -159,10 +191,22 @@
         }
       }
       const top=b.z+b.h;
-      if (b.h >= 5) {
-        ctx.save();ctx.filter='blur('+Math.ceil((4+top*.045)*scale*ratio)+'px)';
-        ctx.fillStyle='rgba(48,34,24,'+(b.z<5?.12:.045)+')';
-        ctx.beginPath();loops.forEach(loop=>path(loop.map(([x,y])=>project([x+top*.32,y+top*.15,0]))));ctx.fill('evenodd');ctx.restore();
+      // A soft contact shadow uses one gradient instead of a blur pass per part.
+      if (b.h >= 5 && !b.hole) {
+        const [x,y,depth] = project([b.x+b.w/2+top*.25,b.y+b.d/2+top*.13,0]);
+        const spread = 5 + b.z*.22;
+        const shadowScale = 650/(650-depth);
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.scale(shadowScale,shadowScale*Math.sin(pitch));
+        ctx.rotate(yaw+b.angle);
+        ctx.scale(b.w*.68+spread,b.d*.68+spread);
+        const shadow = ctx.createRadialGradient(0,0,0,0,0,1);
+        shadow.addColorStop(0,b.z<5?'rgba(48,34,24,.24)':'rgba(48,34,24,.09)');
+        shadow.addColorStop(1,'rgba(48,34,24,0)');
+        ctx.fillStyle = shadow;
+        ctx.fillRect(-1,-1,2,2);
+        ctx.restore();
       }
       for(const [index,loop] of loops.entries()){
         for(let i=0;i<loop.length;i++){
@@ -175,7 +219,7 @@
       }
       faces.sort((a,b)=>a.depth-b.depth);
       face(loops.map(loop=>loop.map(pt=>[...pt,top])),b.color,1.04);
-      ctx.lineWidth = .65 / (scale*ratio);
+      ctx.lineWidth = .65 / scale;
       ctx.lineJoin = 'round';
       for (const f of faces) {
         ctx.beginPath();
@@ -186,17 +230,15 @@
       }
       faces.length=0;
     }
-    canvas.hidden=false;el.querySelector('svg').style.display='none';
+
   }
 
   function paint(now){
     frame=0;let moving=false;
     for(const el of visible){
-      const scene=entries.get(el),rect=el.getBoundingClientRect();
-      const position=Math.min(1,Math.max(0,(innerHeight-rect.top)/(innerHeight+rect.height)));
-      const elapsed=motion.matches?1:Math.max(0,Math.min(1,(now-scene.start)/2350));
-      const t=elapsed;
-      draw(scene,t,.36+(motion.matches?0:(position-.5)*.10+(1-t)*.045));
+      const scene = entries.get(el);
+      const elapsed = motion.matches ? 1 : Math.max(0,Math.min(1,(now-scene.start)/2350));
+      draw(scene, elapsed);
       if(elapsed<1)moving=true;
     }
     if(moving)schedule();
@@ -216,5 +258,17 @@
     if(!ctx)continue;
     entries.set(el,{canvas,ctx,el,start:null});observer.observe(el);resize.observe(el);
   }
-  addEventListener('scroll',schedule,{passive:true});motion.addEventListener('change',schedule);
+  // Prepare the first frame while the preceding copy is on screen.
+  const first = entries.get(scenes[0]);
+  if (first && window.requestIdleCallback) {
+    const prepare = new IntersectionObserver(changes => {
+      if (!changes.some(change => change.isIntersecting)) return;
+      prepare.disconnect();
+      requestIdleCallback(() => {
+        if (first.start === null) draw(first, motion.matches ? 1 : 0);
+      });
+    }, {rootMargin: '80% 0px'});
+    prepare.observe(first.el);
+  }
+  motion.addEventListener('change',schedule);
 })();
