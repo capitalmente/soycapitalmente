@@ -10,7 +10,7 @@ if ("IntersectionObserver" in window) {
     { threshold: 0.25 },
   );
   document
-    .querySelectorAll(".voices,.step,.sheet-stage,.chat,.cake,.decision")
+    .querySelectorAll(".voices,.step,.sheet-stage,.chat,.cake,.decision,.receipt")
     .forEach((el) => observer.observe(el));
 }
 
@@ -47,3 +47,28 @@ function showExample(animate) {
 chooser.addEventListener("change", () => showExample(true));
 window.addEventListener("pageshow", () => showExample(false));
 chooser.hidden = false;
+
+const basis = document.querySelector(".basis");
+const orders = document.querySelectorAll(".order");
+
+const hourlyNote = document.querySelector(".finding").textContent;
+
+basis.addEventListener("click", (event) => {
+  const selected = event.target.closest("button");
+  if (!selected) return;
+  const total = selected.dataset.basis === "total";
+  const values = Array.from(orders, (row) => Number(total ? row.dataset.price : row.dataset.rate));
+  const max = Math.max(...values);
+  basis
+    .querySelectorAll("button")
+    .forEach((button) => button.setAttribute("aria-pressed", String(button === selected)));
+  orders.forEach((row, i) => {
+    row.style.setProperty("--ratio", values[i] / max);
+    row.classList.toggle("best", values[i] === max);
+    row.querySelector("b").textContent = "$" + values[i] + (total ? "" : "/h");
+  });
+  document.querySelector(".finding").textContent = total
+    ? "La empresa pagó más. ¿Sigue siendo tu primera opción si cuentas las horas?"
+    : hourlyNote;
+});
+basis.hidden = false;

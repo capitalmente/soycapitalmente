@@ -25,7 +25,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./workshop.css?v=historia1" />
+    <link rel="stylesheet" href="./workshop.css?v=pedidos1" />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -158,41 +158,66 @@
         <div class="wrap">
           <div class="eyebrow">03 / Así trabajaremos con tus ventas</div>
           <div class="decision">
-            <h2>Piensa en tus últimas tres ventas. <em>¿Cuál repetirías?</em></h2>
+            <h2>De estas tres ventas, <em>¿cuál repetirías?</em></h2>
             <p>
-              Quizá el pedido más grande te dejó menos que el más sencillo. Lo mismo pasa con un servicio
-              que exige muchas horas de seguimiento.
+              El pedido más grande puede dejarte menos por hora. Compara lo que cobraste con lo que
+              gastaste y el tiempo que te llevó.
             </p>
-            <svg aria-hidden="true" viewBox="0 0 410 110" fill="none">
-              <g stroke="currentColor" stroke-width="1.6">
-                <path d="M8 14H120C214 14 165 55 258 55M8 96H120C214 96 165 55 258 55" />
-              </g>
-              <path
-                class="route"
-                pathLength="1"
-                d="M8 55H388M372 39L388 55 372 71"
-                stroke="var(--orange)"
-                stroke-width="3"
-              />
-              <rect x="250" y="42" width="26" height="26" rx="4" fill="var(--orange)" />
-            </svg>
+            <img
+              src="./cuentas.webp"
+              alt="Calculadora con el precio de 650 pesos del pastel de cumpleaños"
+              width="800"
+              height="533"
+              loading="lazy"
+            />
           </div>
+          <figure class="receipt">
+            <figcaption>Pastelería <span>Ejemplo · MXN</span></figcaption>
+            <div class="basis" hidden>
+              <button type="button" aria-pressed="false" data-basis="total">Cobro total</button>
+              <button type="button" aria-pressed="true" data-basis="hour">Por hora</button>
+            </div>
+            <div class="orders">
+              <div class="order" data-price="650" data-rate="100" style="--ratio: 0.625">
+                <strong>Cumpleaños</strong><b>$100/h</b>
+                <span>$650 de venta · $250 de costos · 4 h</span>
+                <i aria-hidden="true"></i>
+              </div>
+              <div class="order" data-price="960" data-rate="120" style="--ratio: 0.75">
+                <strong>Evento de empresa</strong><b>$120/h</b>
+                <span>$960 de venta · $360 de costos · 5 h</span>
+                <i aria-hidden="true"></i>
+              </div>
+              <div class="order best" data-price="540" data-rate="160" style="--ratio: 1">
+                <strong>Regalo a distancia</strong><b>$160/h</b>
+                <span>$540 de venta · $220 de costos · 2 h</span>
+                <i aria-hidden="true"></i>
+              </div>
+            </div>
+            <p class="finding" aria-live="polite">
+              El regalo dejó $160 por hora, aunque fue el pedido de menor precio.
+            </p>
+            <small
+              >Por hora = (venta − costos directos) ÷ horas de trabajo. Antes de gastos fijos e
+              impuestos.</small
+            >
+          </figure>
           <div class="steps">
             <div class="step">
               <span>01</span><strong>Revisa tus ventas</strong>
-              <p>Agrupa a tus clientes según lo que necesitaban resolver.</p>
+              <p>Agrupa los pedidos según lo que necesitaba cada cliente.</p>
             </div>
             <div class="step">
-              <span>02</span><strong>Escucha a quien compró</strong>
-              <p>Prepara preguntas para descubrir qué opciones consideró y por qué te eligió.</p>
+              <span>02</span><strong>Pregunta</strong>
+              <p>Averigua qué otras opciones consideraron y por qué te eligieron.</p>
             </div>
             <div class="step">
               <span>03</span><strong>Haz cuentas</strong>
-              <p>Compara cuánto te deja cada tipo de venta y cuánto tiempo te exige.</p>
+              <p>Incluye las horas de preparación, entrega y seguimiento.</p>
             </div>
             <div class="step">
-              <span>04</span><strong>Elige por dónde empezar</strong>
-              <p>Decide con qué grupo hablarás esta semana y qué necesitas averiguar.</p>
+              <span>04</span><strong>Decide</strong>
+              <p>Elige qué tipo de cliente investigar primero.</p>
             </div>
           </div>
         </div>
@@ -207,7 +232,7 @@
               costos revisar.
             </p>
             <fieldset class="chooser" hidden>
-              <legend>Vuelve a la pastelería. Elige un pedido para ver el plan.</legend>
+              <legend>Elige un pedido para ver cómo lo investigarías.</legend>
               <label><input type="radio" name="cliente" value="0" checked />Pastel de cumpleaños</label>
               <label><input type="radio" name="cliente" value="1" />Evento de empresa</label>
               <label><input type="radio" name="cliente" value="2" />Regalo a distancia</label>
@@ -215,6 +240,20 @@
           </div>
           <div class="sheet-stage">
             <article class="sheet">
+              <svg class="clip" aria-hidden="true" viewBox="0 0 36 98" fill="none">
+                <path
+                  d="M10 31V75C10 87 27 87 27 75V14C27 0 4 0 4 14V78Q4 94 18 94T32 78V36"
+                  stroke="#722917"
+                  stroke-width="5"
+                  transform="translate(1 1)"
+                />
+                <path
+                  d="M10 31V75C10 87 27 87 27 75V14C27 0 4 0 4 14V78Q4 94 18 94T32 78V36"
+                  stroke="var(--orange)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+              </svg>
               <span class="eyebrow">SoyCapitalmente / Ejemplo</span>
               <h3>Canvas de Oportunidad Comercial</h3>
               <dl aria-live="polite" aria-atomic="true">
@@ -402,6 +441,6 @@
         <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
       </div>
     </footer>
-    <script src="./workshop.js?v=historia1" defer></script>
+    <script src="./workshop.js?v=pedidos1" defer></script>
   </body>
 </html>
