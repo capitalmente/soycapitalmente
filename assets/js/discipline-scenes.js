@@ -13,8 +13,8 @@
     const r = Math.min(radius, w / 2, d / 2);
     const points = [];
     for (const [cx, cy, angle] of [[x+w-r,y+r,-90],[x+w-r,y+d-r,0],[x+r,y+d-r,90],[x+r,y+r,180]]) {
-      for (let step = 0; step <= 5; step++) {
-        const a = (angle + step * 18) * Math.PI / 180;
+      for (let step = 0; step <= 10; step++) {
+        const a = (angle + step * 9) * Math.PI / 180;
         points.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);
       }
     }
@@ -26,7 +26,7 @@
     const ink = [47, 43, 41], white = [255, 249, 235];
     const phase = (start, end) => {
       const u = Math.max(0, Math.min(1, (t-start)/(end-start)));
-      return u*u*(3-2*u);
+      return u*u*u*(u*(u*6-15)+10);
     };
     function box(x,y,w,d,z,h,color,r=4,hole=0,angle=0) {
       solids.push({x,y,w,d,z,h,color,r,hole,angle});
@@ -41,12 +41,12 @@
 
     if (name === 'investigar') {
       // The lens stops on a cluster of three similar decisions.
-      const scan = phase(0,.8);
+      const scan = phase(.05,.86);
       for (let row=-2;row<=2;row++) {
         for (let col=-3;col<=3;col++) {
           const selected = (row===0 && (col===0 || col===1)) || (row===-1 && col===1);
-          const focus = selected ? phase(.55,1) : 0;
-          disc(col*32-14,row*32,8+3*focus,0,6+12*focus,focus>.12?orange:paper);
+          const focus = selected ? phase(.48,.95) : 0;
+          disc(col*32-14,row*32,8+3*focus,0,6+12*focus,paper.map((v,i)=>v+(orange[i]-v)*focus));
         }
       }
       const x = -65+77*scan, y = 46-19*scan;
@@ -58,8 +58,8 @@
       // Compare three offers and lift the one that fits.
       for (const i of [-1,1,0]) {
         const chosen = i===0;
-        const x = i*87-37, y = chosen? -52+26*phase(.12,.82):-52;
-        const z = chosen ? 4+40*phase(.12,.82) : 4;
+        const x = i*87-37, y = chosen? -52+14*phase(.12,.88):-52;
+        const z = chosen ? 4+26*phase(.12,.88) : 4;
         box(x,y,74,104,z,12,chosen?orange:paper,8);
         const surface = z+12;
         disc(x+37,y+31,19,surface,3,chosen?ink:white);
@@ -75,7 +75,7 @@
       box(-118,-79,236,158,0,14,ink,11);
       box(-111,-54,222,126,14,2,white,6);
       for (let i=0;i<3;i++) disc(-101+i*12,-66,3,14,1,i?paper:orange);
-      const lift = 32*(1-phase(0,.68));
+      const lift = 19*(1-phase(.04,.78));
       box(7,-44,94,106,16+lift,5,paper,6);
       disc(55,7,36,21+lift,6,orange);
       disc(55,7,24,27+lift,6,ink,8);
@@ -96,16 +96,17 @@
         link(46,0,46,y*phase(.65,.81),5,5,2,orange);
         link(46,y,46+56*phase(.81,1),y,5,5,2,orange);
         box(77,y-25,50,50,0,21,paper,8);
-        disc(102,y,11,21,4,t>.89?orange:ink);
+        disc(102,y,11,21,4,ink.map((v,i)=>v+(orange[i]-v)*phase(.79,1)));
       }
       box(-132,-26,52,52,0,21,ink,8);
       disc(-106,0,11,21,4,orange);
-      const z = 8+48*(1-phase(.08,.54));
+      const z = 5+24*(1-phase(.08,.60));
       box(-52,-33,66,66,z,26,orange,10);
       disc(-19,0,18,z+26,4,ink,7);
     } else {
       // A fixed baseline and paired observations show change in either direction.
       const pairs = [[40,58],[75,53],[48,96],[68,85]];
+      box(-124,-29,248,58,-5,5,paper,7);
       for (const [i,[before,after]] of pairs.entries()) {
         const x = -112+59*i;
         box(x,-17,21,34,0,before,paper,4);
@@ -159,8 +160,8 @@
       }
       const top=b.z+b.h;
       if (b.h >= 5) {
-        ctx.save();ctx.filter='blur('+Math.ceil((2+top*.045)*scale*ratio)+'px)';
-        ctx.fillStyle='rgba(48,34,24,'+(b.z<5?.20:.065)+')';
+        ctx.save();ctx.filter='blur('+Math.ceil((4+top*.045)*scale*ratio)+'px)';
+        ctx.fillStyle='rgba(48,34,24,'+(b.z<5?.12:.045)+')';
         ctx.beginPath();loops.forEach(loop=>path(loop.map(([x,y])=>project([x+top*.32,y+top*.15,0]))));ctx.fill('evenodd');ctx.restore();
       }
       for(const [index,loop] of loops.entries()){
@@ -169,7 +170,7 @@
           if(!length)continue;
           const sign=index?-1:1,nx=sign*dy/length,ny=-sign*dx/length;
           if(nx*s+ny*c<-.2)continue;
-          face([[[...a,b.z],[...d,b.z],[...d,top],[...a,top]]],b.color,.68+.18*ny-.12*nx);
+          face([[[...a,b.z],[...d,b.z],[...d,top],[...a,top]]],b.color,.78+.14*ny-.10*nx);
         }
       }
       faces.sort((a,b)=>a.depth-b.depth);
@@ -193,9 +194,9 @@
     for(const el of visible){
       const scene=entries.get(el),rect=el.getBoundingClientRect();
       const position=Math.min(1,Math.max(0,(innerHeight-rect.top)/(innerHeight+rect.height)));
-      const elapsed=motion.matches?1:Math.max(0,Math.min(1,(now-scene.start)/1800));
+      const elapsed=motion.matches?1:Math.max(0,Math.min(1,(now-scene.start)/2350));
       const t=elapsed;
-      draw(scene,t,.36+(motion.matches?0:(position-.5)*.26+(1-t)*.12));
+      draw(scene,t,.36+(motion.matches?0:(position-.5)*.10+(1-t)*.045));
       if(elapsed<1)moving=true;
     }
     if(moving)schedule();
@@ -211,7 +212,7 @@
   },{threshold:.08});
   const resize=new ResizeObserver(schedule);
   for(const el of scenes){
-    const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d');
+    const canvas=el.querySelector('canvas'),ctx=canvas?.getContext('2d');
     if(!ctx)continue;
     entries.set(el,{canvas,ctx,el,start:null});observer.observe(el);resize.observe(el);
   }
