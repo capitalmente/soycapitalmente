@@ -50,24 +50,20 @@
 .focus-route text{dominant-baseline:central}
 .focus-name{font:500 23px "Space Grotesk",sans-serif;fill:#f5f2eb;letter-spacing:-.035em}
 .focus-index{font:14px monospace;fill:#ff886c}
-.focus-route path{fill:none;stroke:url(#focus-line);stroke-width:2;stroke-linecap:round}
-.focus-output path{stroke:#ff6546;stroke-width:4}
-.focus-route .focus-current{stroke:#ff704d;stroke-width:3;stroke-dasharray:34 120;opacity:0}
-.focus-output .focus-current{stroke:#ffdfc2;stroke-width:4}
+.focus-sweep{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
-  .film-home .focus-joint.film-arrive{animation:focus-integrate .9s .76s ease-in-out}
-  .focus-map:has(.film-arrive) .focus-current{
-    animation:focus-travel 1.16s calc(var(--step,0) * 95ms) ease-in-out both;
+  .film-home .focus-map.film-arrive{animation:none}
+  .focus-map.film-arrive .focus-index{
+    animation:focus-activate .72s calc(.12s + var(--step) * .1s) ease-in-out;
   }
-  .focus-map:has(.film-arrive) .focus-output .focus-current{
-    animation-duration:.86s;animation-delay:1.29s;
+  .focus-map.film-arrive .focus-sweep{
+    animation:focus-reflection 1.85s .42s cubic-bezier(.4,0,.28,1);
   }
-  @keyframes focus-travel{
-    0%{stroke-dashoffset:35;opacity:0}
-    15%,85%{opacity:1}
-    100%{stroke-dashoffset:-102;opacity:0}
+  @keyframes focus-activate{50%{fill:#fff2db}}
+  @keyframes focus-reflection{
+    from{visibility:visible;transform:translateX(0)}
+    to{visibility:visible;transform:translateX(560px)}
   }
-  @keyframes focus-integrate{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
 }
 @media(max-width:900px){
   .focus-layout{grid-template-columns:1fr;gap:2rem}

@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="./assets/css/base.css?v=20261208d">
   <link rel="stylesheet" href="./assets/css/components.css?v=brand2">
   <link rel="stylesheet" href="./assets/css/sections.css?v=20261208d">
-  <link rel="stylesheet" href="./assets/css/editorial-film.css?v=32">
+  <link rel="stylesheet" href="./assets/css/editorial-film.css?v=33">
 
   <script type="application/ld+json">
   {
@@ -230,53 +230,43 @@
       <h2 id="focus-title">Todo está<br><em>conectado.</em></h2>
       <p>Lo que vendes, cómo atraes clientes, cómo les vendes y cuánto ganas no son decisiones aisladas.</p>
     </div>
-    <svg class="focus-map" viewBox="0 0 560 360" role="img" aria-labelledby="focus-art-title focus-art-desc">
+    <svg class="focus-map" data-reveal viewBox="0 0 560 360" role="img" aria-labelledby="focus-art-title focus-art-desc">
       <title id="focus-art-title">Cinco disciplinas conectadas</title>
-      <desc id="focus-art-desc">Investigar, definir, diseñar, construir y medir convergen en una pieza naranja y siguen un trayecto común.</desc>
+      <desc id="focus-art-desc">Cinco cintas representan investigar, definir, diseñar, construir y medir. Se entrelazan y avanzan juntas en una sola dirección.</desc>
       <defs>
-        <linearGradient id="focus-line" gradientUnits="userSpaceOnUse" x1="172" x2="350">
-          <stop stop-color="#736b62"/><stop offset=".68" stop-color="#e9dfd0"/><stop offset="1" stop-color="#fc9675"/>
+        <linearGradient id="focus-sheen">
+          <stop stop-color="#fff4cd" stop-opacity="0"/>
+          <stop offset=".52" stop-color="#fff4cd" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#fff4cd" stop-opacity="0"/>
         </linearGradient>
-        <radialGradient id="focus-shade">
-          <stop stop-color="#060404"/><stop offset="1" stop-color="#060404" stop-opacity="0"/>
-        </radialGradient>
+        <mask id="focus-surface" maskUnits="userSpaceOnUse" x="160" y="0" width="400" height="360" style="mask-type:alpha">
+          <use href="#focus-ribbons"/>
+        </mask>
       </defs>
       <g class="focus-route" style="--step:0">
         <text x="0" y="36" class="focus-index">01</text>
         <text x="40" y="36" class="focus-name">Investigar</text>
-        <path d="M172 36 H192 C263 36 261 152 334 152 H360" pathLength="100"/>
-        <path class="focus-current" d="M172 36 H192 C263 36 261 152 334 152 H360" pathLength="100"/>
       </g>
       <g class="focus-route" style="--step:1">
         <text x="0" y="108" class="focus-index">02</text>
         <text x="40" y="108" class="focus-name">Definir</text>
-        <path d="M172 108 H192 C263 108 261 166 334 166 H360" pathLength="100"/>
-        <path class="focus-current" d="M172 108 H192 C263 108 261 166 334 166 H360" pathLength="100"/>
       </g>
       <g class="focus-route" style="--step:2">
         <text x="0" y="180" class="focus-index">03</text>
         <text x="40" y="180" class="focus-name">Diseñar</text>
-        <path d="M172 180 H192 C263 180 261 180 334 180 H360" pathLength="100"/>
-        <path class="focus-current" d="M172 180 H192 C263 180 261 180 334 180 H360" pathLength="100"/>
       </g>
       <g class="focus-route" style="--step:3">
         <text x="0" y="252" class="focus-index">04</text>
         <text x="40" y="252" class="focus-name">Construir</text>
-        <path d="M172 252 H192 C263 252 261 194 334 194 H360" pathLength="100"/>
-        <path class="focus-current" d="M172 252 H192 C263 252 261 194 334 194 H360" pathLength="100"/>
       </g>
       <g class="focus-route" style="--step:4">
         <text x="0" y="324" class="focus-index">05</text>
         <text x="40" y="324" class="focus-name">Medir</text>
-        <path d="M172 324 H192 C263 324 261 208 334 208 H360" pathLength="100"/>
-        <path class="focus-current" d="M172 324 H192 C263 324 261 208 334 208 H360" pathLength="100"/>
       </g>
-      <g class="focus-route focus-output">
-        <path d="M437 180H556"/>
-        <path class="focus-current" d="M437 180H556" pathLength="100"/>
+      <image id="focus-ribbons" href="./assets/img/disciplinas-unidas.webp" x="160" y="0" width="400" height="360"/>
+      <g mask="url(#focus-surface)">
+        <rect class="focus-sweep" x="12" y="0" width="140" height="360" fill="url(#focus-sheen)"/>
       </g>
-      <ellipse cx="405" cy="262" rx="77" ry="12" fill="url(#focus-shade)"/>
-      <image class="focus-joint" data-reveal href="./assets/img/enfoque.webp" x="319" y="101" width="158" height="158"/>
     </svg>
   </div>
 </section>
