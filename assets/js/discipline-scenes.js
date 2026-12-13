@@ -10,7 +10,7 @@
   let frame = 0;
 
   function outline(x, y, w, d, radius) {
-    const r = Math.min(radius, w / 3, d / 3);
+    const r = Math.min(radius, w / 2, d / 2);
     const points = [];
     for (const [cx, cy, angle] of [[x+w-r,y+r,-90],[x+w-r,y+d-r,0],[x+r,y+d-r,90],[x+r,y+r,180]]) {
       for (let step = 0; step <= 5; step++) {
@@ -23,32 +23,95 @@
 
   function model(name, t) {
     const solids = [];
-    const box = (x,y,w,d,z,h,color,r=4,hole=0) => solids.push({x,y,w,d,z,h,color,r,hole});
+    const ink = [47, 43, 41], white = [255, 249, 235];
+    const phase = (start, end) => {
+      const u = Math.max(0, Math.min(1, (t-start)/(end-start)));
+      return u*u*(3-2*u);
+    };
+    function box(x,y,w,d,z,h,color,r=4,hole=0,angle=0) {
+      solids.push({x,y,w,d,z,h,color,r,hole,angle});
+    }
+    function disc(x,y,r,z,h,color,hole=0) {
+      box(x-r,y-r,2*r,2*r,z,h,color,r,hole);
+    }
+    function link(x,y,x2,y2,width,z,h,color) {
+      const length = Math.hypot(x2-x,y2-y) + width;
+      box((x+x2-length)/2,(y+y2-width)/2,length,width,z,h,color,width/2,0,Math.atan2(y2-y,x2-x));
+    }
+
     if (name === 'investigar') {
-      for (let i=0;i<4;i++) box(-67,-67,134,134,5+i*(17+15*t),7,i===0?charcoal:paper,11,11);
-      box(3,-8,18,18,16+43*t,17,orange);
+      // The lens stops on a cluster of three similar decisions.
+      const scan = phase(0,.8);
+      for (let row=-2;row<=2;row++) {
+        for (let col=-3;col<=3;col++) {
+          const selected = (row===0 && (col===0 || col===1)) || (row===-1 && col===1);
+          const focus = selected ? phase(.55,1) : 0;
+          disc(col*32-14,row*32,8+3*focus,0,6+12*focus,focus>.12?orange:paper);
+        }
+      }
+      const x = -65+77*scan, y = 46-19*scan;
+      link(x+42,y+14,x+119,y+40,19,36,14,ink);
+      link(x+43,y+14,x+57,y+19,20,36,15,orange);
+      disc(x,y,54,34,17,ink,9);
+      disc(x,y,54,51,3,orange,9);
     } else if (name === 'vender') {
-      for (const [x,y] of [[-80,60],[-80,20],[-80,-20],[-80,-60],[-80,-100],[-40,-20],[0,-20],[40,-20],[80,-20]])
-        box(x,y,34,34,0,13,y < -20?charcoal:paper);
-      box(-72+160*t,-12+Math.max(0,1-2*t)*78,19,19,14+6*Math.sin(Math.PI*t),18,orange);
+      // Compare three offers and lift the one that fits.
+      for (const i of [-1,1,0]) {
+        const chosen = i===0;
+        const x = i*87-37, y = chosen? -52+26*phase(.12,.82):-52;
+        const z = chosen ? 4+40*phase(.12,.82) : 4;
+        box(x,y,74,104,z,12,chosen?orange:paper,8);
+        const surface = z+12;
+        disc(x+37,y+31,19,surface,3,chosen?ink:white);
+        if (chosen) {
+          link(x+27,y+31,x+35,y+39,5,surface+3,2,white);
+          link(x+35,y+39,x+48,y+22,5,surface+3,2,white);
+        }
+        box(x+12,y+63,50,6,surface,2,chosen?ink:charcoal);
+        box(x+20,y+76,34,5,surface,2,chosen?ink:charcoal);
+      }
     } else if (name === 'disenar') {
-      box(-111,-71,222,142,0,11,paper,10);
-      for(const [x,y,w,d] of [[-83,-43,66,4],[-83,-31,43,4],[-83,2,76,7],[-14,2,7,35],[-14,30,94,7]])
-        box(x,y,w,d,11,2,charcoal,2);
-      const path=[[-83,1],[-14,1],[-14,29],[68,29]];
-      const step=Math.min(t*3,2.9999),i=Math.floor(step),u=step-i;
-      box(path[i][0]*(1-u)+path[i+1][0]*u,path[i][1]*(1-u)+path[i+1][1]*u,15,15,14,12,orange);
+      // A layout comes together around a single action.
+      box(-118,-79,236,158,0,14,ink,11);
+      box(-111,-54,222,126,14,2,white,6);
+      for (let i=0;i<3;i++) disc(-101+i*12,-66,3,14,1,i?paper:orange);
+      const lift = 32*(1-phase(0,.68));
+      box(7,-44,94,106,16+lift,5,paper,6);
+      disc(55,7,36,21+lift,6,orange);
+      disc(55,7,24,27+lift,6,ink,8);
+      for (const [i,w] of [87,65,80,53].entries()) {
+        box(-99,-32+i*14,w,i<2?9:4,16+lift*(i+1)/4,3,i<2?ink:charcoal,2);
+      }
+      box(-99,32,65,21,16,4+7*phase(.55,.95),orange,5);
+      link(-83,42,-53,42,3,20+7*phase(.55,.95),1,ink);
     } else if (name === 'construir') {
-      const gap=18*(1-t);
-      box(-110-gap,-43,90,86,1,37,paper,8);
-      box(20+gap,-43,90,86,1,37,charcoal,8);
-      box(-29,-14,58,28,31+53*(1-t),15,orange,4);
+      // One input triggers two branches through the orange connector.
+      link(-106,0,46,0,8,0,5,charcoal);
+      link(46,-58,46,58,8,0,5,charcoal);
+      for (const side of [-1,1]) link(46,side*58,102,side*58,8,0,5,charcoal);
+      const flow = phase(.12,.65);
+      link(-106,0,-106+152*flow,0,5,5,2,orange);
+      for (const side of [-1,1]) {
+        const y = side*58;
+        link(46,0,46,y*phase(.65,.81),5,5,2,orange);
+        link(46,y,46+56*phase(.81,1),y,5,5,2,orange);
+        box(77,y-25,50,50,0,21,paper,8);
+        disc(102,y,11,21,4,t>.89?orange:ink);
+      }
+      box(-132,-26,52,52,0,21,ink,8);
+      disc(-106,0,11,21,4,orange);
+      const z = 8+48*(1-phase(.08,.54));
+      box(-52,-33,66,66,z,26,orange,10);
+      disc(-19,0,18,z+26,4,ink,7);
     } else {
-      [106,96,49,42,33].forEach((h,i)=>{
-        const height=h*(.52+.48*t);
-        box(-103+i*43,-22,32,44,0,height,i<2?paper:charcoal);
-        if(i===2)box(-103+i*43,-22,32,44,height,7,orange);
-      });
+      // A fixed baseline and paired observations show change in either direction.
+      const pairs = [[40,58],[75,53],[48,96],[68,85]];
+      for (const [i,[before,after]] of pairs.entries()) {
+        const x = -112+59*i;
+        box(x,-17,21,34,0,before,paper,4);
+        const height = before+(after-before)*phase(.08+i*.09,.7+i*.09);
+        box(x+24,-17,21,34,0,height,i===2?orange:ink,4);
+      }
     }
     return solids;
   }
@@ -61,10 +124,11 @@
     if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){
       canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
     }
-    const scale=Math.min(width/345,height/243);
-    ctx.setTransform(scale*ratio,0,0,scale*ratio,width*ratio/2,height*ratio*.59);
+    const scale=Math.min(width/345,height/258);
+    const chart = el.dataset.model === 'medir';
+    ctx.setTransform(scale*ratio,0,0,scale*ratio,width*ratio/2,height*ratio*(chart ? .69 : .56));
     ctx.clearRect(-400,-350,800,700);
-    const c=Math.cos(yaw),s=Math.sin(yaw),pitch=.51;
+    const c=Math.cos(yaw),s=Math.sin(yaw),pitch=chart ? .38 : .71;
     function project([x,y,z]){
       const along=x*s+y*c,depth=along*Math.cos(pitch)+z*Math.sin(pitch);
       const k=650/(650-depth);
@@ -83,11 +147,22 @@
     for(const b of solids){
       const outer=outline(b.x,b.y,b.w,b.d,b.r);
       const loops=[outer];
-      if(b.hole)loops.push(outline(b.x+b.hole,b.y+b.hole,b.w-2*b.hole,b.d-2*b.hole,b.r*.65));
+      if(b.hole)loops.push(outline(b.x+b.hole,b.y+b.hole,b.w-2*b.hole,b.d-2*b.hole,b.r-b.hole));
+      if (b.angle) {
+        const cx=b.x+b.w/2, cy=b.y+b.d/2;
+        const cos=Math.cos(b.angle), sin=Math.sin(b.angle);
+        for (const point of outer) {
+          const x=point[0]-cx, y=point[1]-cy;
+          point[0]=cx+x*cos-y*sin;
+          point[1]=cy+x*sin+y*cos;
+        }
+      }
       const top=b.z+b.h;
-      ctx.save();ctx.filter='blur('+Math.ceil((2+top*.045)*scale*ratio)+'px)';
-      ctx.fillStyle='rgba(48,34,24,'+(b.z<5?.20:.065)+')';
-      ctx.beginPath();loops.forEach(loop=>path(loop.map(([x,y])=>project([x+top*.32,y+top*.15,0]))));ctx.fill('evenodd');ctx.restore();
+      if (b.h >= 5) {
+        ctx.save();ctx.filter='blur('+Math.ceil((2+top*.045)*scale*ratio)+'px)';
+        ctx.fillStyle='rgba(48,34,24,'+(b.z<5?.20:.065)+')';
+        ctx.beginPath();loops.forEach(loop=>path(loop.map(([x,y])=>project([x+top*.32,y+top*.15,0]))));ctx.fill('evenodd');ctx.restore();
+      }
       for(const [index,loop] of loops.entries()){
         for(let i=0;i<loop.length;i++){
           const a=loop[i],d=loop[(i+1)%loop.length],dx=d[0]-a[0],dy=d[1]-a[1],length=Math.hypot(dx,dy);
@@ -97,10 +172,19 @@
           face([[[...a,b.z],[...d,b.z],[...d,top],[...a,top]]],b.color,.68+.18*ny-.12*nx);
         }
       }
+      faces.sort((a,b)=>a.depth-b.depth);
       face(loops.map(loop=>loop.map(pt=>[...pt,top])),b.color,1.04);
+      ctx.lineWidth = .65 / (scale*ratio);
+      ctx.lineJoin = 'round';
+      for (const f of faces) {
+        ctx.beginPath();
+        f.projected.forEach(path);
+        ctx.fillStyle = ctx.strokeStyle = f.fill;
+        ctx.fill('evenodd');
+        ctx.stroke();
+      }
+      faces.length=0;
     }
-    faces.sort((a,b)=>a.depth-b.depth);
-    for(const f of faces){ctx.beginPath();f.projected.forEach(path);ctx.fillStyle=f.fill;ctx.fill('evenodd')}
     canvas.hidden=false;el.querySelector('svg').style.display='none';
   }
 
@@ -110,8 +194,8 @@
       const scene=entries.get(el),rect=el.getBoundingClientRect();
       const position=Math.min(1,Math.max(0,(innerHeight-rect.top)/(innerHeight+rect.height)));
       const elapsed=motion.matches?1:Math.max(0,Math.min(1,(now-scene.start)/1800));
-      const t=1-(1-elapsed)**3;
-      draw(scene,t,.68+(motion.matches?0:(position-.5)*.64+(1-t)*.24));
+      const t=elapsed;
+      draw(scene,t,.36+(motion.matches?0:(position-.5)*.26+(1-t)*.12));
       if(elapsed<1)moving=true;
     }
     if(moving)schedule();
