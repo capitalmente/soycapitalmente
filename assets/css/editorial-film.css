@@ -40,7 +40,7 @@
  .film-chapter:nth-child(n) .film-chapter-inner,.film-chapter:nth-child(n) .discipline-object{grid-column:1;grid-row:auto}
 }
 .film-connection{background:#161414;color:#f5f2eb;padding-block:clamp(3.5rem,8vw,8rem)}
-.focus-layout{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.focus-layout{display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);gap:clamp(2rem,5vw,5rem);align-items:center}
 .focus-layout>.film-label{grid-column:1/-1;border-top:1px solid #625a52;padding-top:1rem}
 .film-home .focus-copy h2{font-size:clamp(3.6rem,7.8vw,8.6rem);line-height:.94;letter-spacing:-.07em}
 .focus-copy h2 em,.film-services-intro h2 em{font:italic 1em/.97 Georgia,serif;letter-spacing:-.06em}
@@ -51,7 +51,7 @@
 .focus-name{font:500 23px "Space Grotesk",sans-serif;fill:#f5f2eb;letter-spacing:-.035em}
 .focus-index{font:14px monospace;fill:#ff886c}
 .focus-copy p + p{margin-top:.85rem}
-.focus-result{font:600 30px "Space Grotesk",sans-serif;letter-spacing:-.045em;fill:#ff805f}
+.focus-result{font:600 32px "Space Grotesk",sans-serif;letter-spacing:-.045em;fill:#ff805f}
 .focus-sweep{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
   .film-home .focus-map.film-arrive{animation:none}
@@ -61,7 +61,7 @@
   .focus-map.film-arrive .focus-sweep{
     animation:focus-reflection 1.85s .42s cubic-bezier(.4,0,.28,1);
   }
-  .focus-map.film-arrive .focus-result{animation:focus-activate .8s 1.68s ease-in-out}
+  .focus-map.film-arrive .focus-result{animation:focus-activate .8s 1.58s ease-in-out}
   @keyframes focus-activate{50%{fill:#fff2db}}
   @keyframes focus-reflection{
     from{visibility:visible;transform:translateX(0)}
@@ -72,8 +72,8 @@
   .focus-layout{grid-template-columns:1fr;gap:2rem}
   .focus-map{max-width:35rem;justify-self:center}
   .focus-copy p{max-width:42ch;text-wrap:pretty}
-  .focus-name{font-size:26px}
-  .focus-index{font-size:18px}
+  .focus-name{font-size:27px}
+  .focus-index{font-size:19px}
 }
 .film-founder{background:radial-gradient(ellipse at 66% 27%,#ffb28a 0,transparent 49%),linear-gradient(158deg,#ff714d 8%,#ff573d 64%,#db482e);color:#161414;padding-block:clamp(2rem,4vw,4.5rem);overflow:clip}
 .team-spread>.film-label{border-top:1px solid #702b20;padding-top:.8rem;margin-bottom:clamp(1.6rem,3vw,3rem)}
